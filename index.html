@@ -5,31 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Хроноархив: Дохристианская Русь</title>
-<link rel="preload" as="image" href="https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0">
 <style>
 :root{--gold:#d4a359;--bg-panel:#1c1f29;--bg-parchment:#f4ebd8;--border:#3a3f50;--blue:#4a90e2;--red:#e55353;--green:#4caf50}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
 html,body{width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;color:#e8eaed;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-
 #intro{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;cursor:pointer;overflow-y:auto}
 #intro-text{max-width:760px;color:var(--gold);font-family:'Courier New',monospace;font-size:1.15rem;line-height:1.9;white-space:pre-wrap;min-height:240px;text-shadow:0 0 14px rgba(212,163,89,.35)}
 #intro-hint{margin-top:30px;color:#6b6f7c;font-family:'Courier New',monospace;font-size:.9rem;animation:blink 1.6s infinite;flex-shrink:0}
 @keyframes blink{50%{opacity:.3}}
-
 #game{display:none;position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden}
 .vn-scene{position:absolute;inset:0;overflow:hidden;background:#14161d}
 .vn-bg{position:absolute;inset:0;background-size:cover;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity .18s ease;z-index:0}
 .vn-bg.visible{opacity:1}
 .vn-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.88) 100%);pointer-events:none;z-index:1}
-.vn-char{display:none !important}
-
 .hud-top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;padding-top:calc(14px + env(safe-area-inset-top));background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent)}
 .hud-logo{color:var(--gold);font-weight:bold;font-size:1.05rem;letter-spacing:1px}
 .hud-info{display:flex;gap:18px;color:#cfd4df;font-size:.9rem}
 .hud-info b{color:var(--gold)}
 .panel-toggle{position:fixed;top:60px;right:24px;z-index:45;background:var(--gold);color:#12141a;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:.92rem;box-shadow:0 4px 14px rgba(0,0,0,.55);transition:all .2s}
 .panel-toggle:hover{background:#e5b567;transform:translateY(-1px)}
-
 .vn-dialogue-wrap{position:absolute;bottom:0;left:0;right:0;z-index:5;padding:0 30px calc(30px + env(safe-area-inset-bottom))}
 .vn-dialogue{background:rgba(10,12,18,.93);border:2px solid var(--gold);border-radius:12px;padding:20px 28px;backdrop-filter:blur(10px);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 -6px 34px rgba(0,0,0,.65)}
 .vn-speaker{color:var(--gold);font-weight:bold;font-size:1.1rem;margin-bottom:8px;letter-spacing:.5px}
@@ -41,7 +35,6 @@ html,body{width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;c
 .vn-next.get-task:hover{background:#7fa85e}
 .vn-skip{background:transparent;color:#8a90a0;border:none;cursor:pointer;font-size:.9rem;text-decoration:underline}
 .vn-skip:hover{color:var(--gold)}
-
 .side-panel{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;height:100dvh;background:rgba(18,20,28,.97);border-left:2px solid var(--gold);z-index:50;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.9,.3,1);box-shadow:-14px 0 40px rgba(0,0,0,.75);backdrop-filter:blur(10px)}
 .side-panel.open{transform:translateX(0)}
 .panel-header{padding:16px 20px;padding-top:calc(16px + env(safe-area-inset-top));border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
@@ -64,7 +57,6 @@ html,body{width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;c
 .doc-card.current{background:rgba(212,163,89,.15);border-left:3px solid var(--gold)}
 .doc-card.current h5{color:var(--gold)}
 .doc-card.current p{color:#f4e5c8}
-
 .task-modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.85);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .4s;padding:10px}
 .task-modal.show{opacity:1;pointer-events:auto}
 .task-modal-inner{background:var(--bg-panel);border:2px solid var(--gold);border-radius:14px;padding:26px 32px;max-width:820px;width:100%;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 24px 70px rgba(0,0,0,.85);transform:translateY(30px) scale(.95);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
@@ -93,8 +85,6 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 .btn-primary:hover{background:#e5b567}
 .btn-secondary{background:transparent;color:var(--blue);border:1px solid var(--blue);padding:10px 18px;border-radius:8px;cursor:pointer;transition:all .2s}
 .btn-secondary:hover{background:rgba(74,144,226,.15)}
-
-/* ===== SHELVES ===== */
 .shelves-hint{color:#a0a6b5;font-size:.85rem;margin-bottom:12px;line-height:1.45}
 .shelves-wrap{display:flex;flex-direction:column;gap:18px}
 .shelves-pool{background:rgba(0,0,0,.35);border:2px dashed #454b63;border-radius:10px;padding:14px;transition:all .2s;cursor:pointer}
@@ -123,21 +113,15 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 .shelf-item.image-only{flex-direction:column;text-align:center;padding:10px;gap:0;min-width:140px}
 .shelf-item.image-only .shelf-item-img{width:165px;height:165px}
-
-/* Большие карточки с картинками (для задания «Системы земледелия») */
 .shelf-item.big-img{flex-direction:column;text-align:center;align-items:center;padding:12px 10px;min-width:150px;gap:0}
 .shelf-item.big-img .shelf-item-img{width:220px;height:220px;object-fit:cover;border-radius:8px}
 .shelf-item.big-img .shelf-item-text{margin-top:10px;font-size:.9rem;text-align:center;line-height:1.3;color:#e8eaed}
 .shelf-row.two-columns{grid-template-columns:repeat(2,1fr);gap:16px}
-
-/* Красная/зелёная подсветка после проверки */
 .shelf-item.wrong{border-color:var(--red);background:rgba(229,83,83,.25);animation:shelfShake .4s}
 @keyframes shelfShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .shelf-item.correct{border-color:var(--green);background:rgba(76,175,80,.22)}
 .shelf-item.wrong .shelf-item-img{border-color:var(--red)}
 .shelf-item.correct .shelf-item-img{border-color:var(--green)}
-
-/* ===== ANGRY BIRDS ===== */
 .ab-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
 .ab-canvas-wrap{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.6);max-width:100%}
 #ab-canvas{display:block;max-width:100%;height:auto;cursor:crosshair;touch-action:none;background:#1a2a4a}
@@ -145,22 +129,22 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 .ab-msg{position:absolute;top:36px;left:50%;transform:translateX(-50%);color:#f0f2f5;background:rgba(0,0,0,.78);padding:6px 16px;border-radius:8px;border:1px solid var(--gold);font-size:.85rem;text-shadow:0 1px 2px #000;pointer-events:none;max-width:78%;text-align:center}
 .ab-hint{color:#a0a6b5;font-size:.85rem;text-align:center;font-style:italic;line-height:1.4}
 .ab-controls{display:flex;justify-content:center;gap:10px;margin-top:2px}
-
-/* ===== MAP ROUTE ===== */
 .map-wrap{position:relative;background:linear-gradient(135deg,#1a3a6b,#0a1a30);border-radius:10px;padding:8px;overflow:hidden}
 .map-svg{width:100%;height:auto;display:block;border-radius:6px}
 .map-city{cursor:pointer}
-.map-city:hover circle{fill:#f5d442;r:11}
 .map-city circle{transition:all .2s}
-.map-city .city-label{fill:#f4ebd8;font-size:12px;font-weight:bold;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:2.5;pointer-events:none;font-family:Georgia,serif}
-.map-city.visited circle{fill:#4caf50}
-.map-city.visited .city-label{fill:#b9f6ca}
-.map-route-line{stroke:#d4a359;stroke-width:3;fill:none;stroke-dasharray:6 4;pointer-events:none}
-.map-route-arrow{fill:#d4a359;pointer-events:none}
+.map-city:hover circle.map-dot{fill:#f5d442;r:10}
+.map-city .city-label{fill:#f4ebd8;font-size:13px;font-weight:bold;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:2.5;pointer-events:none;font-family:Georgia,serif}
+.map-city.visited circle.map-dot{fill:#f5d442}
+.map-city.visited .city-label{fill:#fff}
+.map-city.map-mark line{transition:stroke .2s,stroke-width .2s}
+.map-city.map-mark:hover line{stroke:#ff6666;stroke-width:5}
+.map-city.map-mark.visited line{stroke:#ff5555}
+.map-city.map-mark .city-label{fill:#e55353;font-size:12px;font-weight:bold}
+.map-city.map-mark.visited .city-label{fill:#ff6666}
+.map-context-label{fill:#c0c0c0;font-size:11px;font-family:Georgia,serif;opacity:0.75}
 .map-hint{color:#a0a6b5;font-size:.85rem;margin-bottom:10px;line-height:1.45}
-.map-actions{display:flex;justify-content:space-between;margin-top:12px;gap:10px}
-
-/* ===== image blanks ===== */
+.map-hint .warn{color:#f5a623;font-weight:bold}
 .img-blank-wrap{background:#1c1f29;border:1px solid #454b63;border-radius:8px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
 @media(max-width:600px){.img-blank-wrap{grid-template-columns:1fr}}
 .img-blank-svg{display:flex;justify-content:center;background:#252834;border-radius:6px;padding:8px}
@@ -168,7 +152,23 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 .img-blank-info{display:flex;flex-direction:column;gap:8px}
 .img-blank-desc{color:#cfd4df;font-size:.9rem;line-height:1.4}
 
-/* Грамота */
+/* ===== STEP-SELECT ===== */
+.step-select-wrap{display:flex;flex-direction:column;gap:10px}
+.step-cell{background:rgba(0,0,0,.35);border:2px solid #454b63;border-radius:10px;padding:12px 16px;transition:all .2s;cursor:pointer}
+.step-cell:hover{border-color:var(--gold);background:rgba(212,163,89,.08)}
+.step-cell.open{border-color:var(--gold);background:rgba(212,163,89,.12)}
+.step-cell.wrong{border-color:var(--red);background:rgba(229,83,83,.15)}
+.step-cell.correct{border-color:var(--green);background:rgba(76,175,80,.15)}
+.step-num{color:var(--gold);font-weight:bold;font-size:.86rem;margin-bottom:4px;letter-spacing:.5px}
+.step-value{color:#e8eaed;font-size:.98rem;line-height:1.4}
+.step-cell.wrong .step-value{color:#ffb3b3}
+.step-cell.correct .step-value{color:#b9f6ca}
+.step-empty{color:#6a7080;font-style:italic}
+.step-options{margin-top:10px;background:rgba(0,0,0,.5);border:1px solid var(--gold);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.step-option{background:#2d3140;color:#e8eaed;border:1px solid #454b63;padding:10px 14px;border-radius:8px;text-align:left;font-size:.93rem;line-height:1.4;cursor:pointer;transition:all .15s;font-family:inherit}
+.step-option:hover{background:#383d50;border-color:var(--gold)}
+.step-option.selected{background:rgba(212,163,89,.28);border-color:var(--gold);color:#fff;font-weight:bold}
+
 .success-letter{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.92);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .5s;padding:16px}
 .success-letter.show{opacity:1;pointer-events:auto}
 .success-letter-inner{background:linear-gradient(135deg,#f4e5c8,#e8d5a8);border:3px solid #8c6239;border-radius:10px;padding:34px 42px;max-width:560px;width:100%;max-height:92dvh;overflow-y:auto;text-align:center;color:#2c241b;font-family:Georgia,serif;box-shadow:0 24px 70px rgba(0,0,0,.85);transform:translateY(30px) scale(.92);transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
@@ -177,13 +177,10 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 .success-title{font-size:1.5rem;font-weight:bold;color:#4a3520;margin-bottom:12px;letter-spacing:1px}
 .success-text{font-size:1rem;line-height:1.75;color:#3d2e1e;margin-bottom:16px}
 .success-text b{color:#6b4423}
-.success-result{margin-top:10px;padding:12px;background:rgba(140,98,57,.18);border-radius:6px;font-size:.93rem;color:#4a3520;line-height:1.55}
 .success-target{margin-top:14px;padding:14px;background:rgba(140,98,57,.2);border-radius:6px;font-size:.95rem;color:#4a3520;line-height:1.6}
 .success-target b{color:#6b4423}
 .success-letter .btn-primary{margin-top:20px;background:#6b4423;color:#f4e5c8;padding:12px 30px;font-size:1rem}
 .success-letter .btn-primary:hover{background:#8c6239}
-
-/* Перенос во времени */
 .time-transfer{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#1a2850 0%,#050810 60%,#000 100%);opacity:0;pointer-events:none;transition:opacity .6s ease;overflow:hidden}
 .time-transfer.active{opacity:1;pointer-events:auto}
 .time-rings{position:absolute;inset:0;pointer-events:none}
@@ -192,15 +189,12 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 .time-ring:nth-child(3){animation-delay:1.2s}
 .time-ring:nth-child(4){animation-delay:1.8s}
 @keyframes ringExpand{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(-50%,-50%) scale(20);opacity:0}}
-.time-particle{position:absolute;bottom:-10px;background:var(--gold);border-radius:50%;box-shadow:0 0 10px var(--gold);animation:particleRise linear infinite}
-@keyframes particleRise{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-110vh) translateX(30px);opacity:0}}
 .time-text{position:relative;z-index:1;text-align:center;padding:0 16px}
 .t-label{color:#9aa0b0;font-family:'Courier New',monospace;font-size:1rem;letter-spacing:4px;margin-bottom:18px;animation:blink 1.5s infinite}
 .t-year{color:var(--gold);font-family:'Courier New',monospace;font-size:4rem;font-weight:bold;letter-spacing:4px;margin-bottom:14px;animation:glowPulse 1.8s ease-in-out infinite}
 @keyframes glowPulse{0%,100%{text-shadow:0 0 24px rgba(212,163,89,.7)}50%{text-shadow:0 0 40px rgba(212,163,89,1),0 0 60px rgba(212,163,89,.6)}}
 .t-title{color:var(--bg-parchment);font-family:Georgia,serif;font-size:1.3rem;animation:fadeInUp .8s ease .3s both}
 @keyframes fadeInUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-
 .final-screen{position:absolute;inset:0;z-index:10;background:#1a1c23;overflow-y:auto;padding:40px 20px}
 .final-inner{max-width:900px;margin:0 auto}
 .summary-table{width:100%;border-collapse:collapse;margin-top:20px;background:#1c1f29}
@@ -208,7 +202,6 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 .summary-table th{background:#12141a;color:var(--gold)}
 .final-title{font-family:Georgia,serif;color:#fff;margin-bottom:12px;font-size:1.5rem}
 .final-rank{font-size:1.15rem;font-weight:bold;color:var(--gold);margin:12px 0}
-
 @media(max-width:768px){
   .side-panel{width:100%;height:100dvh}
   .vn-dialogue-wrap{padding:0 12px calc(12px + env(safe-area-inset-bottom))}
@@ -236,7 +229,6 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
   .shelves-row{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
   .shelf{padding:10px}
   .shelf-row.two-columns{grid-template-columns:1fr}
-  .img-blank-svg svg{width:140px;height:100px}
   #intro{padding:20px}
   #intro-text{font-size:.95rem;line-height:1.7;min-height:170px}
   #intro-hint{margin-top:18px;font-size:.82rem}
@@ -246,6 +238,12 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
   .ab-hud{font-size:.75rem;top:6px;left:8px}
   .ab-msg{font-size:.75rem;top:30px;padding:5px 10px}
   .ab-hint{font-size:.78rem}
+  .map-city .city-label{font-size:11px}
+  .map-city.map-mark .city-label{font-size:10px}
+  .map-context-label{font-size:9px}
+  .step-cell{padding:10px 12px}
+  .step-value{font-size:.92rem}
+  .step-option{font-size:.88rem;padding:9px 12px}
 }
 </style>
 </head>
@@ -305,7 +303,7 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 
 <script>
 /* ============================================================
-   РАЗДЕЛ 1. ДАННЫЕ
+   ДАННЫЕ
    ============================================================ */
 const INTRO_TEXT =
 `Вы — историк из 2147 года.
@@ -314,7 +312,7 @@ const INTRO_TEXT =
 
 Ключевые события летописей искажены. Если их не восстановить — история изменится навсегда.
 
-Вы отправляетесь в прошлое. В каждом из 7 уровней вы встретите людей той эпохи: они обсудят случившееся — и задание всплывёт прямо в беседе. После победы вам выдадут Грамоту Хроноархива и перенесут в следующую эпоху.
+Вы отправляетесь в прошлое. В каждом из 6 уровней вы встретите людей той эпохи: они обсудят случившееся — и задание всплывёт прямо в беседе. После победы вам выдадут Грамоту Хроноархива и перенесут в следующую эпоху.
 
 Документы и подсказки — в боковой панели «📜 Архив».
 
@@ -323,23 +321,20 @@ const INTRO_TEXT =
 const BG_VOLHV = "https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0";
 const BG_PASHNIK_1 = "https://sun9-72.vkuserphoto.ru/s/v1/ig2/k_7Dk7XJV2jlUj55uHhJxI_7JL4KCP3Jv1zG-DQf9DL2UUz2ksW8_cXeJuVAnIWWtpDunh-h3lPAWW_p5kXvKklV9IBYqw.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=nSzhwR_57ltNJQyEAYlvYljNRaVLMFUex1CWsoaoaT4&cs=2560x0";
 const BG_PASHNIK_2 = "https://sun9-72.vkuserphoto.ru/s/v1/ig2/atSsK8wAN96G9YgGTPqMBZAxHSkIP4S2BhVKocszRqd_g76DRzumA8a47C7uATllOKsZxeiORSYy-QFvXqcta3H46NY8dQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=arQzU4yADRSbMyT4Ed6S0BAGxaTC8oqZHn0-flJ4lp8&cs=2560x0";
-
-/* --- Фоны для сцены «Призвание варягов» --- */
 const BG_VARYAG_SLOVENE = "https://sun9-53.vkuserphoto.ru/s/v1/ig2/g7kkVAIvzcogdKk8_77BRmubONwK6EBByBF3JuSCdcrp2p6w92OhfkiGpKtflhFnU63h0i3S5OiMQDuitIJh0X-b.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=paVV8vV54UEXYeNtZ2xzLgusBR_BtZxSW9X-dI5C4B0";
 const BG_VARYAG_KRYVICH = "https://sun9-45.vkuserphoto.ru/s/v1/ig2/fpuIKWWajBWiUdVHGLA0v2xGe42haPeYisdDf4_6_D8Y9gOrZjKWdORplRCxAWcA5UUCJwO2YjtwspT88iW2MQRRHPQKXw.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=Boo-iUiTJPRZGk4cAD7xZYEKrqa_a3nZtRNeJXSQzUg";
 const BG_VARYAG_CHUD = "https://sun9-54.vkuserphoto.ru/s/v1/ig2/K3ICOmdPoW_nO2hZuP0VOFtSXaIGX0tEVw1aJTNCwFHrRakWVA3jTArho193riXhdfk4voWTmaZZt-sHJAEVZRqb1HBCTA.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=YigSftNzdQlROA29P6OJJlrl3lvfTqt7LcbN-ADLlVk";
-
-/* --- Фоны для уровня 3 «Поход на Царьград» --- */
 const BG_OLEG_1 = "https://sun9-52.vkuserphoto.ru/s/v1/ig2/obhwyq-kFjYiRBs7vjeCIwE9l6cMYyUibe9NSvct6-Mwll5kE_GleznwGJRrok1sjCv6pXT9kEyf-5oUkQbGRbiB.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=c8yqjLCejoBL5Le0kg3tPWFjPLBR1FvSbOrbYM2u2Is";
 const BG_OLEG_2 = "https://sun9-63.vkuserphoto.ru/s/v1/ig2/S3qNhRrGy_9jifjJ7m0iqGdgm-P_5DFLZlvMWeRuj81gaw0qnsrE9dN_AJYPEn76MyqKlIOMyU-adLEshieM8YuPMlw_NA.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=Ipzv27FVZ8l69_FxAdgtrwc3vQi5lEUPUj3gR4G2mZE";
 const BG_OLEG_3 = "https://sun9-7.vkuserphoto.ru/s/v1/ig2/t2HzuuqGpfssuQBcbhqStSBQV4sCobGb5JtUtue5CGgoQDrW2hTU1xIgQ-Id3vO6LAstvuBcG4EHvesX_5w7NfXn.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=mpLiW_orNviSb0yksIu-o2hBHenQl1JxBhLDFRwi6Og";
 const BG_POSOL = "https://sun9-8.vkuserphoto.ru/s/v1/ig2/SeP1ZOCqkG9jqgdWVMV8GClveLSrn_swO0RtCzJnKQQUplYwQHP5eXxQH6xea9r6WvWJdCKJE0uJlA1wIB0KGk2u.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=0lxLdo8Gj_RSX1oqfrN8qYtslmq43U3o5bY3d1gUKL8";
-
-/* --- Фоны для уровня 4 «Месть княгини Ольги» --- */
 const BG_BOYARIN = "https://sun9-47.vkuserphoto.ru/s/v1/ig2/TnOX20Om5lv_ERIbgHvEM2kklLHA5BHeNKoCqXk6Au8j3yIoXXN9JFT1-M_-AQzw4KN1xBhduS0SWmprlcOSBS8QPUUjVw.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&cs=2560x0";
 const BG_OLGA_1 = "https://sun9-39.vkuserphoto.ru/s/v1/ig2/1jiW87mFrJsj-F1b4TkEdVuzbXjo6zJZ7xpM26ccwgtNHpq6DU-6_OFrjLeL9LLzKeuksOpjRVfaNxwj3QvRQHqB.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&cs=2560x0";
 const BG_OLGA_2 = "https://sun9-46.vkuserphoto.ru/s/v1/ig2/Dd29DQuWc1Gonx1bSp2vl02LuNImujvKmnBhxm2TqYGW6pfX_7DNK2P__Le2R8FUlI4C4RqvEYZ7KYfk_jp9uMRFu13RNQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=a3hMZ_eOC2XH8YnYjh1HtxTqKP9wpMjEvFsHmi6ED78&cs=2560x0";
 const BG_OLGA_3 = "https://sun9-6.vkuserphoto.ru/s/v1/ig2/C1PkClaX5C42NNUdfqvJJy-1jiLLseLRcrLU16BMiOvkRa8t3XX1pjvzhmX1lxvXzRInunDKRiJQmJJUpEeXK1pjjEAtqw.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=lcGWQ3n7G1ydPHZsYqnCs2Y_vSAmMaJ2J6tsZXe5UrI&cs=2560x0";
+const BG_SVENELD = "https://sun9-66.vkuserphoto.ru/s/v1/ig2/W52QGganWbckaQes84Olfghq9WeDr6_i4TvtcAeN5GKpEZ4cPKqCBa4GBADCJ8zenYx7_Lbcr4VKGPZDd17IeaVj.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=HxQz-WlewJoSUkOz8ViP-9ZvwFKEtMlSKLrrd_dCXIE";
+const BG_SVYATOSLAV = "https://sun9-67.vkuserphoto.ru/s/v1/ig2/T-FgSMAVUXxvZcmTzGkrR_nyXenlmC28pdW2Q54CNDKZjmJMeDSUbqVTLBXpL2RgRUtpftsF4SxHGHrFVhZmls62.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=gDplr2MZczL-mIhVMxxZNa3gB6x3swFwiGp_XoT_dPQ";
+const BG_MITROPOLIT = "https://sun9-71.vkuserphoto.ru/s/v1/ig2/RNdSs5iEdnsrgf5qgNzP-dMZenyKtAEOmTmmLJzSpjLG52er2P2EPl4rRiI5Cwg1PKXC2k4hrVu4Babcm8Vf8G29.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=-V4gMzZ_k30DWuLG8kKc1XaJRCOlFWQ9C5qxEfMxTrM&cs=2560x0";
 
 const levels = [
 {
@@ -464,7 +459,7 @@ const levels = [
   ]
 },
 {
-  id:4, year:"945–946 годы", title:"Уровень 4. Месть княгини Ольги",
+  id:4, year:"945–946 годы", title:"Уровень 4. Месть княгини Ольги и уроки",
   dialogue:[
     {speaker:"Боярин", text:"Княгиня, беда великая. Князь Игорь на полюдье ходил, дань собрал и поплыл назад. Да жадность его одолела: повернул за второй данью. Люди той земли не стерпели и князя убили.", bg:BG_BOYARIN},
     {speaker:"Княгиня Ольга", text:"Мужа моего больше не вернуть. Остался Святослав мал ребёнком, а земля без правления. Той земле придётся теперь ответ держать.", bg:BG_OLGA_1},
@@ -482,18 +477,20 @@ const levels = [
     {speaker:"Княгиня Ольга", text:"Надо порядок навести. Где дань собирать, сколько брать и когда. Вот только старые обычаи с новыми перепутать можно. Ты, странник, памятуешь обо всём. Разложи, что было при князе Игоре, а что станет при мне.", bg:BG_OLGA_3}
   ],
   task2Type:"shelves",
-  task2Question:"Соотнесите: что было при князе Игоре, а что стало при княгине Ольге?",
+  task2Question:"Соотнесите признаки системы сбора дани с правителем: при Игоре или при Ольге?",
   task2Shelves:[
-    {id:"igor", title:"Полюдье (при Игоре)", desc:"Система сбора дани до реформы Ольги", color:"#e55353"},
-    {id:"olga", title:"Реформа (при Ольге)", desc:"После реформы 945–946 годов", color:"#4caf50"}
+    {id:"igor", title:"⚔️ При Игоре", desc:"Система сбора дани до реформы Ольги", color:"#e55353"},
+    {id:"olga", title:"✅ При Ольге", desc:"После реформы 945–946 годов", color:"#4caf50"}
   ],
   task2Items:[
-    {id:"i1", text:"Князь сам объезжает земли", correctShelf:"igor"},
-    {id:"i2", text:"Размер дани не определён", correctShelf:"igor"},
-    {id:"o1", text:"Люди сами свозят дань в установленные места", correctShelf:"olga"},
-    {id:"o2", text:"Размер дани строго закреплён", correctShelf:"olga"}
+    {id:"t1", text:"Полюдье — неупорядоченный объезд земель князем с дружиной", correctShelf:"igor"},
+    {id:"t2", text:"Размер дани не был закреплён — брали, сколько могли", correctShelf:"igor"},
+    {id:"t3", text:"Уроки — точный, фиксированный размер дани", correctShelf:"olga"},
+    {id:"t4", text:"Погосты — укреплённые пункты для сбора дани и суда", correctShelf:"olga"},
+    {id:"t5", text:"Сбор дани был нерегулярным и зависел от случая", correctShelf:"igor"},
+    {id:"t6", text:"Дань собирали в строго определённых местах", correctShelf:"olga"}
   ],
-  task2Result:"Реформа Ольги упорядочила сбор дани: введены «уроки» (точный размер) и «погосты» (места сбора). Полюдье отменено.",
+  task2Result:"Налоговая реформа Ольги упорядочила сбор дани: введены «уроки» (точный размер) и «погосты» (места сбора). Полюдье отменено.",
   task2ShowAttempts:true,
   task2ShowReset:true,
   archiveDocs:[
@@ -503,115 +500,94 @@ const levels = [
   ]
 },
 {
-  id:5, year:"945–946 годы", title:"Уровень 5. Уроки и погосты",
+  id:5, year:"964–972 годы", title:"Уровень 5. Походы Святослава",
   dialogue:[
-    {speaker:"Княгиня Ольга", text:"Хаос в сборе дани — вот причина гибели Игоря. Полюдье — сбор без меры и порядка — больше не годится."},
-    {speaker:"Боярин", text:"Что же ты велишь, княгиня?"},
-    {speaker:"Княгиня Ольга", text:"Введу точный размер дани — «уроки». И места, где её собирать, — «погосты»."},
-    {speaker:"Княгиня Ольга", text:"Помоги разложить признаки по двум полкам: что было при Игоре, а что — при мне."}
-  ],
-  taskType:"shelves",
-  taskQuestion:"Соотнесите признаки системы сбора дани с правителем: при Игоре или при Ольге?",
-  shelves:[
-    {id:"igor", title:"⚔️ При Игоре", desc:"Система сбора дани до реформы Ольги", color:"#e55353"},
-    {id:"olga", title:"✅ При Ольге", desc:"После реформы 945–946 годов", color:"#4caf50"}
-  ],
-  items:[
-    {id:"t1", text:"Полюдье — неупорядоченный объезд земель князем с дружиной", correctShelf:"igor"},
-    {id:"t2", text:"Размер дани не был закреплён — брали, сколько могли", correctShelf:"igor"},
-    {id:"t3", text:"Уроки — точный, фиксированный размер дани", correctShelf:"olga"},
-    {id:"t4", text:"Погосты — укреплённые пункты для сбора дани и суда", correctShelf:"olga"},
-    {id:"t5", text:"Сбор дани был нерегулярным и зависел от случая", correctShelf:"igor"},
-    {id:"t6", text:"Дань собирали в строго определённых местах", correctShelf:"olga"}
-  ],
-  result:"Налоговая реформа Ольги упорядочила сбор дани: введены «уроки» (точный размер) и «погосты» (места сбора). Полюдье отменено.",
-  archiveDocs:[
-    {title:"Документ. Реформа Ольги", text:"Ольга отменила произвольное полюдье и ввела: Уроки — фиксированный размер дани. Погосты — укреплённые пункты для сбора дани и суда."},
-    {title:"Что такое полюдье", text:"Полюдье — ежегодный объезд князем подвластных земель с дружиной для сбора дани. Размер дани не был определён заранее, что часто приводило к злоупотреблениям и конфликтам."}
-  ]
-},
-{
-  id:6, year:"964–972 годы", title:"Уровень 6. Походы Святослава",
-  dialogue:[
-    {speaker:"Князь Святослав", text:"Не люблю я сидеть в Киеве. Война — моя жизнь. Иду на вы!"},
-    {speaker:"Воевода", text:"Князь, а куда сначала? Вятичи на Оке, булгары на Волге, хазары в степи, Болгария на Дунае..."},
-    {speaker:"Князь Святослав", text:"Разведчики всё перепутали. А из Киева гонец — печенеги город осадили!"},
-    {speaker:"Князь Святослав", text:"Проведи маршрут моих походов: кликай города в правильном порядке."}
+    {speaker:"Воевода Свенельд", text:"Эй, пришлец! Откуда ни возьмись явился ты в наш походный стан, да, видать, вовремя. Беда у нас: князь наш Святослав Игоревич множество походов совершил — от лесных рек до самых дунайских берегов ходил он с малой дружиной, всегда честно предупреждая врагов: «Иду на вы!».", bg:BG_SVENELD},
+    {speaker:"Воевода Свенельд", text:"Много земель мы прошли: и восточных соседей усмиряли, что дань с наших племён брали, и степные крепости сокрушали, и к южным морям да дунайским городам путь прокладывали.", bg:BG_SVENELD},
+    {speaker:"Воевода Свенельд", text:"Да вот беда — смешалось всё в записях да в памяти у разведчиков, сбился порядок наших походов. А ведь от того, в каком череду они шли и какие земли мы прошли, судьба всей державы зависит.", bg:BG_SVENELD},
+    {speaker:"Воевода Свенельд", text:"Помоги навести порядок: взгляни на карту и обозначь верный путь князя — в какой последовательности шла дружина от одной земли к другой и какие ключевые точки брала. А я погляжу, не ошибся ли ты.", bg:BG_SVENELD}
   ],
   taskType:"map-route",
-  taskQuestion:"Проведите маршрут походов Святослава: кликайте города в правильном хронологическом порядке",
+  taskQuestion:"Восстановите маршрут походов Святослава: кликайте точки в правильной хронологической последовательности",
   cities:[
-    {id:"oka",    name:"Вятичи (Ока)",         x:280, y:110},
-    {id:"bulgar", name:"Волжская Булгария",     x:390, y:150},
-    {id:"itil",   name:"Хазария (Итиль)",       x:470, y:230},
-    {id:"dunai",  name:"Переяславец (Дунай)",   x:250, y:320},
-    {id:"kiev",   name:"Киев",                  x:180, y:230}
+    {id:"kiev",     name:"Киев",                        x:350, y:170},
+    {id:"oka",      name:"Вятичи (Ока)",                x:480, y:80},
+    {id:"sarkel",   name:"Саркел",                      x:520, y:195},
+    {id:"hazar",    name:"Разгром Хазарского каганата", x:600, y:220, isMark:true},
+    {id:"semender", name:"Семендер",                    x:600, y:290},
+    {id:"tmutar",   name:"Тмутаракань",                 x:440, y:270},
+    {id:"dunai",    name:"Переяславец на Дунае",        x:320, y:260},
+    {id:"novgorod", name:"Новгород",                    x:210, y:40, isDecoy:true},
+    {id:"polotsk",  name:"Полоцк",                      x:140, y:90, isDecoy:true},
+    {id:"smolensk", name:"Смоленск",                    x:280, y:105, isDecoy:true},
+    {id:"rostov",   name:"Ростов",                      x:640, y:45, isDecoy:true},
+    {id:"murom",    name:"Муром",                       x:700, y:105, isDecoy:true}
   ],
-  correctOrder:["oka","bulgar","itil","dunai","kiev"],
-  result:"964–972 — походы Святослава: вятичи → Волжская Булгария → Хазарский каганат (Итиль, Саркел) → Болгария (Переяславец) → возврат в Киев (спасение от печенегов).",
+  correctOrder:["kiev","oka","sarkel","hazar","semender","tmutar","dunai"],
+  result:"964–972 — походы Святослава: вятичи на Оке → Саркел и разгром Хазарского каганата → Семендер → Тмутаракань → Переяславец на Дунае → возврат в Киев.",
+  bridgeDialogue:[
+    {speaker:"Воевода Свенельд", text:"Вижу — верно путь проложен! От Оки до Дуная, от Каспийских берегов до самых Балкан.", bg:BG_SVENELD},
+    {speaker:"Князь Святослав", text:"Любо мне, как ты дело справил! Не зря мы с дружиной без обозов да шатров ходили, на одном потнике с седлом в головах спали, да слово своё держали: «Иду на вы!». Теперь память о наших походах не сотрётся. Ступай дальше, путник.", bg:BG_SVYATOSLAV}
+  ],
   archiveDocs:[
     {title:"Документ. Походы Святослава", text:"964 г. — подчинил вятичей на Оке. 965 г. — разгромил Волжскую Булгарию и Хазарский каганат (взял Итиль и Саркел). 967–971 гг. — походы на Дунай в Болгарию (Переяславец) и война с Византией."},
-    {title:"Осада Киева (968 г.)", text:"Пока Святослав был на Дунае, Киев осадили печенеги. Спас город юный киевлянин: с уздечкой в руках прошёл через лагерь врагов, переплыл Днепр и позвал дружину воеводы Претича."}
+    {title:"Осада Киева (968 г.)", text:"Пока Святослав был на Дунае, Киев осадили печенеги. Спас город юный киевлянин: с уздечкой в руках прошёл через лагерь врагов, переплыл Днепр и позвал дружину воеводы Претича."},
+    {title:"Внимание: лишние города", text:"На карте есть города, куда дружина Святослава в этих походах не ходила: Новгород, Полоцк, Смоленск, Ростов, Муром. Не включайте их в маршрут."}
   ]
 },
 {
-  id:7, year:"980–988 годы", title:"Уровень 7. Крещение Руси",
+  id:6, year:"980–988 годы", title:"Уровень 6. Крещение Руси",
   dialogue:[
-    {speaker:"Князь Владимир", text:"Языческих богов много, а народ единства не знает. Нужна вера, что всех сплотит."},
-    {speaker:"Боярин", text:"Послы из разных земель пришли: болгары, латиняне, иудеи, греки. Каждого выслушаем."},
-    {speaker:"Князь Владимир", text:"Греческая вера больно хороша. Да только креститься надо, и где — не ведаю."},
-    {speaker:"Князь Владимир", text:"Расставь шаги принятия христианства по порядку — и эпоха завершится."}
+    {speaker:"Митрополит Михаил", text:"Пришлец! Слышал я, ты Святославу с походами помог. А теперь время иное. Князь Владимир в 988 году крестился в Корсуни — Херсонесе.", bg:BG_MITROPOLIT},
+    {speaker:"Митрополит Михаил", text:"Сначала сам князь крещение принял, да дружину свою. А после — идолов Перуна свергли, в Днепр побросали. Киевлян в реке крестили.", bg:BG_MITROPOLIT},
+    {speaker:"Митрополит Михаил", text:"Но Русь — не один Киев. Потом крестили Новгород, Ростов, Полоцк. Добрыня, дядя князя, с епископами по северу ходил.", bg:BG_MITROPOLIT},
+    {speaker:"Митрополит Михаил", text:"И церкви ставили, и школы открывали, и детей боярских учиться отдавали. Вера новая не сразу прижилась, но дело большое началось.", bg:BG_MITROPOLIT},
+    {speaker:"Митрополит Михаил", text:"Помоги, пришлец: расставь шаги христианизации по порядку — что за чем шло. Тогда увидим, верно ли ты понял, как Русь крестилась.", bg:BG_MITROPOLIT}
   ],
-  taskType:"order-and-term",
-  taskQuestion:"Расставьте события христианизации Руси в правильном хронологическом порядке",
-  items:[
-    {text:"Языческая реформа Владимира: попытка упорядочить пантеон богов (980 г.).", order:1},
-    {text:"Испытание вер: послы от ислама, иудаизма, латинства и православия (986–987 гг.).", order:2},
-    {text:"Взятие Корсуни (Херсонеса) и крещение Владимира (988 г.).", order:3},
-    {text:"Брак Владимира с византийской царевной Анной (988 г.).", order:4},
-    {text:"Массовое крещение киевлян в Днепре (988 г.).", order:5},
-    {text:"Распространение христианства по землям Руси, строительство храмов (конец X — XI в.).", order:6}
+  taskType:"step-select",
+  taskQuestion:"Расставьте шаги христианизации Руси по порядку: нажмите на шаг и выберите событие из списка",
+  stepCount:5,
+  stepEvents:[
+    {id:"olga",    text:"Крещение княгини Ольги в Константинополе."},
+    {id:"reform",  text:"Языческая реформа князя Владимира (пантеон богов во главе с Перуном)."},
+    {id:"posly",   text:"Отправка послов для «испытания вер»."},
+    {id:"korsun",  text:"Взятие Корсуни (Херсонеса) и крещение князя Владимира."},
+    {id:"dnieper", text:"Массовое крещение киевлян в Днепре."}
   ],
-  result:"В 988 году Русь приняла христианство из Византии. Это сплотило народ, укрепило власть князя и вывело Русь на международную арену.",
+  stepCorrect:["olga","reform","posly","korsun","dnieper"],
+  result:"Христианизация Руси: крещение Ольги → языческая реформа Владимира → «испытание вер» → взятие Корсуни и крещение Владимира → массовое крещение киевлян в Днепре.",
+  showReset:true,
+  showAttempts:true,
+  bridgeDialogue:[
+    {speaker:"Митрополит Михаил", text:"Верно расставил. От Корсуни до Днепра, от Киева до Новгорода — так вера и шла.", bg:BG_MITROPOLIT},
+    {speaker:"Митрополит Михаил", text:"Теперь ступай с миром. Много ещё эпох в Хроноархиве, много дел. А ты своё дело сделал.", bg:BG_MITROPOLIT}
+  ],
   archiveDocs:[
     {title:"Документ. Выбор веры", text:"Князь Владимир выслушал послов разных вер: от ислама отказался из-за запрета на вино («Руси есть веселие пити»), от западного христианства и иудаизма также отказался. Решающим стал рассказ послов о службе в Константинополе: «Не знали — на небе или на земле мы»."},
-    {title:"Документ. Корсунь и Крещение", text:"В 988 году Владимир взял Корсунь (Херсонес) в Крыму, потребовал в жёны царевну Анну, крестился сам и организовал массовое крещение киевлян в Днепре."}
+    {title:"Документ. Корсунь и Крещение", text:"В 988 году Владимир взял Корсунь (Херсонес) в Крыму, потребовал в жёны царевну Анну, крестился сам и организовал массовое крещение киевлян в Днепре."},
+    {title:"Хронология христианизации", text:"Около 957 г. — крещение княгини Ольги в Константинополе. 980 г. — языческая реформа Владимира. 986–987 гг. — «испытание вер». 988 г. — взятие Корсуни, крещение Владимира и массовое крещение киевлян в Днепре."}
   ]
 }
 ];
 
 /* ============================================================
-   РАЗДЕЛ 2. СОСТОЯНИЕ ИГРЫ
+   СОСТОЯНИЕ
    ============================================================ */
 let currentLevelIndex = 0;
 let errorsCount = 0;
 let archiveOpenedCount = 0;
 let gameFinished = false;
-let isTransitioning = false;
 let currentPanelTab = 'archive';
 
 const playerProgress = levels.map(() => ({
-  completed:false,
-  dialogueIndex:0,
-  taskShown:false,
-  dialogueType:'initial',
-  taskNum:1,
-  selectedOption:null,
-  selectedOptions:[],
-  blankAnswers:{},
-  orderList:null,
-  shelfPlacements:{},
-  shelfAttempts:0,
-  shelfWrongItems:{},
-  shelfCorrectItems:{},
-  farmingAnswers:{},
-  mapRoute:[],
-  ab:null
+  completed:false, dialogueIndex:0, taskShown:false, dialogueType:'initial',
+  taskNum:1, selectedOption:null, selectedOptions:[], blankAnswers:{},
+  orderList:null, shelfPlacements:{}, shelfAttempts:0, shelfWrongItems:{},
+  shelfCorrectItems:{}, farmingAnswers:{}, mapRoute:[], ab:null,
+  stepSelections:{}, stepWrong:null, stepCorrect:null, stepSelectOpen:null,
+  stepAttempts:0
 }));
 
-/* ============================================================
-   ХЕЛПЕРЫ — какой источник данных активен
-   ============================================================ */
 function getCurrentDialogueSource(){
   const level = levels[currentLevelIndex];
   const p = playerProgress[currentLevelIndex];
@@ -624,40 +600,29 @@ function getCurrentTaskSource(){
   const p = playerProgress[currentLevelIndex];
   if (p.taskNum === 2) {
     return {
-      taskType: level.task2Type,
-      taskQuestion: level.task2Question,
-      shelves: level.task2Shelves,
-      items: level.task2Items,
-      options: level.task2Options,
-      sentenceParts: level.task2SentenceParts,
-      cities: level.task2Cities,
-      correctOrder: level.task2CorrectOrder,
-      result: level.task2Result,
-      showAttempts: !!level.task2ShowAttempts,
-      showReset: !!level.task2ShowReset,
-      isTwoColumns: !!level.task2IsTwoColumns,
+      taskType: level.task2Type, taskQuestion: level.task2Question,
+      shelves: level.task2Shelves, items: level.task2Items,
+      options: level.task2Options, sentenceParts: level.task2SentenceParts,
+      cities: level.task2Cities, correctOrder: level.task2CorrectOrder,
+      result: level.task2Result, showAttempts: !!level.task2ShowAttempts,
+      showReset: !!level.task2ShowReset, isTwoColumns: !!level.task2IsTwoColumns,
       bigImages: !!level.task2BigImages
     };
   }
   return {
-    taskType: level.taskType,
-    taskQuestion: level.taskQuestion,
-    shelves: level.shelves,
-    items: level.items,
-    options: level.options,
-    sentenceParts: level.sentenceParts,
-    cities: level.cities,
-    correctOrder: level.correctOrder,
-    result: level.result,
-    showAttempts: !!level.showAttempts,
-    showReset: !!level.showReset,
-    isTwoColumns: !!level.isTwoColumns,
-    bigImages: !!level.bigImages
+    taskType: level.taskType, taskQuestion: level.taskQuestion,
+    shelves: level.shelves, items: level.items, options: level.options,
+    sentenceParts: level.sentenceParts, cities: level.cities,
+    correctOrder: level.correctOrder, result: level.result,
+    showAttempts: !!level.showAttempts, showReset: !!level.showReset,
+    isTwoColumns: !!level.isTwoColumns, bigImages: !!level.bigImages,
+    stepCount: level.stepCount, stepEvents: level.stepEvents,
+    stepCorrect: level.stepCorrect
   };
 }
 
 /* ============================================================
-   РАЗДЕЛ 3. ПЕЧАТНАЯ МАШИНКА И ЗАГЛУШКИ
+   ПЕЧАТНАЯ МАШИНКА
    ============================================================ */
 const typing = {active:false, timer:null, full:'', el:null};
 function typeWriter(el, text, speed){
@@ -686,39 +651,48 @@ function bgFallback(title){
 function resolveBgUrls(level, line){
   const urls = [];
   if (line && line.bg) urls.push(line.bg);
-  urls.push(`assets/bg-${level.id}.jpg`);
   urls.push(bgFallback(level.year));
   return urls;
 }
 
 /* ============================================================
-   РАЗДЕЛ 4. ПЛАВНАЯ СМЕНА ФОНА (с колбэком готовности)
+   СМЕНА ФОНА + ЛЕНИВАЯ ЗАГРУЗКА
    ============================================================ */
 let activeBgLayer = 0;
 let currentBgKey = null;
 let bgFirstApply = true;
-
 const BG_FADE_MS = 180;
+const preloadedUrls = new Set();
 
-function preloadAllBackgrounds() {
-  levels.forEach(lvl => {
-    if (lvl.dialogue) lvl.dialogue.forEach(line => { if (line.bg) { const img = new Image(); img.fetchPriority = 'high'; img.src = line.bg; } });
-    if (lvl.bridgeDialogue) lvl.bridgeDialogue.forEach(line => { if (line.bg) { const img = new Image(); img.fetchPriority = 'high'; img.src = line.bg; } });
+function preloadLevelBackgrounds(idx, priority){
+  const lvl = levels[idx];
+  if (!lvl) return;
+  const urls = new Set();
+  (lvl.dialogue || []).forEach(line => { if (line.bg) urls.add(line.bg); });
+  (lvl.bridgeDialogue || []).forEach(line => { if (line.bg) urls.add(line.bg); });
+  urls.forEach(url => {
+    if (preloadedUrls.has(url)) return;
+    preloadedUrls.add(url);
+    const img = new Image();
+    img.fetchPriority = priority || 'low';
+    img.src = url;
   });
+}
+
+let lastPreloadedIdx = -1;
+function ensureLevelPreloaded(idx){
+  if (lastPreloadedIdx === idx) return;
+  lastPreloadedIdx = idx;
+  preloadLevelBackgrounds(idx, 'high');
 }
 
 function setBackground(bgUrls, instant, onReady) {
   const key = bgUrls[0];
-  if (key === currentBgKey) {
-    if (onReady) onReady();
-    return;
-  }
+  if (key === currentBgKey) { if (onReady) onReady(); return; }
   currentBgKey = key;
   const instantApply = instant || bgFirstApply;
   bgFirstApply = false;
-
   const finish = () => { if (onReady) onReady(); };
-
   let i = 0;
   function tryLoad() {
     if (i >= bgUrls.length) { finish(); return; }
@@ -754,7 +728,7 @@ function setBackground(bgUrls, instant, onReady) {
 }
 
 /* ============================================================
-   РАЗДЕЛ 5. СТАТИСТИКА И РЕНДЕР УРОВНЯ
+   СТАТИСТИКА И РЕНДЕР
    ============================================================ */
 function updateStats(){
   document.getElementById('stat-level').textContent = gameFinished
@@ -766,21 +740,16 @@ function updateStats(){
 function renderCurrentLevel(){
   const level = levels[currentLevelIndex];
   const p = playerProgress[currentLevelIndex];
-
-  activeBgLayer = 0;
-  currentBgKey = null;
-  bgFirstApply = true;
+  activeBgLayer = 0; currentBgKey = null; bgFirstApply = true;
   document.getElementById('vn-bg-1').classList.remove('visible');
   document.getElementById('vn-bg-2').classList.remove('visible');
   document.getElementById('vn-bg-1').style.backgroundImage = '';
   document.getElementById('vn-bg-2').style.backgroundImage = '';
-
   stopAngryBirds();
-
+  ensureLevelPreloaded(currentLevelIndex);
   if (p.taskShown) {
     const dialogue = getCurrentDialogueSource();
-    const idx = dialogue.length - 1;
-    const line = dialogue[idx];
+    const line = dialogue[dialogue.length - 1];
     setBackground(resolveBgUrls(level, line));
     document.getElementById('vn-speaker').textContent = line.speaker;
     document.getElementById('vn-text').textContent = line.text;
@@ -804,22 +773,13 @@ function renderDialogue(){
   document.getElementById('vn-speaker').textContent = line.speaker;
   const btn = document.getElementById('vn-next');
   if (isLast) {
-    if (isBridgeNoTask) {
-      btn.textContent = 'Продолжить ▸';
-      btn.className = 'vn-next';
-    } else {
-      btn.textContent = '🎯 Получить задание';
-      btn.className = 'vn-next get-task';
-    }
-  } else {
-    btn.textContent = 'Далее ▸';
-    btn.className = 'vn-next';
-  }
+    if (isBridgeNoTask) { btn.textContent = 'Продолжить ▸'; btn.className = 'vn-next'; }
+    else { btn.textContent = '🎯 Получить задание'; btn.className = 'vn-next get-task'; }
+  } else { btn.textContent = 'Далее ▸'; btn.className = 'vn-next'; }
 
   const textEl = document.getElementById('vn-text');
   textEl.textContent = '';
-  clearInterval(typing.timer);
-  typing.active = false;
+  clearInterval(typing.timer); typing.active = false;
 
   setBackground(resolveBgUrls(level, line), false, () => {
     typeWriter(textEl, line.text, 24);
@@ -832,13 +792,9 @@ function advanceDialogue(){
   const level = levels[currentLevelIndex];
   const dialogue = getCurrentDialogueSource();
   if (p.dialogueIndex < dialogue.length - 1) {
-    p.dialogueIndex++;
-    renderDialogue();
+    p.dialogueIndex++; renderDialogue();
   } else {
-    if (p.dialogueType === 'bridge' && !level.task2Type) {
-      showTimeTransfer();
-      return;
-    }
+    if (p.dialogueType === 'bridge' && !level.task2Type) { showTimeTransfer(); return; }
     p.taskShown = true;
     document.getElementById('task-modal').classList.add('show');
     renderTaskModalContent();
@@ -849,10 +805,7 @@ function skipDialogue(){
   const p = playerProgress[currentLevelIndex];
   const level = levels[currentLevelIndex];
   const dialogue = getCurrentDialogueSource();
-  if (p.dialogueType === 'bridge' && !level.task2Type) {
-    showTimeTransfer();
-    return;
-  }
+  if (p.dialogueType === 'bridge' && !level.task2Type) { showTimeTransfer(); return; }
   p.dialogueIndex = dialogue.length - 1;
   p.taskShown = true;
   const line = dialogue[p.dialogueIndex];
@@ -865,8 +818,8 @@ function skipDialogue(){
 
 function closeTaskModal(){
   const p = playerProgress[currentLevelIndex];
-  p.taskShown = false;
-  shelfSelected = null;
+  p.taskShown = false; shelfSelected = null;
+  p.stepSelectOpen = null;
   document.getElementById('task-modal').classList.remove('show');
   stopAngryBirds();
   const dialogue = getCurrentDialogueSource();
@@ -874,35 +827,45 @@ function closeTaskModal(){
   renderDialogue();
 }
 
+function clearLevelResources(){
+  const inner = document.getElementById('task-modal-inner');
+  if (inner) inner.innerHTML = '';
+  ['vn-bg-1', 'vn-bg-2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.backgroundImage = ''; el.classList.remove('visible'); }
+  });
+  const txt = document.getElementById('vn-text');
+  if (txt) txt.textContent = '';
+  clearInterval(typing.timer);
+  typing.active = false; typing.full = ''; typing.el = null;
+  stopAngryBirds();
+  currentBgKey = null; bgFirstApply = true; activeBgLayer = 0;
+}
+
 /* ============================================================
-   РАЗДЕЛ 6. БОКОВАЯ ПАНЕЛЬ
+   БОКОВАЯ ПАНЕЛЬ
    ============================================================ */
 function togglePanel(){
   const panel = document.getElementById('side-panel');
   if (panel.classList.contains('open')) panel.classList.remove('open');
   else {
     panel.classList.add('open');
-    archiveOpenedCount++;
-    updateStats();
+    archiveOpenedCount++; updateStats();
     switchPanelTab(currentPanelTab, true);
   }
 }
-
 function switchPanelTab(tab, silent){
   currentPanelTab = tab;
   if (!silent && tab === 'archive') { archiveOpenedCount++; updateStats(); }
   document.querySelectorAll('.panel-tab').forEach(t => t.classList.remove('active'));
-  const id = tab === 'archive' ? 'ptab-archive' : 'ptab-chronicle';
-  document.getElementById(id).classList.add('active');
+  document.getElementById(tab === 'archive' ? 'ptab-archive' : 'ptab-chronicle').classList.add('active');
   renderPanelContent(tab);
 }
-
 function renderPanelContent(tab){
   const body = document.getElementById('panel-body');
   if (tab === 'archive') renderArchiveContent(body);
   else renderChronicleContent(body);
 }
-
 function renderArchiveContent(body){
   let html = '';
   const level = levels[currentLevelIndex];
@@ -924,12 +887,9 @@ function renderArchiveContent(body){
   }
   body.innerHTML = html;
 }
-
 function renderChronicleContent(body){
   const level = levels[currentLevelIndex];
-  let html = '';
-  html += `<h4>⚔️ Текущая эпоха</h4>`;
-  html += `<div class="doc-card current"><h5>${level.year}</h5><p>${level.title}</p></div>`;
+  let html = `<h4>⚔️ Текущая эпоха</h4><div class="doc-card current"><h5>${level.year}</h5><p>${level.title}</p></div>`;
   html += `<h4 class="sub">✅ Пройденные эпохи</h4>`;
   let done = 0;
   levels.forEach((l, idx) => {
@@ -945,73 +905,51 @@ function renderChronicleContent(body){
 }
 
 /* ============================================================
-   РАЗДЕЛ 7. МОДАЛКА ЗАДАНИЯ
+   МОДАЛКА
    ============================================================ */
 function renderTaskModalContent(){
   const inner = document.getElementById('task-modal-inner');
   if (!inner) return;
-  const level = levels[currentLevelIndex];
   const p = playerProgress[currentLevelIndex];
   const task = getCurrentTaskSource();
   const modal = document.getElementById('task-modal');
   modal.classList.remove('wide');
+  let body = ''; let showCheck = true;
 
-  let body = '';
-  let showCheck = true;
+  if (task.taskType === 'fill-blanks') body = renderFillBlanks(task, p);
+  else if (task.taskType === 'single-choice') body = renderSingleChoice(task, p);
+  else if (task.taskType === 'multi-choice') body = renderMultiChoice(task, p);
+  else if (task.taskType === 'order-and-term') body = renderOrderAndTerm(task, p);
+  else if (task.taskType === 'shelves') { body = renderShelves(task, p); modal.classList.add('wide'); }
+  else if (task.taskType === 'image-blanks') body = renderImageBlanks(task, p);
+  else if (task.taskType === 'angry-birds') { body = renderAngryBirds(task, p); showCheck = false; modal.classList.add('wide'); }
+  else if (task.taskType === 'map-route') { body = renderMapRoute(task, p); modal.classList.add('wide'); }
+  else if (task.taskType === 'step-select') body = renderStepSelect(task, p);
 
-  if (task.taskType === 'fill-blanks') {
-    body = renderFillBlanks(task, p);
-  } else if (task.taskType === 'single-choice') {
-    body = renderSingleChoice(task, p);
-  } else if (task.taskType === 'multi-choice') {
-    body = renderMultiChoice(task, p);
-  } else if (task.taskType === 'order-and-term') {
-    body = renderOrderAndTerm(task, p);
-  } else if (task.taskType === 'shelves') {
-    body = renderShelves(task, p);
-    modal.classList.add('wide');
-  } else if (task.taskType === 'image-blanks') {
-    body = renderImageBlanks(task, p);
-  } else if (task.taskType === 'angry-birds') {
-    body = renderAngryBirds(task, p);
-    showCheck = false;
-    modal.classList.add('wide');
-  } else if (task.taskType === 'map-route') {
-    body = renderMapRoute(task, p);
-  }
-
-  const attemptsHtml = task.showAttempts && p.shelfAttempts > 0
-    ? `<span class="task-attempts">Попыток: ${p.shelfAttempts}</span>`
-    : '';
-
+  const attemptsCount = (p.shelfAttempts || 0) + (p.stepAttempts || 0);
+  const attemptsHtml = task.showAttempts && attemptsCount > 0
+    ? `<span class="task-attempts">Попыток: ${attemptsCount}</span>` : '';
   const resetBtn = task.showReset
-    ? `<button class="btn-secondary" onclick="resetCurrentTask()">↺ Сбросить</button>`
-    : '';
-
+    ? `<button class="btn-secondary" onclick="resetCurrentTask()">↺ Сбросить</button>` : '';
   const checkBtn = showCheck
-    ? `<button class="btn-primary" onclick="checkAnswer()">Проверить решение</button>`
-    : '';
-
+    ? `<button class="btn-primary" onclick="checkAnswer()">Проверить решение</button>` : '';
   const actions = (showCheck || task.showReset)
-    ? `<div class="task-actions">${resetBtn}${checkBtn}</div>`
-    : '';
+    ? `<div class="task-actions">${resetBtn}${checkBtn}</div>` : '';
 
   inner.innerHTML = `
     <div class="task-header">
       <span>🎯 ${task.taskQuestion} ${attemptsHtml}</span>
-      <button class="task-close" onclick="closeTaskModal()" title="Закрыть задание и вернуться к диалогу">✕</button>
+      <button class="task-close" onclick="closeTaskModal()">✕</button>
     </div>
     <div>${body}</div>
     <div class="feedback" id="feedback-msg"></div>
     ${actions}`;
 
-  if (task.taskType === 'angry-birds') {
-    setTimeout(initAngryBirds, 60);
-  }
+  if (task.taskType === 'angry-birds') setTimeout(initAngryBirds, 60);
 }
 
 /* ============================================================
-   ТИП 1: fill-blanks
+   ТИПЫ ЗАДАНИЙ
    ============================================================ */
 function renderFillBlanks(task, p){
   let body = '<div class="fill-blank-sentence">';
@@ -1025,38 +963,26 @@ function renderFillBlanks(task, p){
       </select>`;
     }
   });
-  body += '</div>';
-  return body;
+  return body + '</div>';
 }
 function onSelectBlank(i, v){ playerProgress[currentLevelIndex].blankAnswers[i] = v; }
 
-/* ============================================================
-   ТИП 2: single-choice
-   ============================================================ */
 function renderSingleChoice(task, p){
   let body = '<div class="options-grid">';
   task.options.forEach((o, i) => {
     body += `<button class="option-btn ${p.selectedOption===i?'selected':''}" onclick="onSelectSingleChoice(${i})">${o.text}</button>`;
   });
-  body += '</div>';
-  return body;
+  return body + '</div>';
 }
-function onSelectSingleChoice(i){
-  playerProgress[currentLevelIndex].selectedOption = i;
-  renderTaskModalContent();
-}
+function onSelectSingleChoice(i){ playerProgress[currentLevelIndex].selectedOption = i; renderTaskModalContent(); }
 
-/* ============================================================
-   ТИП 3: multi-choice
-   ============================================================ */
 function renderMultiChoice(task, p){
   let body = '<div class="options-grid">';
   task.options.forEach((o, i) => {
     const sel = p.selectedOptions && p.selectedOptions.includes(i);
     body += `<button class="option-btn ${sel?'selected':''}" onclick="onToggleMultiChoice(${i})">${o.text}</button>`;
   });
-  body += '</div>';
-  return body;
+  return body + '</div>';
 }
 function onToggleMultiChoice(i){
   const p = playerProgress[currentLevelIndex];
@@ -1066,9 +992,6 @@ function onToggleMultiChoice(i){
   renderTaskModalContent();
 }
 
-/* ============================================================
-   ТИП 4: order-and-term
-   ============================================================ */
 function renderOrderAndTerm(task, p){
   const order = p.orderList || task.items.map((_, i) => i);
   const maxOrder = task.items.length;
@@ -1082,8 +1005,7 @@ function renderOrderAndTerm(task, p){
       <span>${it.text}</span>
     </div>`;
   });
-  body += '</div>';
-  return body;
+  return body + '</div>';
 }
 function onOrderChange(pos, v){
   const p = playerProgress[currentLevelIndex];
@@ -1095,11 +1017,7 @@ function onOrderChange(pos, v){
   renderTaskModalContent();
 }
 
-/* ============================================================
-   ТИП 5: shelves (полки/колонки)
-   ============================================================ */
 let shelfSelected = null;
-
 function renderShelves(task, p){
   const placements = p.shelfPlacements || {};
   const wrongItems = p.shelfWrongItems || {};
@@ -1109,60 +1027,42 @@ function renderShelves(task, p){
   function itemHtml(it){
     const isSel = shelfSelected === it.id;
     let media = '';
-    if (it.image) {
-      media = `<img class="shelf-item-img" src="${it.image}" alt="" onerror="this.style.display='none'">`;
-    } else if (it.svg) {
-      media = `<span class="shelf-item-img">${it.svg}</span>`;
-    }
+    if (it.image) media = `<img class="shelf-item-img" src="${it.image}" alt="" onerror="this.style.display='none'">`;
+    else if (it.svg) media = `<span class="shelf-item-img">${it.svg}</span>`;
     const txt = it.text ? `<span class="shelf-item-text">${it.text}</span>` : '';
     const imageOnly = (it.image && !it.text) ? ' image-only' : '';
     const bigCls = task.bigImages ? ' big-img' : '';
     const wrongCls = wrongItems[it.id] ? ' wrong' : '';
     const correctCls = correctItems[it.id] ? ' correct' : '';
     return `<div class="shelf-item${imageOnly}${bigCls}${wrongCls}${correctCls} ${isSel?'selected':''}"
-                 draggable="true"
-                 data-item="${it.id}"
+                 draggable="true" data-item="${it.id}"
                  onclick="onShelfItemClick('${it.id}', event)"
                  ondragstart="onShelfItemDragStart(event, '${it.id}')"
-                 ondragend="onShelfItemDragEnd(event)">
-              ${media}${txt}
-            </div>`;
+                 ondragend="onShelfItemDragEnd(event)">${media}${txt}</div>`;
   }
 
-  const poolHtml = poolItems.length
-    ? poolItems.map(itemHtml).join('')
-    : '<div class="pool-empty">✓ Все карточки распределены</div>';
-
+  const poolHtml = poolItems.length ? poolItems.map(itemHtml).join('') : '<div class="pool-empty">✓ Все карточки распределены</div>';
   const shelvesHtml = task.shelves.map(sh => {
     const items = task.items.filter(it => placements[it.id] === sh.id);
     const hasName = sh.title && sh.title.trim() !== '';
-    return `<div class="shelf ${hasName ? '' : 'no-name'}"
-                 style="--shelf-color:${sh.color || '#d4a359'}"
+    return `<div class="shelf ${hasName ? '' : 'no-name'}" style="--shelf-color:${sh.color || '#d4a359'}"
                  onclick="onShelfClick('${sh.id}', event)"
                  ondragover="onShelfDragOver(event, '${sh.id}')"
                  ondragleave="onShelfDragLeave(event)"
                  ondrop="onShelfDrop(event, '${sh.id}')">
               <div class="shelf-title ${hasName ? '' : 'no-name'}">
-                ${hasName ? sh.title : ''}
-                <span class="shelf-count">(${items.length})</span>
+                ${hasName ? sh.title : ''}<span class="shelf-count">(${items.length})</span>
               </div>
               ${sh.desc ? `<div class="shelf-desc">${sh.desc}</div>` : ''}
-              <div class="shelf-items">
-                ${items.length ? items.map(itemHtml).join('') : '<div class="shelf-empty">Пусто</div>'}
-              </div>
+              <div class="shelf-items">${items.length ? items.map(itemHtml).join('') : '<div class="shelf-empty">Пусто</div>'}</div>
             </div>`;
   }).join('');
 
   const rowClass = task.isTwoColumns ? 'shelves-row shelf-row two-columns' : 'shelves-row';
-
-  return `
-    <p class="shelves-hint">💡 Кликните карточку, затем колонку — или перетащите мышью.</p>
+  return `<p class="shelves-hint">💡 Кликните карточку, затем колонку — или перетащите мышью.</p>
     <div class="shelves-wrap">
-      <div class="shelves-pool"
-           onclick="onShelvesPoolClick(event)"
-           ondragover="onShelvesPoolDragOver(event)"
-           ondragleave="onShelvesPoolDragLeave(event)"
-           ondrop="onShelvesPoolDrop(event)">
+      <div class="shelves-pool" onclick="onShelvesPoolClick(event)"
+           ondragover="onShelvesPoolDragOver(event)" ondragleave="onShelvesPoolDragLeave(event)" ondrop="onShelvesPoolDrop(event)">
         <div class="shelves-pool-label">📦 Не размещено (${poolItems.length})</div>
         <div class="shelves-pool-items">${poolHtml}</div>
       </div>
@@ -1170,39 +1070,25 @@ function renderShelves(task, p){
     </div>`;
 }
 
-function clearShelfHighlights(){
-  const p = playerProgress[currentLevelIndex];
-  p.shelfWrongItems = {};
-  p.shelfCorrectItems = {};
-}
-
-function onShelfItemClick(itemId, e){
-  clearShelfHighlights();
-  e.stopPropagation();
-  shelfSelected = (shelfSelected === itemId) ? null : itemId;
-  renderTaskModalContent();
-}
+function clearShelfHighlights(){ const p = playerProgress[currentLevelIndex]; p.shelfWrongItems = {}; p.shelfCorrectItems = {}; }
+function onShelfItemClick(itemId, e){ clearShelfHighlights(); e.stopPropagation(); shelfSelected = (shelfSelected === itemId) ? null : itemId; renderTaskModalContent(); }
 function onShelfClick(shelfId, e){
   if (e.target.closest('.shelf-item')) return;
   if (!shelfSelected) return;
-  e.stopPropagation();
-  clearShelfHighlights();
+  e.stopPropagation(); clearShelfHighlights();
   const p = playerProgress[currentLevelIndex];
   if (!p.shelfPlacements) p.shelfPlacements = {};
   p.shelfPlacements[shelfSelected] = shelfId;
-  shelfSelected = null;
-  renderTaskModalContent();
+  shelfSelected = null; renderTaskModalContent();
 }
 function onShelvesPoolClick(e){
   if (e.target.closest('.shelf-item')) return;
   if (!shelfSelected) return;
-  e.stopPropagation();
-  clearShelfHighlights();
+  e.stopPropagation(); clearShelfHighlights();
   const p = playerProgress[currentLevelIndex];
   if (!p.shelfPlacements) p.shelfPlacements = {};
   delete p.shelfPlacements[shelfSelected];
-  shelfSelected = null;
-  renderTaskModalContent();
+  shelfSelected = null; renderTaskModalContent();
 }
 function onShelfItemDragStart(e, itemId){
   clearShelfHighlights();
@@ -1213,53 +1099,37 @@ function onShelfItemDragStart(e, itemId){
   e.stopPropagation();
 }
 function onShelfItemDragEnd(e){ e.currentTarget.classList.remove('dragging'); }
-function onShelfDragOver(e, shelfId){
-  e.preventDefault(); e.dataTransfer.dropEffect = 'move';
-  e.currentTarget.classList.add('drag-over');
-}
+function onShelfDragOver(e, shelfId){ e.preventDefault(); e.dataTransfer.dropEffect = 'move'; e.currentTarget.classList.add('drag-over'); }
 function onShelfDragLeave(e){ e.currentTarget.classList.remove('drag-over'); }
 function onShelfDrop(e, shelfId){
   e.preventDefault(); e.stopPropagation();
-  e.currentTarget.classList.remove('drag-over');
-  clearShelfHighlights();
+  e.currentTarget.classList.remove('drag-over'); clearShelfHighlights();
   const itemId = e.dataTransfer.getData('text/plain');
   if (!itemId) return;
   const p = playerProgress[currentLevelIndex];
   if (!p.shelfPlacements) p.shelfPlacements = {};
   p.shelfPlacements[itemId] = shelfId;
-  shelfSelected = null;
-  renderTaskModalContent();
+  shelfSelected = null; renderTaskModalContent();
 }
-function onShelvesPoolDragOver(e){
-  e.preventDefault(); e.dataTransfer.dropEffect = 'move';
-  e.currentTarget.classList.add('drag-over');
-}
+function onShelvesPoolDragOver(e){ e.preventDefault(); e.dataTransfer.dropEffect = 'move'; e.currentTarget.classList.add('drag-over'); }
 function onShelvesPoolDragLeave(e){ e.currentTarget.classList.remove('drag-over'); }
 function onShelvesPoolDrop(e){
   e.preventDefault(); e.stopPropagation();
-  e.currentTarget.classList.remove('drag-over');
-  clearShelfHighlights();
+  e.currentTarget.classList.remove('drag-over'); clearShelfHighlights();
   const itemId = e.dataTransfer.getData('text/plain');
   if (!itemId) return;
   const p = playerProgress[currentLevelIndex];
   if (!p.shelfPlacements) p.shelfPlacements = {};
   delete p.shelfPlacements[itemId];
-  shelfSelected = null;
-  renderTaskModalContent();
+  shelfSelected = null; renderTaskModalContent();
 }
-
 function resetCurrentTask(){
   const p = playerProgress[currentLevelIndex];
-  p.shelfPlacements = {};
-  p.shelfWrongItems = {};
-  p.shelfCorrectItems = {};
-  shelfSelected = null;
-  renderTaskModalContent();
+  p.shelfPlacements = {}; p.shelfWrongItems = {}; p.shelfCorrectItems = {};
+  p.stepSelections = {}; p.stepWrong = null; p.stepCorrect = null; p.stepSelectOpen = null;
+  shelfSelected = null; renderTaskModalContent();
 }
 
-/* ============================================================
-   ТИП 6: image-blanks
-   ============================================================ */
 function renderImageBlanks(task, p){
   let body = '';
   task.items.forEach((it, i) => {
@@ -1284,7 +1154,95 @@ function onFarmingSelect(i, v){
 }
 
 /* ============================================================
-   ТИП 7: angry-birds
+   STEP-SELECT (5 шагов, у каждого — список из 5 событий)
+   ============================================================ */
+function renderStepSelect(task, p){
+  if (!p.stepSelections) p.stepSelections = {};
+  const openStep = (typeof p.stepSelectOpen === 'number') ? p.stepSelectOpen : null;
+  const wrong = p.stepWrong || {};
+  const correct = p.stepCorrect || {};
+
+  let body = '<p class="shelves-hint">💡 Нажмите на шаг, чтобы открыть список событий, и выберите верное. Нажмите ещё раз — список закроется.</p>';
+  body += '<div class="step-select-wrap">';
+  for (let i = 0; i < task.stepCount; i++) {
+    const sel = p.stepSelections[i];
+    const ev = sel ? task.stepEvents.find(e => e.id === sel) : null;
+    const wCls = wrong[i] ? ' wrong' : '';
+    const cCls = correct[i] ? ' correct' : '';
+    const oCls = (openStep === i) ? ' open' : '';
+
+    body += `<div class="step-cell${wCls}${cCls}${oCls}" onclick="onStepClick(${i})">`;
+    body += `<div class="step-num">ШАГ ${i + 1}</div>`;
+    body += `<div class="step-value">${ev ? ev.text : '<span class="step-empty">— нажмите и выберите событие —</span>'}</div>`;
+
+    if (openStep === i) {
+      body += `<div class="step-options">`;
+      task.stepEvents.forEach(e => {
+        const isSel = sel === e.id;
+        body += `<button class="step-option${isSel ? ' selected' : ''}" onclick="onStepSelect(${i}, '${e.id}', event)">${e.text}</button>`;
+      });
+      body += `</div>`;
+    }
+
+    body += `</div>`;
+  }
+  body += '</div>';
+  return body;
+}
+
+function onStepClick(i){
+  const p = playerProgress[currentLevelIndex];
+  p.stepSelectOpen = (p.stepSelectOpen === i) ? null : i;
+  renderTaskModalContent();
+}
+
+function onStepSelect(i, eventId, e){
+  if (e) e.stopPropagation();
+  const p = playerProgress[currentLevelIndex];
+  if (!p.stepSelections) p.stepSelections = {};
+  p.stepSelections[i] = eventId;
+  p.stepSelectOpen = null;
+  p.stepWrong = null;
+  p.stepCorrect = null;
+  renderTaskModalContent();
+}
+
+function checkStepSelect(task, p){
+  const sel = p.stepSelections || {};
+  const wrong = {};
+  const correct = {};
+  let allCorrect = true;
+  let allPlaced = true;
+
+  for (let i = 0; i < task.stepCount; i++) {
+    if (!sel[i]) { allPlaced = false; continue; }
+    if (sel[i] === task.stepCorrect[i]) correct[i] = true;
+    else { wrong[i] = true; allCorrect = false; }
+  }
+
+  p.stepWrong = wrong;
+  p.stepCorrect = correct;
+
+  if (!allPlaced) {
+    renderTaskModalContent();
+    showFeedback('❌ Заполните все шаги.', false);
+    return;
+  }
+
+  p.stepAttempts = (p.stepAttempts || 0) + 1;
+  renderTaskModalContent();
+
+  if (allCorrect) {
+    completeLevel();
+  } else {
+    errorsCount++;
+    updateStats();
+    showFeedback('❌ Есть ошибки. Красные шаги — неверно.', false);
+  }
+}
+
+/* ============================================================
+   ANGRY BIRDS
    ============================================================ */
 let abState = null;
 let abAnimId = null;
@@ -1301,12 +1259,10 @@ function getAbAudio(){
     return abAudioCtx;
   } catch(e){ return null; }
 }
-
 function abSfxLaunch(){
   const ctx = getAbAudio(); if (!ctx) return;
   const t0 = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const g = ctx.createGain();
+  const osc = ctx.createOscillator(); const g = ctx.createGain();
   osc.type = 'triangle';
   osc.frequency.setValueAtTime(220, t0);
   osc.frequency.exponentialRampToValueAtTime(80, t0 + 0.18);
@@ -1315,13 +1271,10 @@ function abSfxLaunch(){
   osc.connect(g).connect(ctx.destination);
   osc.start(t0); osc.stop(t0 + 0.24);
 }
-
 function abSfxWhistle(){
   const ctx = getAbAudio(); if (!ctx) return;
-  const t0 = ctx.currentTime;
-  const dur = 0.6;
-  const osc = ctx.createOscillator();
-  const g = ctx.createGain();
+  const t0 = ctx.currentTime; const dur = 0.6;
+  const osc = ctx.createOscillator(); const g = ctx.createGain();
   osc.type = 'sine';
   osc.frequency.setValueAtTime(1500, t0);
   osc.frequency.exponentialRampToValueAtTime(700, t0 + dur);
@@ -1330,25 +1283,19 @@ function abSfxWhistle(){
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   osc.connect(g).connect(ctx.destination);
   osc.start(t0); osc.stop(t0 + dur + 0.02);
-
   const len = Math.floor(ctx.sampleRate * dur);
   const buf = ctx.createBuffer(1, len, ctx.sampleRate);
   const d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) {
-    const t = i / len;
-    d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * t) * 0.5;
-  }
+  for (let i = 0; i < len; i++) { const t = i / len; d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * t) * 0.5; }
   const src = ctx.createBufferSource(); src.buffer = buf;
   const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 0.8;
   const ng = ctx.createGain(); ng.gain.value = 0.07;
   src.connect(bp).connect(ng).connect(ctx.destination);
   src.start(t0);
 }
-
 function abSfxFire(){
   const ctx = getAbAudio(); if (!ctx) return;
-  const t0 = ctx.currentTime;
-  const dur = 1.8;
+  const t0 = ctx.currentTime; const dur = 1.8;
   const len = Math.floor(ctx.sampleRate * dur);
   const buf = ctx.createBuffer(1, len, ctx.sampleRate);
   const d = buf.getChannelData(0);
@@ -1364,11 +1311,9 @@ function abSfxFire(){
   const g = ctx.createGain(); g.gain.value = 0.22;
   src.connect(lp).connect(g).connect(ctx.destination);
   src.start(t0);
-
   for (let i = 0; i < 14; i++) {
     const tt = t0 + 0.08 + Math.random() * (dur - 0.3);
-    const o = ctx.createOscillator();
-    const cg = ctx.createGain();
+    const o = ctx.createOscillator(); const cg = ctx.createGain();
     o.type = 'square';
     o.frequency.setValueAtTime(90 + Math.random() * 260, tt);
     cg.gain.setValueAtTime(0.05, tt);
@@ -1377,12 +1322,10 @@ function abSfxFire(){
     o.start(tt); o.stop(tt + 0.05);
   }
 }
-
 function abSfxThud(){
   const ctx = getAbAudio(); if (!ctx) return;
   const t0 = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const g = ctx.createGain();
+  const osc = ctx.createOscillator(); const g = ctx.createGain();
   osc.type = 'sine';
   osc.frequency.setValueAtTime(170, t0);
   osc.frequency.exponentialRampToValueAtTime(50, t0 + 0.18);
@@ -1393,31 +1336,19 @@ function abSfxThud(){
 }
 
 function renderAngryBirds(task, p){
-  return `
-    <div class="ab-wrap">
+  return `<div class="ab-wrap">
       <div class="ab-canvas-wrap">
         <canvas id="ab-canvas" width="840" height="460"></canvas>
         <div class="ab-hud">🕊️ Голуби: <span id="ab-shots">5</span>/5 · Попыток: <span id="ab-attempts">0</span></div>
         <div class="ab-msg" id="ab-msg">Потяни голубя на рогатке назад и отпусти!</div>
       </div>
       <div class="ab-hint">🎯 Целься в красную крышу древлян. Не попади в союзные племена — поляне, северяне, радимичи, вятичи.</div>
-      <div class="ab-controls">
-        <button class="btn-secondary" onclick="resetAngryBirds()">↺ Заново</button>
-      </div>
+      <div class="ab-controls"><button class="btn-secondary" onclick="resetAngryBirds()">↺ Заново</button></div>
     </div>`;
 }
 
-function stopAngryBirds(){
-  if (abAnimId) { cancelAnimationFrame(abAnimId); abAnimId = null; }
-  abState = null;
-}
-
-function resetAngryBirds(){
-  const p = playerProgress[currentLevelIndex];
-  p.ab = null;
-  stopAngryBirds();
-  renderTaskModalContent();
-}
+function stopAngryBirds(){ if (abAnimId) { cancelAnimationFrame(abAnimId); abAnimId = null; } abState = null; }
+function resetAngryBirds(){ const p = playerProgress[currentLevelIndex]; p.ab = null; stopAngryBirds(); renderTaskModalContent(); }
 
 function initAngryBirds(){
   stopAngryBirds();
@@ -1425,14 +1356,8 @@ function initAngryBirds(){
   if (!canvas) return;
   const wrap = canvas.parentElement;
   const ctx = canvas.getContext('2d');
-
-  const W = 840, H = 460;
-  const GROUND_Y = 360;
-  const SLING_X = 80, SLING_Y = 285;
-  const MAX_PULL = 80;
-  const GRAVITY = 0.26;
-  const VEL_SCALE = 0.27;
-  const MAX_SHOTS = 5;
+  const W = 840, H = 460, GROUND_Y = 360, SLING_X = 80, SLING_Y = 285;
+  const MAX_PULL = 80, GRAVITY = 0.26, VEL_SCALE = 0.27, MAX_SHOTS = 5;
 
   const cssW = Math.max(280, Math.min(900, (wrap && wrap.clientWidth) || W));
   const scale = cssW / W;
@@ -1445,7 +1370,6 @@ function initAngryBirds(){
 
   const p = playerProgress[currentLevelIndex];
   const saved = p.ab;
-
   const TRIBES_DEF = [
     { id:'polyane',   name:'Поляне',   x:264, w:86, h:72, roofColor:'#4a90e2', isTarget:false },
     { id:'severyane', name:'Северяне', x:380, w:86, h:72, roofColor:'#4caf50', isTarget:false },
@@ -1459,19 +1383,10 @@ function initAngryBirds(){
     shots: saved && typeof saved.shots === 'number' ? saved.shots : MAX_SHOTS,
     attempts: saved && typeof saved.attempts === 'number' ? saved.attempts : 0,
     bird: { x: SLING_X, y: SLING_Y, vx: 0, vy: 0, radius: 11, rotation: 0 },
-    dragging: false,
-    particles: [],
-    trail: [],
+    dragging: false, particles: [], trail: [],
     tribes: TRIBES_DEF.map((t, i) => {
       const wasBurning = saved && saved.burningFlags ? !!saved.burningFlags[i] : false;
-      return {
-        ...t,
-        y: GROUND_Y - t.h,
-        burning: wasBurning,
-        burnProgress: wasBurning ? 1 : 0,
-        hitTimer: 0,
-        shakeSeed: Math.random() * 100
-      };
+      return { ...t, y: GROUND_Y - t.h, burning: wasBurning, burnProgress: wasBurning ? 1 : 0, hitTimer: 0 };
     }),
     gameEnded: saved ? !!saved.gameEnded : false,
     won: saved ? !!saved.won : false
@@ -1479,21 +1394,11 @@ function initAngryBirds(){
   abState = s;
 
   function updateHud(){
-    const sh = document.getElementById('ab-shots');
-    if (sh) sh.textContent = s.shots;
-    const at = document.getElementById('ab-attempts');
-    if (at) at.textContent = s.attempts;
+    const sh = document.getElementById('ab-shots'); if (sh) sh.textContent = s.shots;
+    const at = document.getElementById('ab-attempts'); if (at) at.textContent = s.attempts;
   }
   function updateMsg(t){ const el = document.getElementById('ab-msg'); if (el) el.textContent = t; }
-  function saveState(){
-    p.ab = {
-      shots: s.shots,
-      attempts: s.attempts,
-      burningFlags: s.tribes.map(t => t.burning),
-      gameEnded: s.gameEnded,
-      won: s.won
-    };
-  }
+  function saveState(){ p.ab = { shots: s.shots, attempts: s.attempts, burningFlags: s.tribes.map(t => t.burning), gameEnded: s.gameEnded, won: s.won }; }
   updateHud();
 
   if (s.gameEnded) {
@@ -1504,27 +1409,19 @@ function initAngryBirds(){
       updateMsg('❌ Голуби кончились. Нажмите «Заново».');
       showFeedback('❌ Голуби кончились. Нажмите «Заново» и попробуйте снова.', false);
     }
-    draw(performance.now());
-    return;
+    draw(performance.now()); return;
   }
 
   function getPos(e){
     const rect = canvas.getBoundingClientRect();
     const pt = e.touches ? e.touches[0] : e;
-    return {
-      x: (pt.clientX - rect.left) * (W / rect.width),
-      y: (pt.clientY - rect.top) * (H / rect.height)
-    };
+    return { x: (pt.clientX - rect.left) * (W / rect.width), y: (pt.clientY - rect.top) * (H / rect.height) };
   }
   function onDown(e){
     getAbAudio();
     if (s.phase !== 'aim' || s.gameEnded) return;
     const pt = getPos(e);
-    if (Math.hypot(pt.x - s.bird.x, pt.y - s.bird.y) < 50) {
-      s.dragging = true;
-      s.phase = 'drag';
-      updateMsg('Отпусти, чтобы запустить!');
-    }
+    if (Math.hypot(pt.x - s.bird.x, pt.y - s.bird.y) < 50) { s.dragging = true; s.phase = 'drag'; updateMsg('Отпусти, чтобы запустить!'); }
   }
   function onMove(e){
     if (!s.dragging) return;
@@ -1533,26 +1430,20 @@ function initAngryBirds(){
     const d = Math.hypot(dx, dy);
     if (d > MAX_PULL) { dx = dx / d * MAX_PULL; dy = dy / d * MAX_PULL; }
     if (dx > 0) dx = 0;
-    s.bird.x = SLING_X + dx;
-    s.bird.y = SLING_Y + dy;
+    s.bird.x = SLING_X + dx; s.bird.y = SLING_Y + dy;
   }
   function onUp(){
     if (!s.dragging) return;
     s.dragging = false;
     if (Math.hypot(s.bird.x - SLING_X, s.bird.y - SLING_Y) < 8) {
-      s.bird.x = SLING_X; s.bird.y = SLING_Y;
-      s.phase = 'aim';
-      updateMsg('Потяни голубя сильнее!');
-      return;
+      s.bird.x = SLING_X; s.bird.y = SLING_Y; s.phase = 'aim';
+      updateMsg('Потяни голубя сильнее!'); return;
     }
     s.phase = 'fly';
     s.bird.vx = (SLING_X - s.bird.x) * VEL_SCALE;
     s.bird.vy = (SLING_Y - s.bird.y) * VEL_SCALE;
-    s.attempts++;
-    updateHud();
-    saveState();
-    abSfxLaunch();
-    setTimeout(abSfxWhistle, 40);
+    s.attempts++; updateHud(); saveState();
+    abSfxLaunch(); setTimeout(abSfxWhistle, 40);
     updateMsg('🕊️ Голубь летит...');
   }
 
@@ -1572,8 +1463,7 @@ function initAngryBirds(){
   function endFlight(result){
     if (s.phase !== 'fly') return;
     if (result === 'win') {
-      s.phase = 'burning';
-      saveState();
+      s.phase = 'burning'; saveState();
       updateMsg('🔥 Древляне горят! Искоростень пал!');
       setTimeout(() => finishAngryBirds(true), 1900);
       return;
@@ -1581,48 +1471,31 @@ function initAngryBirds(){
     s.phase = 'ended';
     const delay = result === 'wrong' ? 900 : 550;
     setTimeout(() => {
-      s.shots--;
-      updateHud();
-      saveState();
-      if (s.shots <= 0) {
-        finishAngryBirds(false);
-      } else {
+      s.shots--; updateHud(); saveState();
+      if (s.shots <= 0) finishAngryBirds(false);
+      else {
         s.bird.x = SLING_X; s.bird.y = SLING_Y;
         s.bird.vx = 0; s.bird.vy = 0; s.bird.rotation = 0;
-        s.trail = [];
-        s.phase = 'aim';
+        s.trail = []; s.phase = 'aim';
         updateMsg('Потяни голубя на рогатке и отпусти!');
       }
     }, delay);
   }
 
   function finishAngryBirds(win){
-    s.gameEnded = true;
-    s.won = win;
-    saveState();
+    s.gameEnded = true; s.won = win; saveState();
     if (win) {
       const commentary = 'По преданию, Ольга попросила у древлян по три голубя и воробья с каждого двора, привязала к их лапкам горящую паклю и выпустила — так был сожжён город Искоростень.';
       updateMsg('🔥 Искоростень сожжён!');
       showFeedback('✅ ' + commentary, true);
-      if (!p.completed) {
-        p.completed = true;
-        setTimeout(showSuccessLetter, 1000);
-      }
+      if (!p.completed) { p.completed = true; setTimeout(showSuccessLetter, 1000); }
     } else {
       updateMsg('❌ Голуби кончились. Нажмите «Заново».');
       showFeedback('❌ Голуби кончились. Нажмите «Заново» и попробуйте снова.', false);
     }
   }
 
-  function roundRect(x, y, w, h, r){
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
+  function roundRect(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 
   function drawFlame(x, y, sc, time){
     const flick = 0.85 + 0.25 * Math.abs(Math.sin(time * 0.012 + x * 0.1));
@@ -1630,186 +1503,104 @@ function initAngryBirds(){
     g.addColorStop(0, 'rgba(255,245,170,0.95)');
     g.addColorStop(0.45, 'rgba(255,150,40,0.7)');
     g.addColorStop(1, 'rgba(255,60,0,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(x, y, 16 * sc, 0, Math.PI * 2); ctx.fill();
-
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 16 * sc, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = 'rgba(255,160,30,0.95)';
     ctx.beginPath();
-    ctx.moveTo(x - 5 * sc, y + 3 * sc);
-    ctx.quadraticCurveTo(x - 6 * sc, y - 7 * sc * flick, x, y - 14 * sc * flick);
-    ctx.quadraticCurveTo(x + 6 * sc, y - 7 * sc * flick, x + 5 * sc, y + 3 * sc);
+    ctx.moveTo(x - 5*sc, y + 3*sc);
+    ctx.quadraticCurveTo(x - 6*sc, y - 7*sc*flick, x, y - 14*sc*flick);
+    ctx.quadraticCurveTo(x + 6*sc, y - 7*sc*flick, x + 5*sc, y + 3*sc);
     ctx.closePath(); ctx.fill();
-
     ctx.fillStyle = 'rgba(255,240,160,0.98)';
     ctx.beginPath();
-    ctx.moveTo(x - 2.5 * sc, y + 2 * sc);
-    ctx.quadraticCurveTo(x - 2.5 * sc, y - 3 * sc * flick, x, y - 8 * sc * flick);
-    ctx.quadraticCurveTo(x + 2.5 * sc, y - 3 * sc * flick, x + 2.5 * sc, y + 2 * sc);
+    ctx.moveTo(x - 2.5*sc, y + 2*sc);
+    ctx.quadraticCurveTo(x - 2.5*sc, y - 3*sc*flick, x, y - 8*sc*flick);
+    ctx.quadraticCurveTo(x + 2.5*sc, y - 3*sc*flick, x + 2.5*sc, y + 2*sc);
     ctx.closePath(); ctx.fill();
   }
 
   function drawPigeon(b, time){
-    ctx.save();
-    ctx.translate(b.x, b.y);
-    ctx.rotate(b.rotation || 0);
+    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rotation || 0);
     const r = b.radius;
-
     ctx.fillStyle = '#e6e6dc';
-    ctx.beginPath();
-    ctx.moveTo(-r - 2, -2);
-    ctx.lineTo(-r - 12, -7);
-    ctx.lineTo(-r - 10, 2);
-    ctx.lineTo(-r - 12, 7);
-    ctx.closePath(); ctx.fill();
-
-    ctx.fillStyle = '#f7f7f0';
-    ctx.beginPath();
-    ctx.ellipse(0, 0, r + 3, r, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#dcdcd2';
-    ctx.beginPath();
-    ctx.ellipse(-3, -3, r * 0.65, r * 0.42, -0.35, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#f7f7f0';
-    ctx.beginPath();
-    ctx.arc(10, -4, 7, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#f5a623';
-    ctx.beginPath();
-    ctx.moveTo(15, -5);
-    ctx.lineTo(23, -3);
-    ctx.lineTo(15, -1);
-    ctx.closePath(); ctx.fill();
-
-    ctx.fillStyle = '#1a0e06';
-    ctx.beginPath();
-    ctx.arc(12, -6, 1.6, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = '#c98a3a';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(-4, r - 1);
-    ctx.lineTo(-7, r + 7);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#5a3a1e';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(-7, r + 7);
-    ctx.lineTo(-13, r + 12);
-    ctx.stroke();
-
+    ctx.beginPath(); ctx.moveTo(-r-2,-2); ctx.lineTo(-r-12,-7); ctx.lineTo(-r-10,2); ctx.lineTo(-r-12,7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f7f7f0'; ctx.beginPath(); ctx.ellipse(0,0,r+3,r,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#dcdcd2'; ctx.beginPath(); ctx.ellipse(-3,-3,r*0.65,r*0.42,-0.35,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#f7f7f0'; ctx.beginPath(); ctx.arc(10,-4,7,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#f5a623'; ctx.beginPath(); ctx.moveTo(15,-5); ctx.lineTo(23,-3); ctx.lineTo(15,-1); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#1a0e06'; ctx.beginPath(); ctx.arc(12,-6,1.6,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#c98a3a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-4,r-1); ctx.lineTo(-7,r+7); ctx.stroke();
+    ctx.strokeStyle = '#5a3a1e'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-7,r+7); ctx.lineTo(-13,r+12); ctx.stroke();
     drawFlame(-14, r + 9, 0.8, time);
-
     ctx.restore();
   }
 
   function drawTribe(t, time){
     if (t.burnProgress >= 1) return;
     const alpha = Math.max(0, 1 - t.burnProgress);
-    ctx.save();
-    ctx.globalAlpha = alpha;
-
+    ctx.save(); ctx.globalAlpha = alpha;
     const shake = t.hitTimer > 0 ? Math.sin(t.hitTimer * 1.4) * 3 : 0;
-    const x = t.x + shake;
-    const y = t.y;
-    const w = t.w, h = t.h;
-
+    const x = t.x + shake; const y = t.y; const w = t.w, h = t.h;
     if (t.burning) {
-      const gx = x + w / 2, gy = y + h / 2;
-      const glow = ctx.createRadialGradient(gx, gy, 8, gx, gy, w * 1.5);
+      const gx = x + w/2, gy = y + h/2;
+      const glow = ctx.createRadialGradient(gx, gy, 8, gx, gy, w*1.5);
       glow.addColorStop(0, 'rgba(255,160,50,0.55)');
       glow.addColorStop(1, 'rgba(255,80,0,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(gx, gy, w * 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(gx, gy, w*1.5, 0, Math.PI*2); ctx.fill();
     }
-
     const flash = t.hitTimer > 0 && Math.floor(t.hitTimer / 5) % 2 === 0;
-
     ctx.fillStyle = flash ? '#e55353' : '#6b4423';
-    ctx.fillRect(x, y + h * 0.42, w, h * 0.58);
-    ctx.strokeStyle = 'rgba(0,0,0,0.22)';
-    ctx.lineWidth = 1.5;
-    for (let i = 1; i < 4; i++) {
-      const px = x + (w / 4) * i;
-      ctx.beginPath(); ctx.moveTo(px, y + h * 0.44); ctx.lineTo(px, y + h); ctx.stroke();
-    }
-
+    ctx.fillRect(x, y + h*0.42, w, h*0.58);
+    ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 1.5;
+    for (let i = 1; i < 4; i++) { const px = x + (w/4)*i; ctx.beginPath(); ctx.moveTo(px, y + h*0.44); ctx.lineTo(px, y + h); ctx.stroke(); }
     ctx.fillStyle = flash ? '#ffaaaa' : t.roofColor;
-    ctx.beginPath();
-    ctx.moveTo(x - 9, y + h * 0.46);
-    ctx.lineTo(x + w / 2, y);
-    ctx.lineTo(x + w + 9, y + h * 0.46);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,0.28)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
+    ctx.beginPath(); ctx.moveTo(x-9, y + h*0.46); ctx.lineTo(x + w/2, y); ctx.lineTo(x + w+9, y + h*0.46); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#3a2418';
     ctx.beginPath();
-    ctx.moveTo(x + w / 2 - 10, y + h);
-    ctx.lineTo(x + w / 2 - 10, y + h * 0.74);
-    ctx.quadraticCurveTo(x + w / 2, y + h * 0.60, x + w / 2 + 10, y + h * 0.74);
-    ctx.lineTo(x + w / 2 + 10, y + h);
+    ctx.moveTo(x + w/2 - 10, y + h);
+    ctx.lineTo(x + w/2 - 10, y + h*0.74);
+    ctx.quadraticCurveTo(x + w/2, y + h*0.60, x + w/2 + 10, y + h*0.74);
+    ctx.lineTo(x + w/2 + 10, y + h);
     ctx.closePath(); ctx.fill();
-
-    const winY = y + h * 0.60;
+    const winY = y + h*0.60;
     ctx.fillStyle = t.burning ? '#ffdd44' : '#f5c842';
-    ctx.fillRect(x + 12, winY, 10, 10);
-    ctx.fillRect(x + w - 22, winY, 10, 10);
+    ctx.fillRect(x+12, winY, 10, 10); ctx.fillRect(x+w-22, winY, 10, 10);
     ctx.strokeStyle = '#6b4423'; ctx.lineWidth = 1.5;
-    for (const wx of [x + 12, x + w - 22]) {
-      ctx.beginPath(); ctx.moveTo(wx + 5, winY); ctx.lineTo(wx + 5, winY + 10); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(wx, winY + 5); ctx.lineTo(wx + 10, winY + 5); ctx.stroke();
+    for (const wx of [x+12, x+w-22]) {
+      ctx.beginPath(); ctx.moveTo(wx+5, winY); ctx.lineTo(wx+5, winY+10); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(wx, winY+5); ctx.lineTo(wx+10, winY+5); ctx.stroke();
     }
-
-    const name = t.name;
     ctx.font = 'bold 20px Georgia, serif';
-    const tw = ctx.measureText(name).width;
+    const tw = ctx.measureText(t.name).width;
     const pw = tw + 24, ph = 30;
-    const px = x + w / 2 - pw / 2;
-    const py = y - 48;
+    const px = x + w/2 - pw/2, py = y - 48;
     roundRect(px, py, pw, ph, 8);
     ctx.fillStyle = '#f4ebd8';
     ctx.strokeStyle = t.isTarget ? '#b83a3a' : '#8c6239';
-    ctx.lineWidth = 2.5;
-    ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#3d2e1e';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(name, x + w / 2, py + ph / 2 + 1);
-
+    ctx.lineWidth = 2.5; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#3d2e1e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(t.name, x + w/2, py + ph/2 + 1);
     if (t.isTarget && !t.burning) {
       const pulse = 0.5 + 0.5 * Math.sin(time * 0.006);
       ctx.fillStyle = `rgba(229, 83, 83, ${0.55 + 0.45 * pulse})`;
       ctx.font = 'bold 15px Georgia, serif';
-      ctx.fillText('🔥 ЦЕЛЬ', x + w / 2, py - 12);
+      ctx.fillText('🔥 ЦЕЛЬ', x + w/2, py - 12);
     }
-
     if (t.burning) {
       for (let i = 0; i < 3; i++) {
-        const fx = x + w * (0.2 + 0.3 * i) + Math.sin(time * 0.01 + i) * 3;
-        const fy = y + h * 0.18 - 4 + Math.sin(time * 0.013 + i * 2) * 3;
-        drawFlame(fx, fy, 0.7 + 0.15 * Math.sin(time * 0.008 + i), time);
+        const fx = x + w*(0.2 + 0.3*i) + Math.sin(time*0.01+i)*3;
+        const fy = y + h*0.18 - 4 + Math.sin(time*0.013+i*2)*3;
+        drawFlame(fx, fy, 0.7 + 0.15*Math.sin(time*0.008+i), time);
       }
-      drawFlame(x + w / 2, y + h * 0.5, 0.9, time);
+      drawFlame(x + w/2, y + h*0.5, 0.9, time);
     }
-
     ctx.restore();
   }
 
   function drawBackground(time){
     const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-    sky.addColorStop(0, '#16264d');
-    sky.addColorStop(0.55, '#4a3a6b');
-    sky.addColorStop(1, '#d97a4a');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, GROUND_Y);
-
+    sky.addColorStop(0, '#16264d'); sky.addColorStop(0.55, '#4a3a6b'); sky.addColorStop(1, '#d97a4a');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, GROUND_Y);
     ctx.fillStyle = 'rgba(255,255,255,0.55)';
     const stars = [[60,40],[140,70],[220,30],[320,60],[420,25],[520,55],[610,35],[700,65],[780,40]];
     for (const [sx, sy] of stars) {
@@ -1818,89 +1609,52 @@ function initAngryBirds(){
       ctx.beginPath(); ctx.arc(sx, sy, 1.6, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
-
     const sunX = 700, sunY = 300;
     const sunG = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 170);
     sunG.addColorStop(0, 'rgba(255,210,130,0.95)');
     sunG.addColorStop(0.35, 'rgba(255,150,80,0.55)');
     sunG.addColorStop(1, 'rgba(255,90,50,0)');
-    ctx.fillStyle = sunG;
-    ctx.beginPath(); ctx.arc(sunX, sunY, 170, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,225,160,0.9)';
-    ctx.beginPath(); ctx.arc(sunX, sunY, 34, 0, Math.PI * 2); ctx.fill();
-
+    ctx.fillStyle = sunG; ctx.beginPath(); ctx.arc(sunX, sunY, 170, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,225,160,0.9)'; ctx.beginPath(); ctx.arc(sunX, sunY, 34, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#243a2a';
     for (let x = -20; x < W + 40; x += 42) {
       const bh = 30 + ((x * 7) % 22);
-      ctx.beginPath();
-      ctx.moveTo(x, GROUND_Y - 38);
-      ctx.lineTo(x + 20, GROUND_Y - 38 - bh);
-      ctx.lineTo(x + 40, GROUND_Y - 38);
-      ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x, GROUND_Y - 38); ctx.lineTo(x + 20, GROUND_Y - 38 - bh); ctx.lineTo(x + 40, GROUND_Y - 38); ctx.closePath(); ctx.fill();
     }
     ctx.fillRect(0, GROUND_Y - 40, W, 40);
-
     ctx.fillStyle = '#2e4a2a';
-    ctx.beginPath();
-    ctx.moveTo(0, GROUND_Y);
-    ctx.quadraticCurveTo(160, 280, 330, 335);
-    ctx.quadraticCurveTo(500, 290, 660, 335);
-    ctx.quadraticCurveTo(780, 305, W, 335);
-    ctx.lineTo(W, GROUND_Y);
-    ctx.closePath(); ctx.fill();
-
+    ctx.beginPath(); ctx.moveTo(0, GROUND_Y);
+    ctx.quadraticCurveTo(160, 280, 330, 335); ctx.quadraticCurveTo(500, 290, 660, 335); ctx.quadraticCurveTo(780, 305, W, 335);
+    ctx.lineTo(W, GROUND_Y); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#3a5a33';
-    ctx.beginPath();
-    ctx.moveTo(0, GROUND_Y);
-    ctx.quadraticCurveTo(220, 330, 430, 352);
-    ctx.quadraticCurveTo(650, 325, W, 352);
-    ctx.lineTo(W, GROUND_Y);
-    ctx.closePath(); ctx.fill();
-
+    ctx.beginPath(); ctx.moveTo(0, GROUND_Y);
+    ctx.quadraticCurveTo(220, 330, 430, 352); ctx.quadraticCurveTo(650, 325, W, 352);
+    ctx.lineTo(W, GROUND_Y); ctx.closePath(); ctx.fill();
     const gg = ctx.createLinearGradient(0, GROUND_Y, 0, H);
-    gg.addColorStop(0, '#4a6e2e');
-    gg.addColorStop(1, '#20301a');
-    ctx.fillStyle = gg;
-    ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
-
-    ctx.strokeStyle = 'rgba(120,170,90,0.55)';
-    ctx.lineWidth = 2;
+    gg.addColorStop(0, '#4a6e2e'); gg.addColorStop(1, '#20301a');
+    ctx.fillStyle = gg; ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+    ctx.strokeStyle = 'rgba(120,170,90,0.55)'; ctx.lineWidth = 2;
     for (let i = 0; i < 40; i++) {
-      const gx = (i * 97 + 23) % W;
-      const gy = GROUND_Y + 6 + (i * 53) % 40;
-      ctx.beginPath();
-      ctx.moveTo(gx, gy);
-      ctx.lineTo(gx - 3, gy - 7);
-      ctx.moveTo(gx, gy);
-      ctx.lineTo(gx + 2, gy - 8);
-      ctx.moveTo(gx, gy);
-      ctx.lineTo(gx + 6, gy - 5);
+      const gx = (i * 97 + 23) % W; const gy = GROUND_Y + 6 + (i * 53) % 40;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx-3, gy-7);
+      ctx.moveTo(gx, gy); ctx.lineTo(gx+2, gy-8);
+      ctx.moveTo(gx, gy); ctx.lineTo(gx+6, gy-5);
       ctx.stroke();
     }
   }
 
-  function drawSlingshot(time){
+  function drawSlingshot(){
     ctx.lineCap = 'round';
-    ctx.strokeStyle = '#6b4423';
-    ctx.lineWidth = 9;
+    ctx.strokeStyle = '#6b4423'; ctx.lineWidth = 9;
     ctx.beginPath(); ctx.moveTo(SLING_X + 14, GROUND_Y); ctx.lineTo(SLING_X + 8, SLING_Y - 26); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(SLING_X - 14, GROUND_Y); ctx.lineTo(SLING_X - 8, SLING_Y - 26); ctx.stroke();
     ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(SLING_X - 8, SLING_Y - 26); ctx.lineTo(SLING_X + 8, SLING_Y - 26); ctx.stroke();
-
     const b = s.bird;
     if (b && (s.phase === 'aim' || s.phase === 'drag')) {
-      ctx.strokeStyle = '#3a2418';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(SLING_X - 8, SLING_Y - 26);
-      ctx.lineTo(b.x, b.y);
-      ctx.lineTo(SLING_X + 8, SLING_Y - 26);
-      ctx.stroke();
-      ctx.fillStyle = '#3a2418';
-      ctx.beginPath();
-      ctx.ellipse(b.x, b.y, 6, 9, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.strokeStyle = '#3a2418'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(SLING_X - 8, SLING_Y - 26); ctx.lineTo(b.x, b.y); ctx.lineTo(SLING_X + 8, SLING_Y - 26); ctx.stroke();
+      ctx.fillStyle = '#3a2418'; ctx.beginPath(); ctx.ellipse(b.x, b.y, 6, 9, 0, 0, Math.PI * 2); ctx.fill();
     }
   }
 
@@ -1912,37 +1666,17 @@ function initAngryBirds(){
       b.rotation = Math.max(-Math.PI / 4, Math.min(Math.PI / 4, ang));
       s.trail.push({ x: b.x, y: b.y, life: 35 });
       if (s.trail.length > 50) s.trail.shift();
-
       if (Math.random() < 0.4 && s.particles.length < 220) {
-        s.particles.push({
-          x: b.x - 6, y: b.y + 6,
-          vx: (Math.random() - 0.5) * 1.2 - b.vx * 0.05,
-          vy: (Math.random() - 0.5) * 1.2 - b.vy * 0.05,
-          life: 18 + Math.random() * 14, maxLife: 32,
-          size: 2 + Math.random() * 2.5, type: 'fire'
-        });
+        s.particles.push({ x: b.x-6, y: b.y+6, vx: (Math.random()-0.5)*1.2 - b.vx*0.05, vy: (Math.random()-0.5)*1.2 - b.vy*0.05, life: 18+Math.random()*14, maxLife: 32, size: 2+Math.random()*2.5, type: 'fire' });
       }
-
       for (const t of s.tribes) {
         if (t.burning && t.burnProgress >= 1) continue;
         if (circleRect(b.x, b.y, b.radius, t.x, t.y, t.w, t.h)) {
-          if (t.isTarget) {
-            if (!t.burning) {
-              t.burning = true;
-              t.burnProgress = 0;
-              abSfxFire();
-              endFlight('win');
-            }
-          } else {
-            t.hitTimer = 40;
-            abSfxThud();
-            updateMsg('❌ Это ' + t.name + ', а не древляне! Вспомни, кого Ольга сожгла голубями.');
-            endFlight('wrong');
-          }
+          if (t.isTarget) { if (!t.burning) { t.burning = true; t.burnProgress = 0; abSfxFire(); endFlight('win'); } }
+          else { t.hitTimer = 40; abSfxThud(); updateMsg('❌ Это ' + t.name + ', а не древляне! Вспомни, кого Ольга сожгла голубями.'); endFlight('wrong'); }
           break;
         }
       }
-
       if (s.phase === 'fly') {
         if (b.y + b.radius >= GROUND_Y) {
           b.y = GROUND_Y - b.radius;
@@ -1952,82 +1686,54 @@ function initAngryBirds(){
         if (b.x > W + 80 || b.x < -80 || b.y > H + 120) endFlight('miss');
       }
     }
-
     for (let i = s.particles.length - 1; i >= 0; i--) {
       const pt = s.particles[i];
       pt.x += pt.vx; pt.y += pt.vy;
-      if (pt.type === 'smoke') { pt.vy -= 0.02; pt.size += 0.08; }
-      else { pt.vy -= 0.06; }
+      if (pt.type === 'smoke') { pt.vy -= 0.02; pt.size += 0.08; } else { pt.vy -= 0.06; }
       pt.life--;
       if (pt.life <= 0) s.particles.splice(i, 1);
     }
-
     for (const t of s.tribes) {
       if (t.burning && t.burnProgress < 1) {
         t.burnProgress = Math.min(1, t.burnProgress + 0.0105);
         if (s.particles.length < 240) {
           for (let i = 0; i < 2; i++) {
-            s.particles.push({
-              x: t.x + Math.random() * t.w,
-              y: t.y + t.h * (0.15 + Math.random() * 0.7),
-              vx: (Math.random() - 0.5) * 2.2,
-              vy: -1 - Math.random() * 3,
-              life: 30 + Math.random() * 25, maxLife: 55,
-              size: 4 + Math.random() * 6, type: 'fire'
-            });
+            s.particles.push({ x: t.x + Math.random()*t.w, y: t.y + t.h*(0.15+Math.random()*0.7), vx: (Math.random()-0.5)*2.2, vy: -1-Math.random()*3, life: 30+Math.random()*25, maxLife: 55, size: 4+Math.random()*6, type: 'fire' });
           }
           if (Math.random() < 0.5) {
-            s.particles.push({
-              x: t.x + Math.random() * t.w,
-              y: t.y + t.h * (0.1 + Math.random() * 0.5),
-              vx: (Math.random() - 0.5) * 1.4,
-              vy: -0.7 - Math.random() * 1.4,
-              life: 55 + Math.random() * 40, maxLife: 95,
-              size: 7 + Math.random() * 9, type: 'smoke'
-            });
+            s.particles.push({ x: t.x + Math.random()*t.w, y: t.y + t.h*(0.1+Math.random()*0.5), vx: (Math.random()-0.5)*1.4, vy: -0.7-Math.random()*1.4, life: 55+Math.random()*40, maxLife: 95, size: 7+Math.random()*9, type: 'smoke' });
           }
         }
       }
       if (t.hitTimer > 0) t.hitTimer--;
     }
-
-    for (let i = s.trail.length - 1; i >= 0; i--) {
-      s.trail[i].life--;
-      if (s.trail[i].life <= 0) s.trail.splice(i, 1);
-    }
+    for (let i = s.trail.length - 1; i >= 0; i--) { s.trail[i].life--; if (s.trail[i].life <= 0) s.trail.splice(i, 1); }
   }
 
   function draw(time){
     drawBackground(time);
     for (const t of s.tribes) drawTribe(t, time);
-
     for (const tr of s.trail) {
       const a = tr.life / 35;
       ctx.fillStyle = `rgba(255, 210, 130, ${a * 0.5})`;
-      ctx.beginPath(); ctx.arc(tr.x, tr.y, 2.4 * a + 0.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(tr.x, tr.y, 2.4*a + 0.6, 0, Math.PI * 2); ctx.fill();
     }
-
-    drawSlingshot(time);
+    drawSlingshot();
     if (s.bird) drawPigeon(s.bird, time);
-
     for (const pt of s.particles) {
       const a = Math.max(0, pt.life / pt.maxLife);
       if (pt.type === 'smoke') {
         const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.size);
-        g.addColorStop(0, `rgba(90,90,95,${a * 0.55})`);
-        g.addColorStop(1, `rgba(60,60,65,0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+        g.addColorStop(0, `rgba(90,90,95,${a * 0.55})`); g.addColorStop(1, `rgba(60,60,65,0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
       } else {
         const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.size);
         g.addColorStop(0, `rgba(255,255,200,${a * 0.95})`);
         g.addColorStop(0.45, `rgba(255,150,0,${a * 0.85})`);
         g.addColorStop(1, `rgba(255,50,0,0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
       }
     }
-
     if (s.phase === 'drag') {
       const b = s.bird;
       let vx = (SLING_X - b.x) * VEL_SCALE, vy = (SLING_Y - b.y) * VEL_SCALE;
@@ -2036,11 +1742,7 @@ function initAngryBirds(){
       for (let i = 0; i < 90; i++) {
         px += vx; py += vy; vy += GRAVITY;
         if (py > GROUND_Y || px > W || px < 0) break;
-        if (i % 3 === 0) {
-          ctx.beginPath();
-          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        if (i % 3 === 0) { ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill(); }
       }
     }
   }
@@ -2048,59 +1750,93 @@ function initAngryBirds(){
   function loop(){
     if (!abState) return;
     const time = performance.now();
-    update(time);
-    draw(time);
+    update(time); draw(time);
     abAnimId = requestAnimationFrame(loop);
   }
   loop();
 }
 
 /* ============================================================
-   ТИП 8: map-route
+   MAP-ROUTE (карта походов Святослава)
    ============================================================ */
 function renderMapRoute(task, p){
   const route = p.mapRoute || [];
   const cities = task.cities;
+  const kiev = cities.find(c => c.id === 'kiev');
 
   let routeLines = '';
   for (let i = 0; i < route.length - 1; i++) {
     const a = cities.find(c => c.id === route[i]);
     const b = cities.find(c => c.id === route[i + 1]);
     if (a && b) {
-      routeLines += `<line class="map-route-line" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`;
-      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-      const angle = Math.atan2(b.y - a.y, b.x - a.x);
-      const ax = mx + Math.cos(angle) * 8;
-      const ay = my + Math.sin(angle) * 8;
-      routeLines += `<polygon class="map-route-arrow" points="${ax},${ay} ${ax - 8 * Math.cos(angle - 0.5)},${ay - 8 * Math.sin(angle - 0.5)} ${ax - 8 * Math.cos(angle + 0.5)},${ay - 8 * Math.sin(angle + 0.5)}"/>`;
+      routeLines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#f5d442" stroke-width="3" stroke-linecap="round" opacity="0.95"/>`;
+    }
+  }
+
+  let returnLine = '';
+  const routeFull = route.length === task.correctOrder.length;
+  if (routeFull) {
+    const last = cities.find(c => c.id === route[route.length - 1]);
+    if (last && kiev) {
+      returnLine = `<line x1="${last.x}" y1="${last.y}" x2="${kiev.x}" y2="${kiev.y}" stroke="#f5d442" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.75"/>`;
     }
   }
 
   const citiesHtml = cities.map(c => {
     const visited = route.includes(c.id);
     const order = route.indexOf(c.id);
-    return `<g class="map-city ${visited ? 'visited' : ''}" onclick="onMapCityClick('${c.id}')" style="cursor:pointer">
-      <circle cx="${c.x}" cy="${c.y}" r="9" fill="${visited ? '#4caf50' : '#8c6239'}" stroke="#f4ebd8" stroke-width="2"/>
-      ${visited ? `<text x="${c.x}" y="${c.y + 4}" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">${order + 1}</text>` : ''}
-      <text class="city-label" x="${c.x}" y="${c.y - 16}">${c.name}</text>
+
+    if (c.isMark) {
+      const color = visited ? '#ff5555' : '#c55555';
+      const glow = visited ? `<circle cx="${c.x}" cy="${c.y}" r="22" fill="rgba(229,83,83,0.25)"/>` : '';
+      return `<g class="map-city map-mark ${visited ? 'visited' : ''}" onclick="onMapCityClick('${c.id}')">
+        <circle cx="${c.x}" cy="${c.y}" r="26" fill="transparent" style="cursor:pointer"/>
+        ${glow}
+        <line x1="${c.x-12}" y1="${c.y-12}" x2="${c.x+12}" y2="${c.y+12}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+        <line x1="${c.x-12}" y1="${c.y+12}" x2="${c.x+12}" y2="${c.y-12}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+        <text class="city-label" x="${c.x}" y="${c.y + 30}">${c.name}</text>
+      </g>`;
+    }
+
+    const r = visited ? 8 : 5;
+    const fill = visited ? '#f5d442' : '#b8943a';
+    const stroke = visited ? '#fff' : '#f4ebd8';
+    return `<g class="map-city ${visited ? 'visited' : ''}" onclick="onMapCityClick('${c.id}')">
+      <circle cx="${c.x}" cy="${c.y}" r="22" fill="transparent" style="cursor:pointer"/>
+      <circle class="map-dot" cx="${c.x}" cy="${c.y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+      ${visited ? `<text x="${c.x}" y="${c.y + 4}" text-anchor="middle" fill="#3a2418" font-size="11" font-weight="bold">${order + 1}</text>` : ''}
+      <text class="city-label" x="${c.x}" y="${c.y - 15}">${c.name}</text>
     </g>`;
   }).join('');
 
   return `
-    <p class="map-hint">💡 Кликайте города в правильном хронологическом порядке. Маршрут будет рисоваться по мере выбора.</p>
+    <p class="map-hint">💡 Кликайте точки на карте в правильной хронологической последовательности. Нажмите на уже выбранную — чтобы отменить её и всё после.
+    <br><span class="warn">⚠️ Осторожно: на карте есть лишние города, куда Святослав в этих походах не ходил.</span></p>
     <div class="map-wrap">
-      <svg class="map-svg" viewBox="0 0 700 400">
-        <rect width="700" height="400" fill="#2a3a5a"/>
-        <path d="M 50,50 Q 200,30 350,60 Q 500,80 650,50 L 680,150 Q 650,250 620,330 Q 500,370 350,360 Q 200,350 80,340 Q 40,220 50,50 Z" fill="#4a6e3a" stroke="#3a5528" stroke-width="2"/>
-        <circle cx="180" cy="100" r="14" fill="#2d5a2d" opacity="0.7"/>
-        <circle cx="210" cy="90" r="12" fill="#2d5a2d" opacity="0.7"/>
-        <circle cx="240" cy="105" r="15" fill="#2d5a2d" opacity="0.7"/>
-        <circle cx="270" cy="95" r="11" fill="#2d5a2d" opacity="0.7"/>
-        <path d="M 100,290 Q 250,310 400,290 Q 550,270 650,290 L 640,340 Q 400,360 100,340 Z" fill="#c9a55a" opacity="0.7"/>
-        <path d="M 200,60 Q 220,140 190,230 Q 180,280 200,340" stroke="#3a6ea5" stroke-width="4" fill="none" opacity="0.7"/>
-        <path d="M 380,100 Q 400,150 420,200 Q 450,260 470,290" stroke="#3a6ea5" stroke-width="3" fill="none" opacity="0.6"/>
-        <path d="M 100,150 Q 200,170 300,180 Q 400,190 500,170" stroke="#3a6ea5" stroke-width="3" fill="none" opacity="0.5"/>
+      <svg class="map-svg" viewBox="0 0 900 420">
+        <rect width="900" height="420" fill="#3a4228"/>
+        <ellipse cx="180" cy="130" rx="170" ry="110" fill="#343c22" opacity="0.55"/>
+        <ellipse cx="650" cy="200" rx="180" ry="110" fill="#323a20" opacity="0.45"/>
+        <ellipse cx="450" cy="380" rx="230" ry="70" fill="#343c22" opacity="0.45"/>
+
+        <path d="M 350,170 Q 320,240 315,290 Q 320,350 340,395" stroke="#2a4060" stroke-width="2.5" fill="none" opacity="0.5"/>
+        <path d="M 560,55 Q 575,150 580,250 Q 610,320 640,390" stroke="#2a4060" stroke-width="2.5" fill="none" opacity="0.5"/>
+
+        <path d="M 260,355 Q 300,340 360,345 Q 420,350 480,365 Q 560,375 590,395 Q 585,415 520,415 Q 460,410 400,405 Q 340,395 295,380 Q 260,370 260,355 Z" fill="#1a2530"/>
+        <path d="M 445,295 Q 475,285 510,297 Q 532,315 522,335 Q 490,347 458,336 Q 435,320 445,295 Z" fill="#1a2530"/>
+        <path d="M 690,270 Q 735,260 765,290 Q 785,345 775,395 Q 735,415 705,400 Q 680,360 680,315 Z" fill="#1a2530"/>
+
+        <g opacity="0.8">
+          <circle cx="630" cy="55" r="3.5" fill="#a8a8a8"/>
+          <text class="map-context-label" x="640" y="60">Булгар</text>
+          <circle cx="370" cy="118" r="3.5" fill="#a8a8a8"/>
+          <text class="map-context-label" x="380" y="122">Чернигов</text>
+          <circle cx="325" cy="385" r="3.5" fill="#a8a8a8"/>
+          <text class="map-context-label" x="335" y="390">Константинополь</text>
+        </g>
+
         ${routeLines}
+        ${returnLine}
         ${citiesHtml}
       </svg>
     </div>`;
@@ -2110,16 +1846,13 @@ function onMapCityClick(cityId){
   const p = playerProgress[currentLevelIndex];
   if (!p.mapRoute) p.mapRoute = [];
   const idx = p.mapRoute.indexOf(cityId);
-  if (idx > -1) {
-    p.mapRoute = p.mapRoute.slice(0, idx);
-  } else {
-    p.mapRoute.push(cityId);
-  }
+  if (idx > -1) p.mapRoute = p.mapRoute.slice(0, idx);
+  else p.mapRoute.push(cityId);
   renderTaskModalContent();
 }
 
 /* ============================================================
-   ПРОВЕРКА ОТВЕТОВ
+   ПРОВЕРКА
    ============================================================ */
 function showFeedback(msg, isSuccess){
   const el = document.getElementById('feedback-msg');
@@ -2127,7 +1860,6 @@ function showFeedback(msg, isSuccess){
   el.textContent = msg;
   el.className = 'feedback ' + (isSuccess ? 'success' : 'error');
 }
-
 function completeLevel(){
   const p = playerProgress[currentLevelIndex];
   if (p.completed) return;
@@ -2135,7 +1867,6 @@ function completeLevel(){
   showFeedback('✅ Верно!', true);
   setTimeout(showSuccessLetter, 600);
 }
-
 function checkAnswer(){
   const task = getCurrentTaskSource();
   const p = playerProgress[currentLevelIndex];
@@ -2146,28 +1877,19 @@ function checkAnswer(){
   else if (task.taskType === 'shelves') checkShelves(task, p);
   else if (task.taskType === 'image-blanks') checkImageBlanks(task, p);
   else if (task.taskType === 'map-route') checkMapRoute(task, p);
+  else if (task.taskType === 'step-select') checkStepSelect(task, p);
 }
-
 function checkFillBlanks(task, p){
   let allCorrect = true;
-  task.sentenceParts.forEach((part, i) => {
-    if (typeof part === 'object') {
-      if (p.blankAnswers[i] !== part.answer) allCorrect = false;
-    }
-  });
+  task.sentenceParts.forEach((part, i) => { if (typeof part === 'object' && p.blankAnswers[i] !== part.answer) allCorrect = false; });
   if (allCorrect) completeLevel();
   else { errorsCount++; updateStats(); showFeedback('❌ Есть ошибки. Проверьте выбор.', false); }
 }
-
 function checkSingleChoice(task, p){
-  if (p.selectedOption === null) {
-    showFeedback('❌ Выберите вариант.', false);
-    return;
-  }
+  if (p.selectedOption === null) { showFeedback('❌ Выберите вариант.', false); return; }
   if (task.options[p.selectedOption].correct) completeLevel();
   else { errorsCount++; updateStats(); showFeedback('❌ Неверно.', false); }
 }
-
 function checkMultiChoice(task, p){
   const sel = p.selectedOptions || [];
   const correctIndices = task.options.map((o, i) => o.correct ? i : -1).filter(i => i >= 0);
@@ -2175,56 +1897,44 @@ function checkMultiChoice(task, p){
   if (ok) completeLevel();
   else { errorsCount++; updateStats(); showFeedback('❌ Неверный набор. Отметьте 3 верных условия.', false); }
 }
-
 function checkOrderAndTerm(task, p){
   const order = p.orderList || task.items.map((_, i) => i);
   let ok = true;
-  order.forEach((itemIdx, pos) => {
-    if (task.items[itemIdx].order !== pos + 1) ok = false;
-  });
+  order.forEach((itemIdx, pos) => { if (task.items[itemIdx].order !== pos + 1) ok = false; });
   if (ok) completeLevel();
   else { errorsCount++; updateStats(); showFeedback('❌ Порядок неверен.', false); }
 }
-
 function checkShelves(task, p){
   const placements = p.shelfPlacements || {};
-  let allCorrect = true;
-  let allPlaced = true;
-  const wrongItems = {};
-  const correctItems = {};
+  let allCorrect = true, allPlaced = true;
+  const wrongItems = {}, correctItems = {};
   task.items.forEach(it => {
     const placed = placements[it.id];
     if (!placed) { allPlaced = false; return; }
     if (placed === it.correctShelf) correctItems[it.id] = true;
     else { wrongItems[it.id] = true; allCorrect = false; }
   });
-  p.shelfWrongItems = wrongItems;
-  p.shelfCorrectItems = correctItems;
+  p.shelfWrongItems = wrongItems; p.shelfCorrectItems = correctItems;
   p.shelfAttempts = (p.shelfAttempts || 0) + 1;
   renderTaskModalContent();
-  if (allPlaced && allCorrect) {
-    completeLevel();
-  } else {
+  if (allPlaced && allCorrect) completeLevel();
+  else {
     errorsCount++; updateStats();
     showFeedback(allPlaced ? '❌ Есть ошибки. Красные карточки — неверно.' : '❌ Не все карточки распределены.', false);
   }
 }
-
 function checkImageBlanks(task, p){
   let allCorrect = true;
-  task.items.forEach((it, i) => {
-    if (p.farmingAnswers[i] !== it.answer) allCorrect = false;
-  });
+  task.items.forEach((it, i) => { if (p.farmingAnswers[i] !== it.answer) allCorrect = false; });
   if (allCorrect) completeLevel();
   else { errorsCount++; updateStats(); showFeedback('❌ Неверно.', false); }
 }
-
 function checkMapRoute(task, p){
   const route = p.mapRoute || [];
   const correct = task.correctOrder || [];
   const ok = route.length === correct.length && route.every((c, i) => c === correct[i]);
   if (ok) completeLevel();
-  else { errorsCount++; updateStats(); showFeedback('❌ Маршрут неверен. Нажмите на город, чтобы убрать его и всё после него.', false); }
+  else { errorsCount++; updateStats(); showFeedback('❌ Маршрут неверен. Нажмите на точку, чтобы убрать её и всё после неё, и попробуйте снова. Обратите внимание: на карте есть лишние города — их включать нельзя.', false); }
 }
 
 /* ============================================================
@@ -2236,17 +1946,11 @@ function showSuccessLetter(){
   const letter = document.createElement('div');
   letter.className = 'success-letter';
   letter.id = 'success-letter';
-  letter.innerHTML = `
-    <div class="success-letter-inner">
+  letter.innerHTML = `<div class="success-letter-inner">
       <div class="success-seal">✓</div>
       <div class="success-title">Грамота Хроноархива</div>
-      <div class="success-text">
-        Хранитель Времени, эпоха <b>${level.year}</b> восстановлена.<br>
-        ${task.result || level.result || ''}
-      </div>
-      <div class="success-target">
-        <b>${level.title}</b>
-      </div>
+      <div class="success-text">Хранитель Времени, эпоха <b>${level.year}</b> восстановлена.<br>${task.result || level.result || ''}</div>
+      <div class="success-target"><b>${level.title}</b></div>
       <button class="btn-primary" onclick="closeSuccessLetter()">Продолжить ▸</button>
     </div>`;
   document.body.appendChild(letter);
@@ -2255,37 +1959,23 @@ function showSuccessLetter(){
 
 function closeSuccessLetter(){
   const letter = document.getElementById('success-letter');
-  if (letter) {
-    letter.classList.remove('show');
-    setTimeout(() => letter.remove(), 500);
-  }
+  if (letter) { letter.classList.remove('show'); setTimeout(() => letter.remove(), 500); }
   const p = playerProgress[currentLevelIndex];
   const level = levels[currentLevelIndex];
 
   if (p.taskNum === 1 && level.bridgeDialogue && level.task2Type) {
-    p.completed = false;
-    p.taskNum = 2;
-    p.dialogueType = 'bridge';
-    p.dialogueIndex = 0;
-    p.taskShown = false;
-    p.shelfPlacements = {};
-    p.shelfWrongItems = {};
-    p.shelfCorrectItems = {};
-    p.shelfAttempts = 0;
-    p.selectedOption = null;
-    p.selectedOptions = [];
-    p.blankAnswers = {};
-    p.orderList = null;
-    p.mapRoute = [];
-    p.ab = null;
+    p.completed = false; p.taskNum = 2; p.dialogueType = 'bridge';
+    p.dialogueIndex = 0; p.taskShown = false;
+    p.shelfPlacements = {}; p.shelfWrongItems = {}; p.shelfCorrectItems = {};
+    p.shelfAttempts = 0; p.selectedOption = null; p.selectedOptions = [];
+    p.blankAnswers = {}; p.orderList = null; p.mapRoute = []; p.ab = null;
+    p.stepSelections = {}; p.stepWrong = null; p.stepCorrect = null; p.stepSelectOpen = null;
     shelfSelected = null;
     document.getElementById('task-modal').classList.remove('show');
     stopAngryBirds();
     renderDialogue();
   } else if (p.taskNum === 1 && level.bridgeDialogue && !level.task2Type) {
-    p.dialogueType = 'bridge';
-    p.dialogueIndex = 0;
-    p.taskShown = false;
+    p.dialogueType = 'bridge'; p.dialogueIndex = 0; p.taskShown = false;
     document.getElementById('task-modal').classList.remove('show');
     stopAngryBirds();
     renderDialogue();
@@ -2295,23 +1985,27 @@ function closeSuccessLetter(){
 }
 
 function showTimeTransfer(){
+  clearLevelResources();
   const nextIdx = currentLevelIndex + 1;
+  if (nextIdx < levels.length) {
+    preloadLevelBackgrounds(nextIdx, 'high');
+  }
   const tt = document.createElement('div');
   tt.className = 'time-transfer';
   tt.id = 'time-transfer';
 
   if (nextIdx >= levels.length) {
     tt.innerHTML = `<div class="time-text">
-      <div class="t-label">ПУТЕШЕСТВИЕ ЗАВЕРШЕНО</div>
+      <div class="t-label">КОНЕЦ ПЕРВОГО СЕЗОНА</div>
       <div class="t-year">2147</div>
-      <div class="t-title">Возвращение в Хроноархив</div>
+      <div class="t-title">Ждите второй сезон</div>
     </div>`;
     document.body.appendChild(tt);
     requestAnimationFrame(() => tt.classList.add('active'));
     setTimeout(() => {
       tt.classList.remove('active');
       setTimeout(() => { tt.remove(); showFinalScreen(); }, 600);
-    }, 2500);
+    }, 3200);
   } else {
     const nextLevel = levels[nextIdx];
     tt.innerHTML = `<div class="time-rings">${'<div class="time-ring"></div>'.repeat(4)}</div>
@@ -2335,6 +2029,7 @@ function showTimeTransfer(){
 
 function showFinalScreen(){
   gameFinished = true;
+  clearLevelResources();
   document.getElementById('game').style.display = 'none';
   const screen = document.createElement('div');
   screen.className = 'final-screen';
@@ -2343,8 +2038,7 @@ function showFinalScreen(){
   levels.forEach((l, idx) => {
     rows += `<tr><td>${idx + 1}</td><td>${l.year}</td><td>${l.title}</td><td>${playerProgress[idx].completed ? '✅' : '❌'}</td></tr>`;
   });
-  screen.innerHTML = `
-    <div class="final-inner">
+  screen.innerHTML = `<div class="final-inner">
       <h1 class="final-title">🏆 Хроноархив восстановлен!</h1>
       <p style="color:#cfd4df;line-height:1.6;">Вы прошли все ${levels.length} эпох Древней Руси. История восстановлена.</p>
       <div class="final-rank">Звание: Хранитель Времени</div>
@@ -2353,16 +2047,17 @@ function showFinalScreen(){
         <thead><tr><th>#</th><th>Эпоха</th><th>Уровень</th><th>Статус</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
+      <p style="color:#cfd4df;margin-top:20px;text-align:center;font-size:1.05rem;">Продолжение следует...</p>
       <button class="btn-primary" style="margin-top:24px;" onclick="location.reload()">↺ Начать заново</button>
     </div>`;
   document.body.appendChild(screen);
 }
 
 /* ============================================================
-   ИНИЦИАЛИЗАЦИЯ И ИНТРО
+   ИНИЦИАЛИЗАЦИЯ
    ============================================================ */
 window.addEventListener('DOMContentLoaded', () => {
-  preloadAllBackgrounds();
+  ensureLevelPreloaded(0);
   setTimeout(() => {
     typeWriter(document.getElementById('intro-text'), INTRO_TEXT, 25);
   }, 300);
