@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Хроноархив: Дохристианская Русь</title>
+<!-- Предзагрузка первого фона VK — браузер начнёт качать его ещё до JS -->
+<link rel="preload" as="image" href="https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0">
 <style>
 /* ============================================================
    СТИЛИ
@@ -22,11 +24,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 /* GAME */
 #game{display:none;position:relative;width:100vw;height:100vh;overflow:hidden}
 .vn-scene{position:absolute;inset:0;overflow:hidden;background:#14161d}
-.vn-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .6s ease;z-index:0}
+/* transition сокращён до 0.25s — быстрая смена фона при переходе реплик */
+.vn-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .25s ease;z-index:0}
 .vn-bg.visible{opacity:1}
 .vn-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.88) 100%);pointer-events:none;z-index:1}
-.vn-char{position:absolute;bottom:180px;left:60px;width:290px;height:520px;object-fit:contain;object-position:bottom;z-index:2;filter:drop-shadow(0 0 20px rgba(0,0,0,.8));transition:transform .3s,opacity .35s ease}
-.vn-char.talking{transform:translateY(-6px)}
+/* Персонаж скрыт — фигурка не показывается */
+.vn-char{display:none !important}
 
 /* HUD */
 .hud-top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent)}
@@ -208,7 +211,6 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 
 @media(max-width:768px){
   .side-panel{width:100%}
-  .vn-char{width:180px;height:320px;left:10px;bottom:220px}
   .vn-dialogue-wrap{padding:0 14px 14px}
   .vn-dialogue{padding:16px 18px;min-height:150px}
   .vn-text{font-size:1rem}
@@ -233,7 +235,6 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
   <div class="vn-scene" id="vn-scene">
     <div class="vn-bg" id="vn-bg-1"></div>
     <div class="vn-bg" id="vn-bg-2"></div>
-    <img class="vn-char" id="vn-char" alt="">
   </div>
 
   <div class="hud-top">
@@ -280,22 +281,6 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 <script>
 /* ============================================================
    РАЗДЕЛ 1. ДАННЫЕ — РЕДАКТИРУЙТЕ ЗДЕСЬ
-   ============================================================
-   · Диалоги: levels[i].dialogue — массив {speaker, text}
-   · Вопрос задания: levels[i].taskQuestion
-   · Содержимое задания: depends on taskType
-       - "fill-blanks"     → sentenceParts (массив строк и {options, answer})
-       - "single-choice"   → options [{text, correct}]
-       - "multi-choice"    → options [{text, correct}]
-       - "order-and-term"  → items [{text, order}]
-       - "shelves"         → shelves [{id,title,desc,color,correct}],
-                             items [{id,text|svg,correctShelf}]
-       - "image-blanks"    → items [{svg,desc,answer,options}]
-       - "angry-birds"     → tribes [...] (см. секцию task 5)
-       - "map-route"       → cities [{id,name,x,y}], correctOrder [...]
-   · Документы Архива: archiveDocs [{title, text}]
-   · Итог задания в грамоте: result (строка, опционально)
-   · Фон/персонаж: bg / char в реплике (путь к файлу в assets/)
    ============================================================ */
 
 /* ===== Текст интро ===== */
@@ -327,19 +312,18 @@ const levels = [
 /* ---------- УРОВЕНЬ 1: Пантеон богов (полки) ---------- */
 {
   id:1, year:"До IX века", title:"Уровень 1. Верования восточных славян",
-  charName:"Волхв",
   dialogue:[
-  {speaker:"Волхв", text:"Ох, странник… Откуда тебя ветры принесли? Не из наших лесов лицо, не из наших вод глаза. А духи уже шепчут — не случайно ты сюда ступил.",
-   bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
-  {speaker:"Волхв", text:"Слушай же. Мы, славяне, по рекам и по опольям расселяемся. Одни — по Днепру, другие — по Ильменю, третьи — в дебрях вятичей. И везде свои обычаи, свои песни… А вот память о богах — она у многих уже путается. Молодые только и знают: «Перун гром бьёт», да «Мокошь пряжу прядет». А кто за скот отвечает? Кто за урожай? Кто души умерших провожает?",
-   bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
-  {speaker:"Волхв", text:"Вот я и поставил здесь полки. На каждой — место для бога. Но фигурки перемешались, а люди уже спорят: кому жертву нести весной, кому — осенью. Если так пойдёт дальше — и хронопись наша исказится, и боги отвернутся.",
-   bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
-  {speaker:"Волхв", text:"Ты, чужак, будто со стороны смотришь. Может, яснее видишь. Помоги расставить богов по их сферам — кто за что держит. Не ради меня, а ради того, чтобы род наш не забыл, кого чтить.",
-   bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
+    {speaker:"Волхв", text:"Ох, странник… Откуда тебя ветры принесли? Не из наших лесов лицо, не из наших вод глаза. А духи уже шепчут — не случайно ты сюда ступил.",
+     bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
+    {speaker:"Волхв", text:"Слушай же. Мы, славяне, по рекам и по опольям расселяемся. Одни — по Днепру, другие — по Ильменю, третьи — в дебрях вятичей. И везде свои обычаи, свои песни… А вот память о богах — она у многих уже путается. Молодые только и знают: «Перун гром бьёт», да «Мокошь пряжу прядет». А кто за скот отвечает? Кто за урожай? Кто души умерших провожает?",
+     bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
+    {speaker:"Волхв", text:"Вот я и поставил здесь полки. На каждой — место для бога. Но фигурки перемешались, а люди уже спорят: кому жертву нести весной, кому — осенью. Если так пойдёт дальше — и хронопись наша исказится, и боги отвернутся.",
+     bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
+    {speaker:"Волхв", text:"Ты, чужак, будто со стороны смотришь. Может, яснее видишь. Помоги расставить богов по их сферам — кто за что держит. Не ради меня, а ради того, чтобы род наш не забыл, кого чтить.",
+     bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
     {speaker:"Волхв", text:"Ну что, странник? Поможешь старцу волхву?",
-   bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"}
-],
+     bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"}
+  ],
   taskType:"shelves",
   taskQuestion:"Соотнесите идолов с именами славянских богов и их сферами владения",
   shelves:[
@@ -366,7 +350,6 @@ const levels = [
 /* ---------- УРОВЕНЬ 2: Типы земледелия (картинки → термин) ---------- */
 {
   id:2, year:"VIII–IX века", title:"Уровень 2. Как пахали землю славяне",
-  charName:"Земледелец",
   dialogue:[
     {speaker:"Земледелец", text:"Земля — наша кормилица. Только вот беда: в лесу её топором берут, в степи — перелогом, а на юге уж и три поля поспевают."},
     {speaker:"Земледелец", text:"Слышал я — в будущем всё это в учебниках зовут по-разному. Помоги мне: я картинки покажу, а ты назови каждую систему."},
@@ -396,7 +379,6 @@ const levels = [
 /* ---------- УРОВЕНЬ 3: Призвание варягов (fill-blanks) ---------- */
 {
   id:3, year:"862 год", title:"Уровень 3. Призвание варягов",
-  charName:"Старейшина словен",
   dialogue:[
     {speaker:"Старейшина словен", text:"Ох, беда, пришлец! Прогнали мы варягов за море, а теперь сами передрались. Род на род пошёл, усобица!"},
     {speaker:"Старейшина кривичей", text:"Не можем мы сами порядок навести. Нужен князь, что судить будет по праву."},
@@ -427,7 +409,6 @@ const levels = [
 /* ---------- УРОВЕНЬ 4: Договор 911 года (multi-choice) ---------- */
 {
   id:4, year:"907 и 911 годы", title:"Уровень 4. Поход на Царьград и первый договор",
-  charName:"Князь Олег",
   dialogue:[
     {speaker:"Князь Олег", text:"Щит мой прибит на вратах Царьграда! Теперь мир заключим по-честному."},
     {speaker:"Византийский посол", text:"Согласны мы. Но договор — дело серьёзное. Какие статьи включить?"},
@@ -453,7 +434,6 @@ const levels = [
 /* ---------- УРОВЕНЬ 5: Месть Ольги (angry birds) ---------- */
 {
   id:5, year:"945–946 годы", title:"Уровень 5. Месть княгини Ольги",
-  charName:"Княгиня Ольга",
   dialogue:[
     {speaker:"Княгиня Ольга", text:"Игорь мой погиб от древлян. Не прощу. Но месть — местью, а порядок в земле наведу."},
     {speaker:"Боярин", text:"Княгиня, древлянские послы уже в Киеве. Что повелишь?"},
@@ -472,7 +452,6 @@ const levels = [
 /* ---------- УРОВЕНЬ 6: Уроки и погосты (shelves, Игорь vs Ольга) ---------- */
 {
   id:6, year:"945–946 годы", title:"Уровень 6. Уроки и погосты",
-  charName:"Княгиня Ольга",
   dialogue:[
     {speaker:"Княгиня Ольга", text:"Хаос в сборе дани — вот причина гибели Игоря. Полюдье — сбор без меры и порядка — больше не годится."},
     {speaker:"Боярин", text:"Что же ты велишь, княгиня?"},
@@ -503,7 +482,6 @@ const levels = [
 /* ---------- УРОВЕНЬ 7: Походы Святослава (интерактивная карта) ---------- */
 {
   id:7, year:"964–972 годы", title:"Уровень 7. Походы Святослава",
-  charName:"Князь Святослав",
   dialogue:[
     {speaker:"Князь Святослав", text:"Не люблю я сидеть в Киеве. Война — моя жизнь. Иду на вы!"},
     {speaker:"Воевода", text:"Князь, а куда сначала? Вятичи на Оке, булгары на Волге, хазары в степи, Болгария на Дунае..."},
@@ -530,7 +508,6 @@ const levels = [
 /* ---------- УРОВЕНЬ 8: Христианизация (order-and-term) ---------- */
 {
   id:8, year:"980–988 годы", title:"Уровень 8. Крещение Руси",
-  charName:"Князь Владимир",
   dialogue:[
     {speaker:"Князь Владимир", text:"Языческих богов много, а народ единства не знает. Нужна вера, что всех сплотит."},
     {speaker:"Боярин", text:"Послы из разных земель пришли: болгары, латиняне, иудеи, греки. Каждого выслушаем."},
@@ -577,7 +554,7 @@ const playerProgress = levels.map(() => ({
   shelfPlacements:{},
   farmingAnswers:{},
   mapRoute:[],
-  ab:null // состояние игры angry-birds
+  ab:null
 }));
 
 /* ============================================================
@@ -606,14 +583,6 @@ function bgFallback(title){
     <text x="50%" y="55%" font-family="Georgia,serif" font-size="80" fill="#f4ebd8" text-anchor="middle" dominant-baseline="middle" opacity="0.55">${title}</text></svg>`;
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
-function charFallback(name){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="700" viewBox="0 0 400 700">
-    <ellipse cx="200" cy="670" rx="150" ry="22" fill="rgba(0,0,0,0.5)"/>
-    <circle cx="200" cy="160" r="80" fill="#4a3a2a"/>
-    <path d="M70 700 Q70 330 200 300 Q330 330 330 700 Z" fill="#4a3a2a"/>
-    <text x="200" y="685" font-family="Georgia,serif" font-size="26" fill="#f4ebd8" text-anchor="middle">${name}</text></svg>`;
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
 
 function resolveBgUrls(level, line){
   const urls = [];
@@ -622,69 +591,69 @@ function resolveBgUrls(level, line){
   urls.push(bgFallback(level.year));
   return urls;
 }
-function resolveCharUrls(level, line){
-  const urls = [];
-  if (line && line.char) urls.push(line.char);
-  urls.push(`assets/char-${level.id}.png`);
-  const speaker = (line && line.speaker) || level.charName;
-  urls.push(charFallback(speaker));
-  return urls;
-}
 
 /* ============================================================
-   РАЗДЕЛ 4. ПЛАВНАЯ СМЕНА ФОНА И ПЕРСОНАЖА
+   РАЗДЕЛ 4. ПЛАВНАЯ СМЕНА ФОНА
+   Персонаж полностью убран — только фон.
+   Первый фон уровня показывается МГНОВЕННО (без фейда),
+   смена фона между репликами — плавная (0.25с).
    ============================================================ */
 let activeBgLayer = 0;
 let currentBgKey = null;
-let currentCharKey = null;
+let bgFirstApply = true;   // первый фон уровня → без задержки
 
-function setBackground(bgUrls){
+function preloadAllBackgrounds() {
+  levels.forEach(lvl => {
+    if (lvl.dialogue) {
+      lvl.dialogue.forEach(line => {
+        if (line.bg) {
+          const img = new Image();
+          img.fetchPriority = 'high';
+          img.src = line.bg;
+        }
+      });
+    }
+  });
+}
+
+function setBackground(bgUrls, instant) {
   const key = bgUrls[0];
   if (key === currentBgKey) return;
   currentBgKey = key;
 
+  const instantApply = instant || bgFirstApply;
+  bgFirstApply = false;
+
   let i = 0;
-  function tryLoad(){
+  function tryLoad() {
     if (i >= bgUrls.length) return;
     const url = bgUrls[i];
     const test = new Image();
-    test.onload = () => applyBg(url);
+    test.onload = () => applyBg(url, instantApply);
     test.onerror = () => { i++; tryLoad(); };
     test.src = url;
   }
-  function applyBg(url){
+  function applyBg(url, instant) {
     const nextId = activeBgLayer === 0 ? 1 : (activeBgLayer === 1 ? 2 : 1);
     const nextEl = document.getElementById('vn-bg-' + nextId);
     const oldEl = activeBgLayer !== 0 ? document.getElementById('vn-bg-' + activeBgLayer) : null;
-    nextEl.style.backgroundImage = `url('${url}')`;
-    if (oldEl) oldEl.classList.remove('visible');
-    void nextEl.offsetWidth;
-    nextEl.classList.add('visible');
-    activeBgLayer = nextId;
-  }
-  tryLoad();
-}
 
-function setChar(charUrls){
-  const key = charUrls[0];
-  if (key === currentCharKey) return;
-  currentCharKey = key;
-  const el = document.getElementById('vn-char');
-  let i = 0;
-  function tryLoad(){
-    if (i >= charUrls.length) return;
-    const url = charUrls[i];
-    const test = new Image();
-    test.onload = () => {
-      el.style.opacity = '0';
-      setTimeout(() => {
-        el.src = url;
-        el.onload = () => { el.onload = null; el.style.opacity = '1'; };
-        if (el.complete) el.style.opacity = '1';
-      }, 150);
-    };
-    test.onerror = () => { i++; tryLoad(); };
-    test.src = url;
+    if (instant) {
+      // мгновенный показ: отключаем transition на время применения
+      nextEl.style.transition = 'none';
+      if (oldEl) oldEl.classList.remove('visible');
+      nextEl.style.backgroundImage = `url('${url}')`;
+      nextEl.classList.add('visible');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        nextEl.style.transition = '';
+      }));
+    } else {
+      nextEl.style.backgroundImage = `url('${url}')`;
+      if (oldEl) oldEl.classList.remove('visible');
+      void nextEl.offsetWidth;
+      nextEl.classList.add('visible');
+    }
+    activeBgLayer = nextId;
   }
   tryLoad();
 }
@@ -705,20 +674,18 @@ function renderCurrentLevel(){
 
   activeBgLayer = 0;
   currentBgKey = null;
-  currentCharKey = null;
+  bgFirstApply = true;   // ← первый фон следующего уровня — мгновенно
   document.getElementById('vn-bg-1').classList.remove('visible');
   document.getElementById('vn-bg-2').classList.remove('visible');
   document.getElementById('vn-bg-1').style.backgroundImage = '';
   document.getElementById('vn-bg-2').style.backgroundImage = '';
 
-  // Останавливаем игру angry-birds если она была
   stopAngryBirds();
 
   if (p.taskShown) {
     const idx = level.dialogue.length - 1;
     const line = level.dialogue[idx];
     setBackground(resolveBgUrls(level, line));
-    setChar(resolveCharUrls(level, line));
     document.getElementById('vn-speaker').textContent = line.speaker;
     document.getElementById('vn-text').textContent = line.text;
     document.getElementById('task-modal').classList.add('show');
@@ -737,7 +704,6 @@ function renderDialogue(){
   const isLast = p.dialogueIndex >= level.dialogue.length - 1;
 
   setBackground(resolveBgUrls(level, line));
-  setChar(resolveCharUrls(level, line));
 
   document.getElementById('vn-speaker').textContent = line.speaker;
   const btn = document.getElementById('vn-next');
@@ -745,9 +711,6 @@ function renderDialogue(){
   btn.className = isLast ? 'vn-next get-task' : 'vn-next';
 
   typeWriter(document.getElementById('vn-text'), line.text, 24);
-  const ch = document.getElementById('vn-char');
-  ch.classList.add('talking');
-  setTimeout(() => ch.classList.remove('talking'), 900);
 }
 
 function advanceDialogue(){
@@ -770,7 +733,6 @@ function skipDialogue(){
   p.dialogueIndex = level.dialogue.length - 1;
   p.taskShown = true;
   setBackground(resolveBgUrls(level, level.dialogue[p.dialogueIndex]));
-  setChar(resolveCharUrls(level, level.dialogue[p.dialogueIndex]));
   document.getElementById('vn-speaker').textContent = level.dialogue[p.dialogueIndex].speaker;
   document.getElementById('vn-text').textContent = level.dialogue[p.dialogueIndex].text;
   document.getElementById('task-modal').classList.add('show');
@@ -891,7 +853,6 @@ function renderTaskModalContent(){
     <div class="feedback" id="feedback-msg"></div>
     ${actions}`;
 
-  // Пост-инициализация для особых типов
   if (level.taskType === 'angry-birds') {
     setTimeout(initAngryBirds, 60);
   }
@@ -1276,7 +1237,6 @@ function initAngryBirds(){
       setTimeout(showSuccessLetter, 500);
     } else {
       showFeedback('❌ Голуби кончились. Попробуйте ещё раз — нажмите «Проверить решение».', false);
-      // Дадим возможность перезапустить
       const modalInner = document.getElementById('task-modal-inner');
       const actions = modalInner.querySelector('.task-actions');
       if (!actions) {
@@ -1355,27 +1315,23 @@ function initAngryBirds(){
   }
 
   function draw(){
-    // Небо
     const sg = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
     sg.addColorStop(0, '#1a3a6b');
     sg.addColorStop(1, '#8fb8d8');
     ctx.fillStyle = sg;
     ctx.fillRect(0, 0, W, GROUND_Y);
 
-    // Солнце
     ctx.fillStyle = 'rgba(255, 220, 120, 0.5)';
     ctx.beginPath();
     ctx.arc(600, 80, 50, 0, Math.PI * 2);
     ctx.fill();
 
-    // Земля
     const gg = ctx.createLinearGradient(0, GROUND_Y, 0, H);
     gg.addColorStop(0, '#5a8a3a');
     gg.addColorStop(1, '#2a4518');
     ctx.fillStyle = gg;
     ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
 
-    // Племена
     for (const t of s.tribes) {
       if (t.burning) {
         const glow = ctx.createRadialGradient(t.x + t.w / 2, t.y + t.h / 2, 15, t.x + t.w / 2, t.y + t.h / 2, t.w * 1.3);
@@ -1421,7 +1377,6 @@ function initAngryBirds(){
       }
     }
 
-    // След
     for (const tr of s.trail) {
       const alpha = tr.life / 35;
       ctx.fillStyle = `rgba(212, 163, 89, ${alpha * 0.55})`;
@@ -1430,7 +1385,6 @@ function initAngryBirds(){
       ctx.fill();
     }
 
-    // Рогатка
     ctx.lineCap = 'round';
     ctx.strokeStyle = '#6b4423'; ctx.lineWidth = 7;
     ctx.beginPath(); ctx.moveTo(SLING_X + 10, GROUND_Y); ctx.lineTo(SLING_X + 6, SLING_Y - 18); ctx.stroke();
@@ -1445,7 +1399,6 @@ function initAngryBirds(){
       ctx.stroke();
     }
 
-    // Голубь
     const b = s.bird;
     if (b) {
       ctx.save();
@@ -1469,7 +1422,6 @@ function initAngryBirds(){
       ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#1a0e06';
       ctx.beginPath(); ctx.arc(12, -5, 1.5, 0, Math.PI * 2); ctx.fill();
-      // Факел
       ctx.fillStyle = '#3a2418';
       ctx.fillRect(-12, -10, 2.5, 7);
       const fl = ctx.createRadialGradient(-11, -14, 0, -11, -14, 7);
@@ -1481,7 +1433,6 @@ function initAngryBirds(){
       ctx.restore();
     }
 
-    // Частицы огня
     for (const p of s.particles) {
       const a = Math.max(0, p.life / p.maxLife);
       const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
@@ -1492,7 +1443,6 @@ function initAngryBirds(){
       ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Траектория при натяжении
     if (s.phase === 'drag') {
       let vx = (SLING_X - b.x) * VEL_SCALE;
       let vy = (SLING_Y - b.y) * VEL_SCALE;
@@ -1524,14 +1474,12 @@ function renderMapRoute(level, p){
   const route = p.mapRoute || [];
   const cities = level.cities;
 
-  // Линии между посещёнными городами
   let routeLines = '';
   for (let i = 0; i < route.length - 1; i++) {
     const a = cities.find(c => c.id === route[i]);
     const b = cities.find(c => c.id === route[i + 1]);
     if (a && b) {
       routeLines += `<line class="map-route-line" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`;
-      // стрелка-наконечник
       const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
       const angle = Math.atan2(b.y - a.y, b.x - a.x);
       const ax = mx + Math.cos(angle) * 8;
@@ -1540,7 +1488,6 @@ function renderMapRoute(level, p){
     }
   }
 
-  // Города
   const citiesHtml = cities.map(c => {
     const visited = route.includes(c.id);
     const order = route.indexOf(c.id);
@@ -1555,26 +1502,18 @@ function renderMapRoute(level, p){
     <p class="map-hint">💡 Кликайте города в правильном хронологическом порядке. Маршрут будет рисоваться по мере выбора.</p>
     <div class="map-wrap">
       <svg class="map-svg" viewBox="0 0 700 400">
-        <!-- Фон-карта (условная) -->
         <rect width="700" height="400" fill="#2a3a5a"/>
-        <!-- Суша -->
         <path d="M 50,50 Q 200,30 350,60 Q 500,80 650,50 L 680,150 Q 650,250 620,330 Q 500,370 350,360 Q 200,350 80,340 Q 40,220 50,50 Z" fill="#4a6e3a" stroke="#3a5528" stroke-width="2"/>
-        <!-- Леса на севере -->
         <circle cx="180" cy="100" r="14" fill="#2d5a2d" opacity="0.7"/>
         <circle cx="210" cy="90" r="12" fill="#2d5a2d" opacity="0.7"/>
         <circle cx="240" cy="105" r="15" fill="#2d5a2d" opacity="0.7"/>
         <circle cx="270" cy="95" r="11" fill="#2d5a2d" opacity="0.7"/>
-        <!-- Степь на юге -->
         <path d="M 100,290 Q 250,310 400,290 Q 550,270 650,290 L 640,340 Q 400,360 100,340 Z" fill="#c9a55a" opacity="0.7"/>
-        <!-- Реки (условно) -->
         <path d="M 200,60 Q 220,140 190,230 Q 180,280 200,340" stroke="#3a6ea5" stroke-width="4" fill="none" opacity="0.7"/>
         <path d="M 380,80 Q 420,150 470,220 Q 500,280 520,340" stroke="#3a6ea5" stroke-width="3" fill="none" opacity="0.7"/>
         <path d="M 280,300 Q 400,290 550,310" stroke="#3a6ea5" stroke-width="3" fill="none" opacity="0.7"/>
-        <!-- Подписи -->
         <text x="60" y="30" fill="#a0b4d0" font-size="10" font-style="italic">условная карта Восточной Европы</text>
-        <!-- Маршрут -->
         ${routeLines}
-        <!-- Города -->
         ${citiesHtml}
       </svg>
     </div>
@@ -1658,8 +1597,6 @@ function checkAnswer(){
     ok = route.length === level.correctOrder.length &&
          route.every((c, i) => c === level.correctOrder[i]);
   } else if (level.taskType === 'angry-birds') {
-    // Проверка для птичек не через кнопку — победа приходит автоматически.
-    // Но если пользователь нажал «Проверить» после проигрыша — просто напомним.
     showFeedback('Запустите голубя в древлян, чтобы победить!', false);
     return;
   }
@@ -1833,7 +1770,7 @@ function openAllArchive(){
 }
 
 /* ============================================================
-   РАЗДЕЛ 11. ИНТРО И ГОРЯЧИЕ КЛАВИШИ
+   РАЗДЕЛ 11. ИНТРО, ГОРЯЧИЕ КЛАВИШИ И ПРЕДЗАГРУЗКА
    ============================================================ */
 let introStarted = false;
 function startIntro(){
@@ -1860,6 +1797,9 @@ document.addEventListener('keydown', (e) => {
     advanceDialogue();
   }
 });
+
+/* Предзагрузка фонов всех уровней — картинки попадут в кеш браузера */
+preloadAllBackgrounds();
 </script>
 </body>
 </html>
