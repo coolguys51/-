@@ -10,13 +10,11 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 
-/* INTRO */
 #intro{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;cursor:pointer}
 #intro-text{max-width:760px;color:var(--gold);font-family:'Courier New',monospace;font-size:1.15rem;line-height:1.9;white-space:pre-wrap;min-height:240px;text-shadow:0 0 14px rgba(212,163,89,.35)}
 #intro-hint{margin-top:30px;color:#6b6f7c;font-family:'Courier New',monospace;font-size:.9rem;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.3}}
 
-/* GAME */
 #game{display:none;position:relative;width:100vw;height:100vh;overflow:hidden}
 .vn-scene{position:absolute;inset:0;overflow:hidden;background:#14161d}
 .vn-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .25s ease;z-index:0}
@@ -24,7 +22,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .vn-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.88) 100%);pointer-events:none;z-index:1}
 .vn-char{display:none !important}
 
-/* HUD */
 .hud-top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent)}
 .hud-logo{color:var(--gold);font-weight:bold;font-size:1.05rem;letter-spacing:1px}
 .hud-info{display:flex;gap:18px;color:#cfd4df;font-size:.9rem}
@@ -32,7 +29,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .panel-toggle{position:fixed;top:60px;right:24px;z-index:45;background:var(--gold);color:#12141a;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:.92rem;box-shadow:0 4px 14px rgba(0,0,0,.55);transition:all .2s}
 .panel-toggle:hover{background:#e5b567;transform:translateY(-1px)}
 
-/* Диалог */
 .vn-dialogue-wrap{position:absolute;bottom:0;left:0;right:0;z-index:5;padding:0 30px 30px}
 .vn-dialogue{background:rgba(10,12,18,.93);border:2px solid var(--gold);border-radius:12px;padding:20px 28px;backdrop-filter:blur(10px);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 -6px 34px rgba(0,0,0,.65)}
 .vn-speaker{color:var(--gold);font-weight:bold;font-size:1.1rem;margin-bottom:8px;letter-spacing:.5px}
@@ -45,7 +41,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .vn-skip{background:transparent;color:#8a90a0;border:none;cursor:pointer;font-size:.9rem;text-decoration:underline}
 .vn-skip:hover{color:var(--gold)}
 
-/* Панель */
 .side-panel{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:rgba(18,20,28,.97);border-left:2px solid var(--gold);z-index:50;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.9,.3,1);box-shadow:-14px 0 40px rgba(0,0,0,.75);backdrop-filter:blur(10px)}
 .side-panel.open{transform:translateX(0)}
 .panel-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
@@ -69,14 +64,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .doc-card.current h5{color:var(--gold)}
 .doc-card.current p{color:#f4e5c8}
 
-/* Модалка задания */
 .task-modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.85);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .4s}
 .task-modal.show{opacity:1;pointer-events:auto}
 .task-modal-inner{background:var(--bg-panel);border:2px solid var(--gold);border-radius:14px;padding:26px 32px;max-width:820px;width:92%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.85);transform:translateY(30px) scale(.95);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
 .task-modal.show .task-modal-inner{transform:translateY(0) scale(1)}
-.task-modal.wide .task-modal-inner{max-width:860px}
+.task-modal.wide .task-modal-inner{max-width:900px}
 .task-header{color:var(--gold);font-size:1.15rem;font-weight:bold;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .task-header > span{flex:1;line-height:1.4}
+.task-attempts{color:#a0a6b5;font-size:.82rem;font-weight:normal;margin-left:10px;white-space:nowrap}
 .task-close{background:transparent;border:1px solid var(--gold);color:var(--gold);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:1.1rem;flex-shrink:0;line-height:1;padding:0;transition:all .2s}
 .task-close:hover{background:rgba(212,163,89,.15);transform:scale(1.06)}
 .task-question{color:#fff;margin-bottom:16px;line-height:1.55;font-size:1.05rem}
@@ -104,15 +99,17 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 .shelves-pool{background:rgba(0,0,0,.35);border:2px dashed #454b63;border-radius:10px;padding:14px;transition:all .2s;cursor:pointer}
 .shelves-pool.drag-over{border-color:var(--gold);background:rgba(212,163,89,.12)}
 .shelves-pool-label{color:#cfd4df;font-size:.9rem;margin-bottom:10px;font-weight:bold}
-.shelves-pool-items{display:flex;flex-wrap:wrap;gap:10px;min-height:44px}
+.shelves-pool-items{display:flex;flex-wrap:wrap;gap:12px;min-height:44px;justify-content:center;align-items:flex-start}
 .pool-empty{color:#6a7080;font-style:italic;font-size:.9rem;padding:8px 4px}
-.shelves-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.shelf{background:rgba(0,0,0,.25);border:2px solid #454b63;border-radius:10px;padding:12px;min-height:170px;display:flex;flex-direction:column;transition:all .2s;cursor:pointer}
+.shelves-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.shelf{background:rgba(0,0,0,.25);border:2px solid #454b63;border-radius:10px;padding:14px;min-height:210px;display:flex;flex-direction:column;transition:all .2s;cursor:pointer}
 .shelf.drag-over{border-color:var(--shelf-color,#d4a359);background:rgba(212,163,89,.12)}
-.shelf-title{color:var(--shelf-color,#d4a359);font-weight:bold;font-size:.95rem;margin-bottom:6px;padding-bottom:6px;border-bottom:2px solid var(--shelf-color,#d4a359);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.shelf-title{color:var(--shelf-color,#d4a359);font-weight:bold;font-size:1rem;margin-bottom:6px;padding-bottom:6px;border-bottom:2px solid var(--shelf-color,#d4a359);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.shelf-title.no-name{justify-content:flex-end;min-height:22px}
+.shelf.no-name .shelf-desc{font-size:.95rem;color:#e6ebf5;min-height:3.8em;line-height:1.45}
 .shelf-count{font-size:.78rem;opacity:.7;font-weight:normal}
 .shelf-desc{color:#a0a6b5;font-size:.78rem;margin-bottom:10px;line-height:1.3;min-height:2.6em}
-.shelf-items{flex:1;display:flex;flex-direction:column;gap:6px;min-height:60px}
+.shelf-items{flex:1;display:flex;flex-direction:column;gap:10px;min-height:90px;align-items:center}
 .shelf-empty{color:#6a7080;font-style:italic;font-size:.8rem;padding:12px 8px;text-align:center}
 .shelf-item{background:#2d3140;border:1px solid #454b63;border-radius:6px;padding:8px 10px;cursor:grab;display:flex;align-items:center;gap:8px;line-height:1.35;transition:all .15s;user-select:none;font-size:.9rem}
 .shelf-item:hover{background:#383d50;border-color:var(--gold)}
@@ -120,15 +117,24 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 .shelf-item.dragging{opacity:.45}
 .shelf-item svg{width:44px;height:44px;flex-shrink:0}
 .shelf-item .shelf-item-text{flex:1;color:#e8eaed}
-/* Фото бога вместо SVG — увеличено для наглядности */
-.shelf-item-img{
-  width:72px;height:72px;object-fit:cover;object-position:center top;
-  border-radius:6px;flex-shrink:0;background:#1c1f29;
-  border:1px solid #8c6239;box-shadow:0 2px 6px rgba(0,0,0,.5);
-  transition:transform .2s;
-}
-.shelf-item:hover .shelf-item-img{transform:scale(1.06)}
+.shelf-item-img{width:110px;height:110px;object-fit:cover;object-position:center top;border-radius:8px;flex-shrink:0;background:#1c1f29;border:2px solid #8c6239;box-shadow:0 3px 10px rgba(0,0,0,.55);transition:transform .2s}
+.shelf-item:hover .shelf-item-img{transform:scale(1.08)}
 span.shelf-item-img{display:flex;align-items:center;justify-content:center}
+.shelf-item.image-only{flex-direction:column;text-align:center;padding:12px 10px;gap:0;min-width:140px}
+.shelf-item.image-only .shelf-item-img{width:120px;height:120px}
+
+/* Большие карточки с картинками (для задания «Системы земледелия») */
+.shelf-item.big-img{flex-direction:column;text-align:center;align-items:center;padding:10px 8px;min-width:150px;gap:0}
+.shelf-item.big-img .shelf-item-img{width:140px;height:140px;object-fit:cover;border-radius:8px}
+.shelf-item.big-img .shelf-item-text{margin-top:8px;font-size:.85rem;text-align:center;line-height:1.3;color:#e8eaed}
+.shelf-row.two-columns{grid-template-columns:repeat(2,1fr);gap:16px}
+
+/* Красная/зелёная подсветка после проверки */
+.shelf-item.wrong{border-color:var(--red);background:rgba(229,83,83,.25);animation:shelfShake .4s}
+@keyframes shelfShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shelf-item.correct{border-color:var(--green);background:rgba(76,175,80,.22)}
+.shelf-item.wrong .shelf-item-img{border-color:var(--red)}
+.shelf-item.correct .shelf-item-img{border-color:var(--green)}
 
 /* ===== ANGRY BIRDS ===== */
 .ab-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -193,7 +199,6 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 .t-title{color:var(--bg-parchment);font-family:Georgia,serif;font-size:1.3rem;animation:fadeInUp .8s ease .3s both}
 @keyframes fadeInUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 
-/* Финал */
 .final-screen{position:absolute;inset:0;z-index:10;background:#1a1c23;overflow-y:auto;padding:40px 20px}
 .final-inner{max-width:900px;margin:0 auto}
 .summary-table{width:100%;border-collapse:collapse;margin-top:20px;background:#1c1f29}
@@ -212,8 +217,14 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
   .panel-toggle{top:52px;right:10px;padding:8px 12px;font-size:.82rem}
   .hud-info{display:none}
   .task-modal-inner{padding:18px}
-  .shelf-item svg{width:36px;height:36px}
-  .shelf-item-img{width:56px;height:56px}
+  .shelf-item svg{width:44px;height:44px}
+  .shelf-item-img{width:80px;height:80px}
+  .shelf-item.image-only .shelf-item-img{width:90px;height:90px}
+  .shelf-item.image-only{min-width:110px}
+  .shelf-item.big-img .shelf-item-img{width:110px;height:110px}
+  .shelf-item.big-img{min-width:120px}
+  .shelves-row{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .shelf-row.two-columns{grid-template-columns:1fr}
   .img-blank-svg svg{width:140px;height:100px}
 }
 </style>
@@ -283,35 +294,39 @@ const INTRO_TEXT =
 
 Ключевые события летописей искажены. Если их не восстановить — история изменится навсегда.
 
-Вы отправляетесь в прошлое. В каждом из 8 уровней вы встретите людей той эпохи: они обсудят случившееся — и задание всплывёт прямо в беседе. После победы вам выдадут Грамоту Хроноархива и перенесут в следующую эпоху.
+Вы отправляетесь в прошлое. В каждом из 7 уровней вы встретите людей той эпохи: они обсудят случившееся — и задание всплывёт прямо в беседе. После победы вам выдадут Грамоту Хроноархива и перенесут в следующую эпоху.
 
 Документы и подсказки — в боковой панели «📜 Архив».
 
 Удачи, Хранитель Времени.`;
 
+const BG_VOLHV = "https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0";
+const BG_PASHNIK_1 = "https://sun9-72.vkuserphoto.ru/s/v1/ig2/k_7Dk7XJV2jlUj55uHhJxI_7JL4KCP3Jv1zG-DQf9DL2UUz2ksW8_cXeJuVAnIWWtpDunh-h3lPAWW_p5kXvKklV9IBYqw.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=nSzhwR_57ltNJQyEAYlvYljNRaVLMFUex1CWsoaoaT4&cs=2560x0";
+const BG_PASHNIK_2 = "https://sun9-72.vkuserphoto.ru/s/v1/ig2/atSsK8wAN96G9YgGTPqMBZAxHSkIP4S2BhVKocszRqd_g76DRzumA8a47C7uATllOKsZxeiORSYy-QFvXqcta3H46NY8dQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=arQzU4yADRSbMyT4Ed6S0BAGxaTC8oqZHn0-flJ4lp8&cs=2560x0";
+
 const levels = [
 {
-  id:1, year:"До IX века", title:"Уровень 1. Верования восточных славян",
+  id:1, year:"До IX века", title:"Уровень 1. Верования и земледелие восточных славян",
   dialogue:[
     {speaker:"Волхв", text:"Ох, странник… Откуда тебя ветры принесли? Не из наших лесов лицо, не из наших вод глаза. А духи уже шепчут — не случайно ты сюда ступил.",
-     bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
+     bg:BG_VOLHV},
     {speaker:"Волхв", text:"Слушай же. Мы, славяне, по рекам и по опольям расселяемся. Одни — по Днепру, другие — по Ильменю, третьи — в дебрях вятичей. И везде свои обычаи, свои песни… А вот память о богах — она у многих уже путается. Молодые только и знают: «Перун гром бьёт», да «Мокошь пряжу прядет». А кто за скот отвечает? Кто за урожай? Кто души умерших провожает?",
-     bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
+     bg:BG_VOLHV},
     {speaker:"Волхв", text:"Вот я и поставил здесь полки. На каждой — место для бога. Но фигурки перемешались, а люди уже спорят: кому жертву нести весной, кому — осенью. Если так пойдёт дальше — и хронопись наша исказится, и боги отвернутся.",
-     bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
+     bg:BG_VOLHV},
     {speaker:"Волхв", text:"Ты, чужак, будто со стороны смотришь. Может, яснее видишь. Помоги расставить богов по их сферам — кто за что держит. Не ради меня, а ради того, чтобы род наш не забыл, кого чтить.",
-     bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"},
+     bg:BG_VOLHV},
     {speaker:"Волхв", text:"Ну что, странник? Поможешь старцу волхву?",
-     bg:"https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0"}
+     bg:BG_VOLHV}
   ],
   taskType:"shelves",
-  taskQuestion:"Соотнесите идолов с именами славянских богов и их сферами владения",
+  taskQuestion:"Соотнесите идолов с их сферами владения",
   shelves:[
-    {id:"perun",   title:"Перун",    desc:"Бог грома, молнии и дождевых облаков; покровитель князя и дружины", color:"#d4a359", correct:"idol-perun"},
-    {id:"stribog", title:"Стрибог",  desc:"Повелитель ветра", color:"#4a90e2", correct:"idol-stribog"},
-    {id:"dazhbog", title:"Дажьбог",  desc:"Бог солнца, тепла и плодородия", color:"#f5d442", correct:"idol-dazhbog"},
-    {id:"veles",   title:"Велес",    desc:"Покровитель домашнего скота, почитался скотоводами и земледельцами", color:"#6bbf5a", correct:"idol-veles"},
-    {id:"mokosh",  title:"Мокошь",   desc:"Богиня земли, вод и плодородия; покровительница домашних работ", color:"#b83a3a", correct:"idol-mokosh"}
+    {id:"perun",   desc:"Бог грома, молнии и дождевых облаков; покровитель князя и дружины", color:"#d4a359", correct:"idol-perun"},
+    {id:"stribog", desc:"Повелитель ветра", color:"#4a90e2", correct:"idol-stribog"},
+    {id:"dazhbog", desc:"Бог солнца, тепла и плодородия", color:"#f5d442", correct:"idol-dazhbog"},
+    {id:"veles",   desc:"Покровитель домашнего скота, почитался скотоводами и земледельцами", color:"#6bbf5a", correct:"idol-veles"},
+    {id:"mokosh",  desc:"Богиня земли, вод и плодородия; покровительница домашних работ", color:"#b83a3a", correct:"idol-mokosh"}
   ],
   items:[
     {id:"idol-dazhbog",
@@ -331,40 +346,50 @@ const levels = [
      correctShelf:"perun"}
   ],
   result:"Восстановлен пантеон восточных славян: Перун, Стрибог, Дажьбог, Велес, Мокошь.",
+  bridgeDialogue:[
+    {speaker:"Волхв", text:"Ну вот… Теперь хоть место каждому богу своё. Спасибо тебе, странник. Без твоей помощи молодёжь бы ещё долго спорила, кому жертву нести.",
+     bg:BG_VOLHV},
+    {speaker:"Пашник", text:"Батюшка-волхв… Я вот… к тебе шёл. Хотел, чтобы ты землю-матушку благословил. Третий день уж пашу, а соха то и дело застревает, земля будто не хочет отдавать. Думал — может, духи сердятся…",
+     bg:BG_PASHNIK_1},
+    {speaker:"Пашник", text:"А это кто с тобой? Лицо не наше… Чужой, что ли?",
+     bg:BG_PASHNIK_1},
+    {speaker:"Волхв", text:"Это странник. Помог мне богов по местам расставить. Добрый человек.",
+     bg:BG_PASHNIK_1},
+    {speaker:"Пашник", text:"Слушай, странник… Раз волхв тебя хвалит — может, и мне пособишь? Я простой пахарь. Землю кормим, а она нас. Только вот беда: у нас в роду по-разному пашут. Кто сохой, кто ралом, кто ещё как. А молодые уже путают — где какая пахота, как называется, зачем так делают.",
+     bg:BG_PASHNIK_2},
+    {speaker:"Пашник", text:"Вот я и хотел у волхва спросить, правильно ли я землю веду. А теперь гляжу — ты, может, со стороны лучше видишь. Помоги разобраться, какой способ пахоты к какой земле подходит. А то урожай пропадёт, и весь род голодать будет.",
+     bg:BG_PASHNIK_2},
+    {speaker:"Пашник", text:"Ну что, поможешь крестьянину?",
+     bg:BG_PASHNIK_2}
+  ],
+  task2Type:"shelves",
+  task2Question:"Распределите карточки по колонкам: подсечно-огневое или переложное земледелие",
+  task2Shelves:[
+    {id:"podsek",  title:"🌲 Подсечно-огневое",       desc:"Участок в лесу: рубят деревья, жгут, сеют в золу", color:"#4caf50"},
+    {id:"perelog", title:"🌾 Переложное (двуполье)",  desc:"Участок в степи: сеют несколько лет, потом забрасывают", color:"#4a90e2"}
+  ],
+  task2Items:[
+    {id:"p1", text:"1–2-й год — подсека",           image:"https://sun9-8.vkuserphoto.ru/s/v1/ig2/RBBQRcwVK978fT4euy6DArVeao2msVMzYsjUz1OxS1o1UnTSKWEdzpUH0J3zyoIJS0p-zGuxBma_PIuAEB_MDHOb.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=mznfjgtARhTISIczGqD1FdtjM2Wg6LwLais8WRcG6-c&cs=2560x0", correctShelf:"podsek"},
+    {id:"p2", text:"3–4-й год — пахота",            image:"https://sun9-45.vkuserphoto.ru/s/v1/ig2/6078-cy8aCbGNCma7O83qoKyGKd9rV6rCBMztmqKVPvtMYhYGPzrApfRhTy3qvlxpaRae3Uw_dDUzzVM8f5DQduL.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=6-IDoUAn459Th4uo2ixkBd0HwMs4hkzqhGiuc74N6F4&cs=2560x0", correctShelf:"podsek"},
+    {id:"p3", text:"5-й год — заброшенный участок", image:"https://sun9-84.vkuserphoto.ru/s/v1/ig2/UDFnjP5SM42u28_9fnH7Xtbo9uNCqd9i2KP8dD3GKa7sBiu3FSQ0FzolY8Mks-IGehCypvL8D-0yQkRHnGyw_Wte.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=GWKMt0ghaWewYvwPiq_1nbgIPoSK0PJJLQenGXn2UAg&cs=2560x0", correctShelf:"podsek"},
+    {id:"r1", text:"1-й год",                       image:"https://sun9-48.vkuserphoto.ru/s/v1/ig2/zwswxRKhrLouPPIToA2wep7bCaSpLsUn4FQ_zs44Pq25gRGIS9XasbH76N6Q82UbOn4seWAtLON4SUVjHIngZIYz.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=haIEfHp-QPH-a-B7y3D-ikN2xcPKB7BUBRzuqRQkf14&cs=2560x0", correctShelf:"perelog"},
+    {id:"r2", text:"2-й год",                       image:"https://sun9-64.vkuserphoto.ru/s/v1/ig2/DlNYiFyW-KqLoBqdRMObBlAlllT38Ui-78nG_bVgRJfliRPnUKiomohxV0g0CwOIJPYfcBc8Kxy0DXwofpuZCBo3Aoxkdw.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=RnIoltZQsn183gDoHifVeQzd0O47kD454DbxlnwzNRs&cs=2560x0", correctShelf:"perelog"},
+    {id:"r3", text:"3-й год",                       image:"https://sun9-85.vkuserphoto.ru/s/v1/ig2/nc9LDiad5IQDIeBlv6W6pORyoqn7s7zO8uCiF7FFB-7BD3eN35Erk5bD6XFsp9uA5_Nl-IVgEP7hUQqw44S2IUPj.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=ultmZfAU6QpCC3Npo-1eBBkFktEZcF67DcRf4Ldt-Og&cs=2560x0", correctShelf:"perelog"}
+  ],
+  task2Result:"Освоены системы земледелия: подсечно-огневая (в лесу) и переложная (в степи).",
+  task2ShowAttempts:true,
+  task2ShowReset:true,
+  task2IsTwoColumns:true,
+  task2BigImages:true,
   archiveDocs:[
     {title:"Пантеон восточных славян", text:"До крещения Руси славяне поклонялись множеству богов. Главные: Перун (гром, покровитель князя и дружины), Велес (скот и богатство), Дажьбог (солнце), Стрибог (ветер), Мокошь (женское рукоделие, земля и плодородие)."},
-    {title:"Идолы и капища", text:"На холмах и у水源 славяне ставили деревянные идолы и устраивали капища — места для обрядов. Волхвы — жрецы — проводили там службы."}
-  ]
-},
-{
-  id:2, year:"VIII–IX века", title:"Уровень 2. Как пахали землю славяне",
-  dialogue:[
-    {speaker:"Земледелец", text:"Земля — наша кормилица. Только вот беда: в лесу её топором берут, в степи — перелогом, а на юге уж и три поля поспевают."},
-    {speaker:"Земледелец", text:"Слышал я — в будущем всё это в учебниках зовут по-разному. Помоги мне: я картинки покажу, а ты назови каждую систему."},
-    {speaker:"Земледелец", text:"Вот тебе задача — впиши термин к каждой картинке."}
-  ],
-  taskType:"image-blanks",
-  taskQuestion:"Определите тип земледелия по картинке и описанию",
-  items:[
-    {svg:`<svg viewBox="0 0 200 130"><rect width="200" height="130" fill="#2a1e12"/><polygon points="10,110 60,60 110,110" fill="#2d5a2d"/><polygon points="50,110 100,55 150,110" fill="#3a6e3a"/><polygon points="90,110 140,60 190,110" fill="#2d5a2d"/><path d="M60,90 Q70,70 90,80 Q85,95 70,95 Z" fill="#ff8c00"/><path d="M65,75 Q70,60 85,65" stroke="#ff8c00" stroke-width="3" fill="none"/><text x="100" y="125" text-anchor="middle" fill="#f4ebd8" font-size="10">топор + огонь</text></svg>`,
-     desc:"Деревья рубят, сжигают, удобряют золой землю и сеют в неё 2–3 года. Потом переходят на новый участок леса.",
-     answer:"Подсечно-огневое", options:["Подсечно-огневое","Переложное","Трёхполье"]},
-    {svg:`<svg viewBox="0 0 200 130"><rect width="200" height="130" fill="#c9a55a"/><ellipse cx="100" cy="90" rx="90" ry="40" fill="#d4b566"/><path d="M20,110 L60,90 L100,110 L140,90 L180,110" stroke="#5a3e20" stroke-width="2" fill="none"/><circle cx="60" cy="80" r="8" fill="#8b4513"/><text x="100" y="125" text-anchor="middle" fill="#5a3e20" font-size="10">степь, перелог</text></svg>`,
-     desc:"Участок в степи засевают несколько лет, пока земля не истощится. Потом оставляют её «отдыхать» на 8–15 лет и переходят на новый.",
-     answer:"Переложное", options:["Подсечно-огневое","Переложное","Трёхполье"]},
-    {svg:`<svg viewBox="0 0 200 130"><rect width="200" height="130" fill="#1c1f29"/><rect x="15" y="40" width="50" height="60" fill="#4caf50"/><rect x="75" y="40" width="50" height="60" fill="#f5d442"/><rect x="135" y="40" width="50" height="60" fill="#8b6239"/><text x="40" y="118" text-anchor="middle" fill="#f4ebd8" font-size="10">озимое</text><text x="100" y="118" text-anchor="middle" fill="#f4ebd8" font-size="10">яровое</text><text x="160" y="118" text-anchor="middle" fill="#f4ebd8" font-size="10">пар</text></svg>`,
-     desc:"Поле делят на три части: одна под озимые, вторая под яровые, третья «отдыхает» (пар). Раз в год части меняются.",
-     answer:"Трёхполье", options:["Подсечно-огневое","Переложное","Трёхполье"]}
-  ],
-  result:"Определены три системы земледелия: подсечно-огневая, переложная, трёхполье.",
-  archiveDocs:[
+    {title:"Идолы и капища", text:"На холмах и у水源 славяне ставили деревянные идолы и устраивали капища — места для обрядов. Волхвы — жрецы — проводили там службы."},
     {title:"Подсечно-огневое земледелие", text:"Основное на севере (лесная зона). Деревья подрубали, сжигали; зола удобряла почву. Через 2–3 года участок истощался — переходили на новый. Требовало много земли и труда всей общины."},
-    {title:"Переложное земледелие", text:"Основное в лесостепи и степи. Участок засевали 3–5 лет, потом оставляли «в перелог» на 8–15 лет. Когда трава восстанавливала плодородие — возвращались."},
-    {title:"Трёхполье", text:"Более совершенная система. Поле делили на три части: озимые, яровые, пар. Части ежегодно чередовались. Давало устойчивые урожаи и меньше истощало землю."}
+    {title:"Переложное земледелие (двуполье)", text:"Основное в лесостепи и степи. Участок засевали 3–5 лет, потом оставляли «в перелог» на 8–15 лет. Когда трава восстанавливала плодородие — возвращались."}
   ]
 },
 {
-  id:3, year:"862 год", title:"Уровень 3. Призвание варягов",
+  id:2, year:"862 год", title:"Уровень 2. Призвание варягов",
   dialogue:[
     {speaker:"Старейшина словен", text:"Ох, беда, пришлец! Прогнали мы варягов за море, а теперь сами передрались. Род на род пошёл, усобица!"},
     {speaker:"Старейшина кривичей", text:"Не можем мы сами порядок навести. Нужен князь, что судить будет по праву."},
@@ -392,7 +417,7 @@ const levels = [
   ]
 },
 {
-  id:4, year:"907 и 911 годы", title:"Уровень 4. Поход на Царьград и первый договор",
+  id:3, year:"907 и 911 годы", title:"Уровень 3. Поход на Царьград и первый договор",
   dialogue:[
     {speaker:"Князь Олег", text:"Щит мой прибит на вратах Царьграда! Теперь мир заключим по-честному."},
     {speaker:"Византийский посол", text:"Согласны мы. Но договор — дело серьёзное. Какие статьи включить?"},
@@ -415,7 +440,7 @@ const levels = [
   ]
 },
 {
-  id:5, year:"945–946 годы", title:"Уровень 5. Месть княгини Ольги",
+  id:4, year:"945–946 годы", title:"Уровень 4. Месть княгини Ольги",
   dialogue:[
     {speaker:"Княгиня Ольга", text:"Игорь мой погиб от древлян. Не прощу. Но месть — местью, а порядок в земле наведу."},
     {speaker:"Боярин", text:"Княгиня, древлянские послы уже в Киеве. Что повелишь?"},
@@ -431,7 +456,7 @@ const levels = [
   ]
 },
 {
-  id:6, year:"945–946 годы", title:"Уровень 6. Уроки и погосты",
+  id:5, year:"945–946 годы", title:"Уровень 5. Уроки и погосты",
   dialogue:[
     {speaker:"Княгиня Ольга", text:"Хаос в сборе дани — вот причина гибели Игоря. Полюдье — сбор без меры и порядка — больше не годится."},
     {speaker:"Боярин", text:"Что же ты велишь, княгиня?"},
@@ -441,8 +466,8 @@ const levels = [
   taskType:"shelves",
   taskQuestion:"Соотнесите признаки системы сбора дани с правителем: при Игоре или при Ольге?",
   shelves:[
-    {id:"igor", title:"⚔️ При Игоре", desc:"Система сбора дани до реформы Ольги", color:"#e55353", correct:""},
-    {id:"olga", title:"✅ При Ольге", desc:"После реформы 945–946 годов", color:"#4caf50", correct:""}
+    {id:"igor", title:"⚔️ При Игоре", desc:"Система сбора дани до реформы Ольги", color:"#e55353"},
+    {id:"olga", title:"✅ При Ольге", desc:"После реформы 945–946 годов", color:"#4caf50"}
   ],
   items:[
     {id:"t1", text:"Полюдье — неупорядоченный объезд земель князем с дружиной", correctShelf:"igor"},
@@ -459,7 +484,7 @@ const levels = [
   ]
 },
 {
-  id:7, year:"964–972 годы", title:"Уровень 7. Походы Святослава",
+  id:6, year:"964–972 годы", title:"Уровень 6. Походы Святослава",
   dialogue:[
     {speaker:"Князь Святослав", text:"Не люблю я сидеть в Киеве. Война — моя жизнь. Иду на вы!"},
     {speaker:"Воевода", text:"Князь, а куда сначала? Вятичи на Оке, булгары на Волге, хазары в степи, Болгария на Дунае..."},
@@ -483,7 +508,7 @@ const levels = [
   ]
 },
 {
-  id:8, year:"980–988 годы", title:"Уровень 8. Крещение Руси",
+  id:7, year:"980–988 годы", title:"Уровень 7. Крещение Руси",
   dialogue:[
     {speaker:"Князь Владимир", text:"Языческих богов много, а народ единства не знает. Нужна вера, что всех сплотит."},
     {speaker:"Боярин", text:"Послы из разных земель пришли: болгары, латиняне, иудеи, греки. Каждого выслушаем."},
@@ -522,15 +547,67 @@ const playerProgress = levels.map(() => ({
   completed:false,
   dialogueIndex:0,
   taskShown:false,
+  dialogueType:'initial',   // 'initial' | 'bridge'
+  taskNum:1,                // 1 | 2
   selectedOption:null,
   selectedOptions:[],
   blankAnswers:{},
   orderList:null,
   shelfPlacements:{},
+  shelfAttempts:0,
+  shelfWrongItems:{},
+  shelfCorrectItems:{},
   farmingAnswers:{},
   mapRoute:[],
   ab:null
 }));
+
+/* ============================================================
+   ХЕЛПЕРЫ — какой источник данных активен
+   ============================================================ */
+function getCurrentDialogueSource(){
+  const level = levels[currentLevelIndex];
+  const p = playerProgress[currentLevelIndex];
+  if (p.dialogueType === 'bridge' && level.bridgeDialogue) return level.bridgeDialogue;
+  return level.dialogue;
+}
+
+function getCurrentTaskSource(){
+  const level = levels[currentLevelIndex];
+  const p = playerProgress[currentLevelIndex];
+  if (p.taskNum === 2) {
+    return {
+      taskType: level.task2Type,
+      taskQuestion: level.task2Question,
+      shelves: level.task2Shelves,
+      items: level.task2Items,
+      options: level.task2Options,
+      sentenceParts: level.task2SentenceParts,
+      cities: level.task2Cities,
+      correctOrder: level.task2CorrectOrder,
+      result: level.task2Result,
+      showAttempts: !!level.task2ShowAttempts,
+      showReset: !!level.task2ShowReset,
+      isTwoColumns: !!level.task2IsTwoColumns,
+      bigImages: !!level.task2BigImages
+    };
+  }
+  return {
+    taskType: level.taskType,
+    taskQuestion: level.taskQuestion,
+    shelves: level.shelves,
+    items: level.items,
+    options: level.options,
+    sentenceParts: level.sentenceParts,
+    cities: level.cities,
+    correctOrder: level.correctOrder,
+    result: level.result,
+    showAttempts: !!level.showAttempts,
+    showReset: !!level.showReset,
+    isTwoColumns: !!level.isTwoColumns,
+    bigImages: !!level.bigImages
+  };
+}
 
 /* ============================================================
    РАЗДЕЛ 3. ПЕЧАТНАЯ МАШИНКА И ЗАГЛУШКИ
@@ -576,15 +653,8 @@ let bgFirstApply = true;
 
 function preloadAllBackgrounds() {
   levels.forEach(lvl => {
-    if (lvl.dialogue) {
-      lvl.dialogue.forEach(line => {
-        if (line.bg) {
-          const img = new Image();
-          img.fetchPriority = 'high';
-          img.src = line.bg;
-        }
-      });
-    }
+    if (lvl.dialogue) lvl.dialogue.forEach(line => { if (line.bg) { const img = new Image(); img.fetchPriority = 'high'; img.src = line.bg; } });
+    if (lvl.bridgeDialogue) lvl.bridgeDialogue.forEach(line => { if (line.bg) { const img = new Image(); img.fetchPriority = 'high'; img.src = line.bg; } });
   });
 }
 
@@ -592,7 +662,6 @@ function setBackground(bgUrls, instant) {
   const key = bgUrls[0];
   if (key === currentBgKey) return;
   currentBgKey = key;
-
   const instantApply = instant || bgFirstApply;
   bgFirstApply = false;
 
@@ -609,15 +678,12 @@ function setBackground(bgUrls, instant) {
     const nextId = activeBgLayer === 0 ? 1 : (activeBgLayer === 1 ? 2 : 1);
     const nextEl = document.getElementById('vn-bg-' + nextId);
     const oldEl = activeBgLayer !== 0 ? document.getElementById('vn-bg-' + activeBgLayer) : null;
-
     if (instant) {
       nextEl.style.transition = 'none';
       if (oldEl) oldEl.classList.remove('visible');
       nextEl.style.backgroundImage = `url('${url}')`;
       nextEl.classList.add('visible');
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        nextEl.style.transition = '';
-      }));
+      requestAnimationFrame(() => requestAnimationFrame(() => { nextEl.style.transition = ''; }));
     } else {
       nextEl.style.backgroundImage = `url('${url}')`;
       if (oldEl) oldEl.classList.remove('visible');
@@ -654,8 +720,9 @@ function renderCurrentLevel(){
   stopAngryBirds();
 
   if (p.taskShown) {
-    const idx = level.dialogue.length - 1;
-    const line = level.dialogue[idx];
+    const dialogue = getCurrentDialogueSource();
+    const idx = dialogue.length - 1;
+    const line = dialogue[idx];
     setBackground(resolveBgUrls(level, line));
     document.getElementById('vn-speaker').textContent = line.speaker;
     document.getElementById('vn-text').textContent = line.text;
@@ -671,8 +738,9 @@ function renderCurrentLevel(){
 function renderDialogue(){
   const level = levels[currentLevelIndex];
   const p = playerProgress[currentLevelIndex];
-  const line = level.dialogue[p.dialogueIndex];
-  const isLast = p.dialogueIndex >= level.dialogue.length - 1;
+  const dialogue = getCurrentDialogueSource();
+  const line = dialogue[p.dialogueIndex];
+  const isLast = p.dialogueIndex >= dialogue.length - 1;
 
   setBackground(resolveBgUrls(level, line));
 
@@ -687,8 +755,8 @@ function renderDialogue(){
 function advanceDialogue(){
   if (typing.active) { finishTyping(); return; }
   const p = playerProgress[currentLevelIndex];
-  const level = levels[currentLevelIndex];
-  if (p.dialogueIndex < level.dialogue.length - 1) {
+  const dialogue = getCurrentDialogueSource();
+  if (p.dialogueIndex < dialogue.length - 1) {
     p.dialogueIndex++;
     renderDialogue();
   } else {
@@ -700,23 +768,25 @@ function advanceDialogue(){
 
 function skipDialogue(){
   const p = playerProgress[currentLevelIndex];
-  const level = levels[currentLevelIndex];
-  p.dialogueIndex = level.dialogue.length - 1;
+  const dialogue = getCurrentDialogueSource();
+  p.dialogueIndex = dialogue.length - 1;
   p.taskShown = true;
-  setBackground(resolveBgUrls(level, level.dialogue[p.dialogueIndex]));
-  document.getElementById('vn-speaker').textContent = level.dialogue[p.dialogueIndex].speaker;
-  document.getElementById('vn-text').textContent = level.dialogue[p.dialogueIndex].text;
+  const line = dialogue[p.dialogueIndex];
+  setBackground(resolveBgUrls(levels[currentLevelIndex], line));
+  document.getElementById('vn-speaker').textContent = line.speaker;
+  document.getElementById('vn-text').textContent = line.text;
   document.getElementById('task-modal').classList.add('show');
   renderTaskModalContent();
 }
 
-/* ЗАКРЫТИЕ ЗАДАНИЯ */
 function closeTaskModal(){
   const p = playerProgress[currentLevelIndex];
   p.taskShown = false;
   shelfSelected = null;
   document.getElementById('task-modal').classList.remove('show');
   stopAngryBirds();
+  const dialogue = getCurrentDialogueSource();
+  p.dialogueIndex = dialogue.length - 1;
   renderDialogue();
 }
 
@@ -798,46 +868,62 @@ function renderTaskModalContent(){
   if (!inner) return;
   const level = levels[currentLevelIndex];
   const p = playerProgress[currentLevelIndex];
+  const task = getCurrentTaskSource();
   const modal = document.getElementById('task-modal');
   modal.classList.remove('wide');
 
   let body = '';
   let showCheck = true;
 
-  if (level.taskType === 'fill-blanks') {
-    body = renderFillBlanks(level, p);
-  } else if (level.taskType === 'single-choice') {
-    body = renderSingleChoice(level, p);
-  } else if (level.taskType === 'multi-choice') {
-    body = renderMultiChoice(level, p);
-  } else if (level.taskType === 'order-and-term') {
-    body = renderOrderAndTerm(level, p);
-  } else if (level.taskType === 'shelves') {
-    body = renderShelves(level, p);
-  } else if (level.taskType === 'image-blanks') {
-    body = renderImageBlanks(level, p);
-  } else if (level.taskType === 'angry-birds') {
-    body = renderAngryBirds(level, p);
+  if (task.taskType === 'fill-blanks') {
+    body = renderFillBlanks(task, p);
+  } else if (task.taskType === 'single-choice') {
+    body = renderSingleChoice(task, p);
+  } else if (task.taskType === 'multi-choice') {
+    body = renderMultiChoice(task, p);
+  } else if (task.taskType === 'order-and-term') {
+    body = renderOrderAndTerm(task, p);
+  } else if (task.taskType === 'shelves') {
+    body = renderShelves(task, p);
+    if (task.showReset || task.isTwoColumns || task.bigImages) {
+      modal.classList.add('wide');
+    }
+  } else if (task.taskType === 'image-blanks') {
+    body = renderImageBlanks(task, p);
+  } else if (task.taskType === 'angry-birds') {
+    body = renderAngryBirds(task, p);
     showCheck = false;
     modal.classList.add('wide');
-  } else if (level.taskType === 'map-route') {
-    body = renderMapRoute(level, p);
+  } else if (task.taskType === 'map-route') {
+    body = renderMapRoute(task, p);
   }
 
-  const actions = showCheck
-    ? `<div class="task-actions"><button class="btn-primary" onclick="checkAnswer()">Проверить решение</button></div>`
+  const attemptsHtml = task.showAttempts && p.shelfAttempts > 0
+    ? `<span class="task-attempts">Попыток: ${p.shelfAttempts}</span>`
+    : '';
+
+  const resetBtn = task.showReset
+    ? `<button class="btn-secondary" onclick="resetCurrentTask()">↺ Сбросить</button>`
+    : '';
+
+  const checkBtn = showCheck
+    ? `<button class="btn-primary" onclick="checkAnswer()">Проверить решение</button>`
+    : '';
+
+  const actions = (showCheck || task.showReset)
+    ? `<div class="task-actions">${resetBtn}${checkBtn}</div>`
     : '';
 
   inner.innerHTML = `
     <div class="task-header">
-      <span>🎯 ${level.taskQuestion}</span>
+      <span>🎯 ${task.taskQuestion} ${attemptsHtml}</span>
       <button class="task-close" onclick="closeTaskModal()" title="Закрыть задание и вернуться к диалогу">✕</button>
     </div>
     <div>${body}</div>
     <div class="feedback" id="feedback-msg"></div>
     ${actions}`;
 
-  if (level.taskType === 'angry-birds') {
+  if (task.taskType === 'angry-birds') {
     setTimeout(initAngryBirds, 60);
   }
 }
@@ -845,9 +931,9 @@ function renderTaskModalContent(){
 /* ============================================================
    ТИП 1: fill-blanks
    ============================================================ */
-function renderFillBlanks(level, p){
+function renderFillBlanks(task, p){
   let body = '<div class="fill-blank-sentence">';
-  level.sentenceParts.forEach((part, i) => {
+  task.sentenceParts.forEach((part, i) => {
     if (typeof part === 'string') body += part;
     else {
       const cur = p.blankAnswers[i] || '';
@@ -865,9 +951,9 @@ function onSelectBlank(i, v){ playerProgress[currentLevelIndex].blankAnswers[i] 
 /* ============================================================
    ТИП 2: single-choice
    ============================================================ */
-function renderSingleChoice(level, p){
+function renderSingleChoice(task, p){
   let body = '<div class="options-grid">';
-  level.options.forEach((o, i) => {
+  task.options.forEach((o, i) => {
     body += `<button class="option-btn ${p.selectedOption===i?'selected':''}" onclick="onSelectSingleChoice(${i})">${o.text}</button>`;
   });
   body += '</div>';
@@ -881,9 +967,9 @@ function onSelectSingleChoice(i){
 /* ============================================================
    ТИП 3: multi-choice
    ============================================================ */
-function renderMultiChoice(level, p){
+function renderMultiChoice(task, p){
   let body = '<div class="options-grid">';
-  level.options.forEach((o, i) => {
+  task.options.forEach((o, i) => {
     const sel = p.selectedOptions && p.selectedOptions.includes(i);
     body += `<button class="option-btn ${sel?'selected':''}" onclick="onToggleMultiChoice(${i})">${o.text}</button>`;
   });
@@ -901,12 +987,12 @@ function onToggleMultiChoice(i){
 /* ============================================================
    ТИП 4: order-and-term
    ============================================================ */
-function renderOrderAndTerm(level, p){
-  const order = p.orderList || level.items.map((_, i) => i);
-  const maxOrder = level.items.length;
+function renderOrderAndTerm(task, p){
+  const order = p.orderList || task.items.map((_, i) => i);
+  const maxOrder = task.items.length;
   let body = '<div class="order-list">';
   order.forEach((idx, pos) => {
-    const it = level.items[idx];
+    const it = task.items[idx];
     body += `<div class="order-item">
       <select class="order-select" onchange="onOrderChange(${pos},this.value)">
         ${Array.from({length:maxOrder},(_,k)=>k+1).map(n => `<option value="${n}"${pos+1===n?' selected':''}>Шаг ${n}</option>`).join('')}
@@ -919,8 +1005,8 @@ function renderOrderAndTerm(level, p){
 }
 function onOrderChange(pos, v){
   const p = playerProgress[currentLevelIndex];
-  const level = levels[currentLevelIndex];
-  if (!p.orderList) p.orderList = level.items.map((_, i) => i);
+  const task = getCurrentTaskSource();
+  if (!p.orderList) p.orderList = task.items.map((_, i) => i);
   const t = parseInt(v, 10) - 1;
   if (t < 0 || t >= p.orderList.length) return;
   const tmp = p.orderList[pos]; p.orderList[pos] = p.orderList[t]; p.orderList[t] = tmp;
@@ -928,13 +1014,15 @@ function onOrderChange(pos, v){
 }
 
 /* ============================================================
-   ТИП 5: shelves — фото или SVG или текст
+   ТИП 5: shelves (полки/колонки)
    ============================================================ */
 let shelfSelected = null;
 
-function renderShelves(level, p){
+function renderShelves(task, p){
   const placements = p.shelfPlacements || {};
-  const poolItems = level.items.filter(it => !placements[it.id]);
+  const wrongItems = p.shelfWrongItems || {};
+  const correctItems = p.shelfCorrectItems || {};
+  const poolItems = task.items.filter(it => !placements[it.id]);
 
   function itemHtml(it){
     const isSel = shelfSelected === it.id;
@@ -945,7 +1033,11 @@ function renderShelves(level, p){
       media = `<span class="shelf-item-img">${it.svg}</span>`;
     }
     const txt = it.text ? `<span class="shelf-item-text">${it.text}</span>` : '';
-    return `<div class="shelf-item ${isSel?'selected':''}"
+    const imageOnly = (it.image && !it.text) ? ' image-only' : '';
+    const bigCls = task.bigImages ? ' big-img' : '';
+    const wrongCls = wrongItems[it.id] ? ' wrong' : '';
+    const correctCls = correctItems[it.id] ? ' correct' : '';
+    return `<div class="shelf-item${imageOnly}${bigCls}${wrongCls}${correctCls} ${isSel?'selected':''}"
                  draggable="true"
                  data-item="${it.id}"
                  onclick="onShelfItemClick('${it.id}', event)"
@@ -959,15 +1051,17 @@ function renderShelves(level, p){
     ? poolItems.map(itemHtml).join('')
     : '<div class="pool-empty">✓ Все карточки распределены</div>';
 
-  const shelvesHtml = level.shelves.map(sh => {
-    const items = level.items.filter(it => placements[it.id] === sh.id);
-    return `<div class="shelf"
+  const shelvesHtml = task.shelves.map(sh => {
+    const items = task.items.filter(it => placements[it.id] === sh.id);
+    const hasName = sh.title && sh.title.trim() !== '';
+    return `<div class="shelf ${hasName ? '' : 'no-name'}"
                  style="--shelf-color:${sh.color || '#d4a359'}"
                  onclick="onShelfClick('${sh.id}', event)"
                  ondragover="onShelfDragOver(event, '${sh.id}')"
                  ondragleave="onShelfDragLeave(event)"
                  ondrop="onShelfDrop(event, '${sh.id}')">
-              <div class="shelf-title">${sh.title}
+              <div class="shelf-title ${hasName ? '' : 'no-name'}">
+                ${hasName ? sh.title : ''}
                 <span class="shelf-count">(${items.length})</span>
               </div>
               ${sh.desc ? `<div class="shelf-desc">${sh.desc}</div>` : ''}
@@ -977,8 +1071,10 @@ function renderShelves(level, p){
             </div>`;
   }).join('');
 
+  const rowClass = task.isTwoColumns ? 'shelves-row shelf-row two-columns' : 'shelves-row';
+
   return `
-    <p class="shelves-hint">💡 Кликните карточку, затем полку — или перетащите мышью.</p>
+    <p class="shelves-hint">💡 Кликните карточку, затем колонку — или перетащите мышью.</p>
     <div class="shelves-wrap">
       <div class="shelves-pool"
            onclick="onShelvesPoolClick(event)"
@@ -988,11 +1084,18 @@ function renderShelves(level, p){
         <div class="shelves-pool-label">📦 Не размещено (${poolItems.length})</div>
         <div class="shelves-pool-items">${poolHtml}</div>
       </div>
-      <div class="shelves-row">${shelvesHtml}</div>
+      <div class="${rowClass}">${shelvesHtml}</div>
     </div>`;
 }
 
+function clearShelfHighlights(){
+  const p = playerProgress[currentLevelIndex];
+  p.shelfWrongItems = {};
+  p.shelfCorrectItems = {};
+}
+
 function onShelfItemClick(itemId, e){
+  clearShelfHighlights();
   e.stopPropagation();
   shelfSelected = (shelfSelected === itemId) ? null : itemId;
   renderTaskModalContent();
@@ -1001,6 +1104,7 @@ function onShelfClick(shelfId, e){
   if (e.target.closest('.shelf-item')) return;
   if (!shelfSelected) return;
   e.stopPropagation();
+  clearShelfHighlights();
   const p = playerProgress[currentLevelIndex];
   if (!p.shelfPlacements) p.shelfPlacements = {};
   p.shelfPlacements[shelfSelected] = shelfId;
@@ -1011,6 +1115,7 @@ function onShelvesPoolClick(e){
   if (e.target.closest('.shelf-item')) return;
   if (!shelfSelected) return;
   e.stopPropagation();
+  clearShelfHighlights();
   const p = playerProgress[currentLevelIndex];
   if (!p.shelfPlacements) p.shelfPlacements = {};
   delete p.shelfPlacements[shelfSelected];
@@ -1018,6 +1123,7 @@ function onShelvesPoolClick(e){
   renderTaskModalContent();
 }
 function onShelfItemDragStart(e, itemId){
+  clearShelfHighlights();
   e.dataTransfer.setData('text/plain', itemId);
   e.dataTransfer.effectAllowed = 'move';
   shelfSelected = itemId;
@@ -1033,6 +1139,7 @@ function onShelfDragLeave(e){ e.currentTarget.classList.remove('drag-over'); }
 function onShelfDrop(e, shelfId){
   e.preventDefault(); e.stopPropagation();
   e.currentTarget.classList.remove('drag-over');
+  clearShelfHighlights();
   const itemId = e.dataTransfer.getData('text/plain');
   if (!itemId) return;
   const p = playerProgress[currentLevelIndex];
@@ -1049,6 +1156,7 @@ function onShelvesPoolDragLeave(e){ e.currentTarget.classList.remove('drag-over'
 function onShelvesPoolDrop(e){
   e.preventDefault(); e.stopPropagation();
   e.currentTarget.classList.remove('drag-over');
+  clearShelfHighlights();
   const itemId = e.dataTransfer.getData('text/plain');
   if (!itemId) return;
   const p = playerProgress[currentLevelIndex];
@@ -1058,12 +1166,22 @@ function onShelvesPoolDrop(e){
   renderTaskModalContent();
 }
 
+/* Кнопка «Сбросить» для задания типа shelves */
+function resetCurrentTask(){
+  const p = playerProgress[currentLevelIndex];
+  p.shelfPlacements = {};
+  p.shelfWrongItems = {};
+  p.shelfCorrectItems = {};
+  shelfSelected = null;
+  renderTaskModalContent();
+}
+
 /* ============================================================
    ТИП 6: image-blanks
    ============================================================ */
-function renderImageBlanks(level, p){
+function renderImageBlanks(task, p){
   let body = '';
-  level.items.forEach((it, i) => {
+  task.items.forEach((it, i) => {
     const cur = p.farmingAnswers[i] || '';
     body += `<div class="img-blank-wrap">
       <div class="img-blank-svg">${it.svg}</div>
@@ -1090,7 +1208,7 @@ function onFarmingSelect(i, v){
 let abState = null;
 let abAnimId = null;
 
-function renderAngryBirds(level, p){
+function renderAngryBirds(task, p){
   return `
     <div class="ab-wrap">
       <div class="ab-canvas-wrap">
@@ -1149,33 +1267,17 @@ function initAngryBirds(){
   };
   abState = s;
 
-  function updateMsg(t){
-    const el = document.getElementById('ab-msg');
-    if (el) el.textContent = t;
-  }
-  function updateShots(){
-    const el = document.getElementById('ab-shots');
-    if (el) el.textContent = s.shots;
-  }
+  function updateMsg(t){ const el = document.getElementById('ab-msg'); if (el) el.textContent = t; }
+  function updateShots(){ const el = document.getElementById('ab-shots'); if (el) el.textContent = s.shots; }
   updateShots();
-
-  function saveState(){
-    p.ab = {
-      shots: s.shots,
-      burningFlags: s.tribes.map(t => t.burning),
-      gameEnded: s.gameEnded
-    };
-  }
+  function saveState(){ p.ab = { shots: s.shots, burningFlags: s.tribes.map(t => t.burning), gameEnded: s.gameEnded }; }
 
   if (s.gameEnded) {
     const targetBurned = s.tribes.find(t => t.isTarget).burning;
     if (targetBurned) {
       updateMsg('🔥 Древляне горят! Месть Ольги свершилась!');
       showFeedback('✅ Верно! Древляне разбиты.', true);
-      if (!p.completed) {
-        p.completed = true;
-        setTimeout(showSuccessLetter, 500);
-      }
+      if (!p.completed) { p.completed = true; setTimeout(showSuccessLetter, 500); }
     } else {
       updateMsg('❌ Голуби кончились.');
       showFeedback('❌ Голуби кончились. Нажмите «Попробовать снова».', false);
@@ -1193,20 +1295,14 @@ function initAngryBirds(){
 
   function getPos(e){
     const rect = canvas.getBoundingClientRect();
-    const sx = canvas.width / rect.width;
-    const sy = canvas.height / rect.height;
+    const sx = canvas.width / rect.width, sy = canvas.height / rect.height;
     const pt = e.touches ? e.touches[0] : e;
     return { x: (pt.clientX - rect.left) * sx, y: (pt.clientY - rect.top) * sy };
   }
-
   function onDown(e){
     if (s.phase !== 'aim' || s.gameEnded) return;
     const pt = getPos(e);
-    if (Math.hypot(pt.x - s.bird.x, pt.y - s.bird.y) < 45) {
-      s.dragging = true;
-      s.phase = 'drag';
-      updateMsg('Отпусти, чтобы запустить!');
-    }
+    if (Math.hypot(pt.x - s.bird.x, pt.y - s.bird.y) < 45) { s.dragging = true; s.phase = 'drag'; updateMsg('Отпусти, чтобы запустить!'); }
   }
   function onMove(e){
     if (!s.dragging) return;
@@ -1214,13 +1310,11 @@ function initAngryBirds(){
     let dx = pt.x - SLING_X, dy = pt.y - SLING_Y;
     const d = Math.hypot(dx, dy);
     if (d > MAX_PULL) { dx = dx / d * MAX_PULL; dy = dy / d * MAX_PULL; }
-    s.bird.x = SLING_X + dx;
-    s.bird.y = SLING_Y + dy;
+    s.bird.x = SLING_X + dx; s.bird.y = SLING_Y + dy;
   }
   function onUp(){
     if (!s.dragging) return;
-    s.dragging = false;
-    s.phase = 'fly';
+    s.dragging = false; s.phase = 'fly';
     s.bird.vx = (SLING_X - s.bird.x) * VEL_SCALE;
     s.bird.vy = (SLING_Y - s.bird.y) * VEL_SCALE;
     updateMsg('🕊️ Голубь летит...');
@@ -1242,21 +1336,15 @@ function initAngryBirds(){
   function endFlight(result){
     if (s.phase !== 'fly') return;
     s.phase = 'ended';
-    if (result === 'win') {
-      updateMsg('🔥 Древляне горят! Месть Ольги свершилась!');
-      saveState();
-      setTimeout(() => finishAngryBirds(true), 1400);
-    } else {
+    if (result === 'win') { updateMsg('🔥 Древляне горят! Месть Ольги свершилась!'); saveState(); setTimeout(() => finishAngryBirds(true), 1400); }
+    else {
       setTimeout(() => {
-        s.shots--;
-        updateShots();
-        saveState();
+        s.shots--; updateShots(); saveState();
         if (s.shots <= 0) finishAngryBirds(false);
         else {
           s.bird.x = SLING_X; s.bird.y = SLING_Y;
           s.bird.vx = 0; s.bird.vy = 0; s.bird.rotation = 0;
-          s.trail = [];
-          s.phase = 'aim';
+          s.trail = []; s.phase = 'aim';
           updateMsg('Потяни голубя и отпусти!');
         }
       }, 550);
@@ -1264,14 +1352,9 @@ function initAngryBirds(){
   }
 
   function finishAngryBirds(win){
-    s.gameEnded = true;
-    saveState();
-    stopAngryBirds();
-    if (win) {
-      p.completed = true;
-      showFeedback('✅ Верно! Древляне разбиты.', true);
-      setTimeout(showSuccessLetter, 500);
-    } else {
+    s.gameEnded = true; saveState(); stopAngryBirds();
+    if (win) { p.completed = true; showFeedback('✅ Верно! Древляне разбиты.', true); setTimeout(showSuccessLetter, 500); }
+    else {
       showFeedback('❌ Голуби кончились. Нажмите «Попробовать снова».', false);
       const modalInner = document.getElementById('task-modal-inner');
       const actions = modalInner.querySelector('.task-actions');
@@ -1292,13 +1375,10 @@ function initAngryBirds(){
       b.rotation = Math.max(-Math.PI / 4, Math.min(Math.PI / 4, ang));
       s.trail.push({ x: b.x, y: b.y, life: 35 });
       if (s.trail.length > 50) s.trail.shift();
-
       for (const t of s.tribes) {
         if (circleRect(b.x, b.y, b.radius, t.x, t.y, t.w, t.h)) {
-          if (t.isTarget && !t.burning) {
-            t.burning = true;
-            endFlight('win');
-          } else if (!t.isTarget) {
+          if (t.isTarget && !t.burning) { t.burning = true; endFlight('win'); }
+          else if (!t.isTarget) {
             t.hitTimer = 35;
             const cx = Math.max(t.x, Math.min(b.x, t.x + t.w));
             const cy = Math.max(t.y, Math.min(b.y, t.y + t.h));
@@ -1314,7 +1394,6 @@ function initAngryBirds(){
           break;
         }
       }
-
       if (b.y + b.radius >= GROUND_Y) {
         b.y = GROUND_Y - b.radius;
         if (Math.abs(b.vy) < 2 && Math.abs(b.vx) < 1.2) endFlight('miss');
@@ -1322,7 +1401,6 @@ function initAngryBirds(){
       }
       if (b.x > W + 100 || b.x < -100 || b.y > H + 150) endFlight('miss');
     }
-
     for (let i = s.particles.length - 1; i >= 0; i--) {
       const pt = s.particles[i];
       pt.x += pt.vx; pt.y += pt.vy; pt.vy -= 0.05; pt.life--;
@@ -1334,11 +1412,8 @@ function initAngryBirds(){
           s.particles.push({
             x: t.x + Math.random() * t.w,
             y: t.y + t.h * 0.3 + Math.random() * t.h * 0.5,
-            vx: (Math.random() - 0.5) * 2,
-            vy: -1 - Math.random() * 3,
-            life: 40 + Math.random() * 30,
-            maxLife: 70,
-            size: 4 + Math.random() * 6
+            vx: (Math.random() - 0.5) * 2, vy: -1 - Math.random() * 3,
+            life: 40 + Math.random() * 30, maxLife: 70, size: 4 + Math.random() * 6
           });
         }
       }
@@ -1352,75 +1427,48 @@ function initAngryBirds(){
 
   function draw(){
     const sg = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-    sg.addColorStop(0, '#1a3a6b');
-    sg.addColorStop(1, '#8fb8d8');
-    ctx.fillStyle = sg;
-    ctx.fillRect(0, 0, W, GROUND_Y);
-
-    ctx.fillStyle = 'rgba(255, 220, 120, 0.5)';
-    ctx.beginPath();
-    ctx.arc(600, 80, 50, 0, Math.PI * 2);
-    ctx.fill();
-
+    sg.addColorStop(0, '#1a3a6b'); sg.addColorStop(1, '#8fb8d8');
+    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, GROUND_Y);
+    ctx.fillStyle = 'rgba(255, 220, 120, 0.5)'; ctx.beginPath(); ctx.arc(600, 80, 50, 0, Math.PI * 2); ctx.fill();
     const gg = ctx.createLinearGradient(0, GROUND_Y, 0, H);
-    gg.addColorStop(0, '#5a8a3a');
-    gg.addColorStop(1, '#2a4518');
-    ctx.fillStyle = gg;
-    ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
-
+    gg.addColorStop(0, '#5a8a3a'); gg.addColorStop(1, '#2a4518');
+    ctx.fillStyle = gg; ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
     for (const t of s.tribes) {
       if (t.burning) {
         const glow = ctx.createRadialGradient(t.x + t.w / 2, t.y + t.h / 2, 15, t.x + t.w / 2, t.y + t.h / 2, t.w * 1.3);
-        glow.addColorStop(0, 'rgba(255, 150, 40, 0.65)');
-        glow.addColorStop(1, 'rgba(255, 100, 0, 0)');
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(t.x + t.w / 2, t.y + t.h / 2, t.w * 1.3, 0, Math.PI * 2);
-        ctx.fill();
+        glow.addColorStop(0, 'rgba(255, 150, 40, 0.65)'); glow.addColorStop(1, 'rgba(255, 100, 0, 0)');
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(t.x + t.w / 2, t.y + t.h / 2, t.w * 1.3, 0, Math.PI * 2); ctx.fill();
       }
       const flash = t.hitTimer > 0 && Math.floor(t.hitTimer / 5) % 2 === 0;
       ctx.fillStyle = flash ? '#e55353' : '#6b4423';
       ctx.fillRect(t.x, t.y + t.h * 0.4, t.w, t.h * 0.6);
       ctx.fillStyle = flash ? '#ffaaaa' : t.roofColor;
       ctx.beginPath();
-      ctx.moveTo(t.x - 8, t.y + t.h * 0.45);
-      ctx.lineTo(t.x + t.w / 2, t.y);
-      ctx.lineTo(t.x + t.w + 8, t.y + t.h * 0.45);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(t.x - 8, t.y + t.h * 0.45); ctx.lineTo(t.x + t.w / 2, t.y); ctx.lineTo(t.x + t.w + 8, t.y + t.h * 0.45);
+      ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#2a1a0e';
       ctx.beginPath();
       ctx.moveTo(t.x + t.w / 2 - 7, t.y + t.h);
       ctx.lineTo(t.x + t.w / 2 - 7, t.y + t.h * 0.72);
       ctx.quadraticCurveTo(t.x + t.w / 2, t.y + t.h * 0.58, t.x + t.w / 2 + 7, t.y + t.h * 0.72);
-      ctx.lineTo(t.x + t.w / 2 + 7, t.y + t.h);
-      ctx.closePath();
-      ctx.fill();
+      ctx.lineTo(t.x + t.w / 2 + 7, t.y + t.h); ctx.closePath(); ctx.fill();
       ctx.fillStyle = t.burning ? '#ffdd44' : '#f5c842';
       ctx.fillRect(t.x + 10, t.y + t.h * 0.62, 8, 8);
       ctx.fillRect(t.x + t.w - 18, t.y + t.h * 0.62, 8, 8);
       ctx.fillStyle = t.isTarget ? '#ffddaa' : '#e8eaed';
-      ctx.font = 'bold 12px Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 12px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 5;
-      ctx.fillText(t.name, t.x + t.w / 2, t.y - 12);
-      ctx.shadowBlur = 0;
+      ctx.fillText(t.name, t.x + t.w / 2, t.y - 12); ctx.shadowBlur = 0;
       if (t.isTarget && !t.burning) {
-        ctx.fillStyle = 'rgba(229, 83, 83, 0.95)';
-        ctx.font = 'bold 10px Georgia, serif';
+        ctx.fillStyle = 'rgba(229, 83, 83, 0.95)'; ctx.font = 'bold 10px Georgia, serif';
         ctx.fillText('🎯 ЦЕЛЬ', t.x + t.w / 2, t.y - 27);
       }
     }
-
     for (const tr of s.trail) {
       const alpha = tr.life / 35;
       ctx.fillStyle = `rgba(212, 163, 89, ${alpha * 0.55})`;
-      ctx.beginPath();
-      ctx.arc(tr.x, tr.y, 2 * alpha + 0.5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(tr.x, tr.y, 2 * alpha + 0.5, 0, Math.PI * 2); ctx.fill();
     }
-
     ctx.lineCap = 'round';
     ctx.strokeStyle = '#6b4423'; ctx.lineWidth = 7;
     ctx.beginPath(); ctx.moveTo(SLING_X + 10, GROUND_Y); ctx.lineTo(SLING_X + 6, SLING_Y - 18); ctx.stroke();
@@ -1429,75 +1477,50 @@ function initAngryBirds(){
     if (s.bird && (s.phase === 'aim' || s.phase === 'drag')) {
       ctx.strokeStyle = '#3a2418'; ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(SLING_X - 6, SLING_Y - 18);
-      ctx.lineTo(s.bird.x, s.bird.y);
-      ctx.lineTo(SLING_X + 6, SLING_Y - 18);
+      ctx.moveTo(SLING_X - 6, SLING_Y - 18); ctx.lineTo(s.bird.x, s.bird.y); ctx.lineTo(SLING_X + 6, SLING_Y - 18);
       ctx.stroke();
     }
-
     const b = s.bird;
     if (b) {
-      ctx.save();
-      ctx.translate(b.x, b.y);
-      ctx.rotate(b.rotation || 0);
-      ctx.fillStyle = '#f7f7f0';
-      ctx.beginPath(); ctx.ellipse(0, 0, b.radius + 3, b.radius, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#dcdcd2';
-      ctx.beginPath(); ctx.ellipse(-3, -3, b.radius * 0.6, b.radius * 0.4, -0.35, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rotation || 0);
+      ctx.fillStyle = '#f7f7f0'; ctx.beginPath(); ctx.ellipse(0, 0, b.radius + 3, b.radius, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#dcdcd2'; ctx.beginPath(); ctx.ellipse(-3, -3, b.radius * 0.6, b.radius * 0.4, -0.35, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath();
-      ctx.moveTo(-b.radius - 3, -2);
-      ctx.lineTo(-b.radius - 11, -6);
-      ctx.lineTo(-b.radius - 9, 3);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = '#f7f7f0';
-      ctx.beginPath(); ctx.arc(10, -3, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f5a623';
-      ctx.beginPath();
-      ctx.moveTo(15, -4); ctx.lineTo(22, -2); ctx.lineTo(15, 0);
+      ctx.moveTo(-b.radius - 3, -2); ctx.lineTo(-b.radius - 11, -6); ctx.lineTo(-b.radius - 9, 3);
       ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#1a0e06';
-      ctx.beginPath(); ctx.arc(12, -5, 1.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#3a2418';
-      ctx.fillRect(-12, -10, 2.5, 7);
+      ctx.fillStyle = '#f7f7f0'; ctx.beginPath(); ctx.arc(10, -3, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f5a623';
+      ctx.beginPath(); ctx.moveTo(15, -4); ctx.lineTo(22, -2); ctx.lineTo(15, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#1a0e06'; ctx.beginPath(); ctx.arc(12, -5, 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3a2418'; ctx.fillRect(-12, -10, 2.5, 7);
       const fl = ctx.createRadialGradient(-11, -14, 0, -11, -14, 7);
-      fl.addColorStop(0, 'rgba(255, 240, 150, 1)');
-      fl.addColorStop(0.5, 'rgba(255, 130, 0, 0.9)');
-      fl.addColorStop(1, 'rgba(255, 60, 0, 0)');
-      ctx.fillStyle = fl;
-      ctx.beginPath(); ctx.arc(-11, -14, 7, 0, Math.PI * 2); ctx.fill();
+      fl.addColorStop(0, 'rgba(255, 240, 150, 1)'); fl.addColorStop(0.5, 'rgba(255, 130, 0, 0.9)'); fl.addColorStop(1, 'rgba(255, 60, 0, 0)');
+      ctx.fillStyle = fl; ctx.beginPath(); ctx.arc(-11, -14, 7, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
-
     for (const pt of s.particles) {
       const a = Math.max(0, pt.life / pt.maxLife);
       const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.size);
       g.addColorStop(0, `rgba(255, 255, 200, ${a * 0.95})`);
       g.addColorStop(0.5, `rgba(255, 150, 0, ${a * 0.85})`);
       g.addColorStop(1, `rgba(255, 50, 0, 0)`);
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
     }
-
     if (s.phase === 'drag') {
-      let vx = (SLING_X - b.x) * VEL_SCALE;
-      let vy = (SLING_Y - b.y) * VEL_SCALE;
+      let vx = (SLING_X - b.x) * VEL_SCALE, vy = (SLING_Y - b.y) * VEL_SCALE;
       let px = b.x, py = b.y;
       ctx.fillStyle = 'rgba(212, 163, 89, 0.75)';
       for (let i = 0; i < 80; i++) {
         px += vx; py += vy; vy += GRAVITY;
         if (py > GROUND_Y || px < 0 || px > W) break;
-        if (i % 2 === 0) {
-          ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill();
-        }
+        if (i % 2 === 0) { ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill(); }
       }
     }
   }
 
   function loop(){
     if (!abState) return;
-    update();
-    draw();
+    update(); draw();
     abAnimId = requestAnimationFrame(loop);
   }
   loop();
@@ -1506,9 +1529,9 @@ function initAngryBirds(){
 /* ============================================================
    ТИП 8: map-route
    ============================================================ */
-function renderMapRoute(level, p){
+function renderMapRoute(task, p){
   const route = p.mapRoute || [];
-  const cities = level.cities;
+  const cities = task.cities;
 
   let routeLines = '';
   for (let i = 0; i < route.length - 1; i++) {
@@ -1584,11 +1607,12 @@ function checkAnswer(){
   const p = playerProgress[currentLevelIndex];
   if (p.completed || isTransitioning) return;
   const level = levels[currentLevelIndex];
+  const task = getCurrentTaskSource();
   let ok = false;
 
-  if (level.taskType === 'fill-blanks') {
+  if (task.taskType === 'fill-blanks') {
     let allFilled = true, correct = 0, total = 0;
-    level.sentenceParts.forEach((part, i) => {
+    task.sentenceParts.forEach((part, i) => {
       if (typeof part !== 'string') {
         total++;
         const v = p.blankAnswers[i];
@@ -1598,52 +1622,83 @@ function checkAnswer(){
     });
     if (!allFilled) { showFeedback('Заполните все пропуски!', false); return; }
     ok = correct === total;
-  } else if (level.taskType === 'single-choice') {
+  } else if (task.taskType === 'single-choice') {
     if (p.selectedOption === null) { showFeedback('Выберите вариант!', false); return; }
-    ok = level.options[p.selectedOption].correct;
-  } else if (level.taskType === 'multi-choice') {
+    ok = task.options[p.selectedOption].correct;
+  } else if (task.taskType === 'multi-choice') {
     const sel = p.selectedOptions || [];
-    const cr = level.options.map((o, i) => o.correct ? i : -1).filter(i => i !== -1);
+    const cr = task.options.map((o, i) => o.correct ? i : -1).filter(i => i !== -1);
     ok = sel.length === cr.length && sel.every(i => cr.includes(i));
-  } else if (level.taskType === 'order-and-term') {
-    const order = p.orderList || level.items.map((_, i) => i);
-    ok = order.every((idx, pos) => level.items[idx].order === pos + 1);
-  } else if (level.taskType === 'shelves') {
+  } else if (task.taskType === 'order-and-term') {
+    const order = p.orderList || task.items.map((_, i) => i);
+    ok = order.every((idx, pos) => task.items[idx].order === pos + 1);
+  } else if (task.taskType === 'shelves') {
     const placements = p.shelfPlacements || {};
-    if (!level.items.every(it => placements[it.id])) {
+    if (!task.items.every(it => placements[it.id])) {
       showFeedback('Разместите все карточки по полкам!', false);
       return;
     }
-    ok = level.items.every(it => placements[it.id] === it.correctShelf);
-  } else if (level.taskType === 'image-blanks') {
+    ok = task.items.every(it => placements[it.id] === it.correctShelf);
+    if (!ok) {
+      const wrong = {}, correct = {};
+      task.items.forEach(it => {
+        if (placements[it.id] === it.correctShelf) correct[it.id] = true;
+        else wrong[it.id] = true;
+      });
+      p.shelfWrongItems = wrong;
+      p.shelfCorrectItems = correct;
+    }
+  } else if (task.taskType === 'image-blanks') {
     let all = true, correct = 0;
-    level.items.forEach((it, i) => {
+    task.items.forEach((it, i) => {
       const v = p.farmingAnswers ? p.farmingAnswers[i] : null;
       if (!v) all = false;
       if (v === it.answer) correct++;
     });
     if (!all) { showFeedback('Выберите термин для каждой картинки!', false); return; }
-    ok = correct === level.items.length;
-  } else if (level.taskType === 'map-route') {
+    ok = correct === task.items.length;
+  } else if (task.taskType === 'map-route') {
     const route = p.mapRoute || [];
-    if (route.length < level.correctOrder.length) {
-      showFeedback(`Отметьте все города маршрута (${route.length} из ${level.correctOrder.length})`, false);
+    if (route.length < task.correctOrder.length) {
+      showFeedback(`Отметьте все города маршрута (${route.length} из ${task.correctOrder.length})`, false);
       return;
     }
-    ok = route.length === level.correctOrder.length &&
-         route.every((c, i) => c === level.correctOrder[i]);
-  } else if (level.taskType === 'angry-birds') {
+    ok = route.length === task.correctOrder.length && route.every((c, i) => c === task.correctOrder[i]);
+  } else if (task.taskType === 'angry-birds') {
     showFeedback('Запустите голубя в древлян, чтобы победить!', false);
     return;
   }
 
   if (ok) {
-    p.completed = true;
-    showFeedback('✅ Верно! Хроно-сбой на этом участке устранён.', true);
-    setTimeout(showSuccessLetter, 700);
+    // Если это первое задание уровня с бридж-диалогом — переходим к бриджу
+    if (p.taskNum === 1 && level.bridgeDialogue && level.task2Type) {
+      p.taskNum = 2;
+      p.dialogueType = 'bridge';
+      p.dialogueIndex = 0;
+      p.taskShown = false;
+      p.shelfPlacements = {};
+      p.shelfAttempts = 0;
+      p.shelfWrongItems = {};
+      p.shelfCorrectItems = {};
+      shelfSelected = null;
+      showFeedback('✅ Верно! Хроно-сбой на этом участке устранён.', true);
+      setTimeout(() => {
+        document.getElementById('task-modal').classList.remove('show');
+        renderCurrentLevel();
+      }, 700);
+    } else {
+      p.completed = true;
+      showFeedback('✅ Верно! Хроно-сбой на этом участке устранён.', true);
+      setTimeout(showSuccessLetter, 700);
+    }
   } else {
+    p.shelfAttempts = (p.shelfAttempts || 0) + 1;
     errorsCount++;
     updateStats();
+    // Перерисовываем, чтобы показать подсветку и обновить счётчик попыток
+    if (task.taskType === 'shelves') {
+      renderTaskModalContent();
+    }
     showFeedback('❌ Ошибка! Проверьте факты в панели «📜 Архив».', false);
     if (document.getElementById('side-panel').classList.contains('open')) {
       renderPanelContent(currentPanelTab);
@@ -1658,18 +1713,21 @@ function showSuccessLetter(){
   document.getElementById('task-modal').classList.remove('show');
   stopAngryBirds();
   const level = levels[currentLevelIndex];
+  const p = playerProgress[currentLevelIndex];
   const nextLevel = levels[currentLevelIndex + 1];
   const eventName = level.title.split('. ')[1] || level.title;
+
+  const resultText = (p.taskNum === 2 && level.task2Result) ? level.task2Result : level.result;
 
   let target = '';
   if (nextLevel) {
     target = `<div class="success-target">⏳ Следующая эпоха: <b>${nextLevel.year}</b><br>${nextLevel.title.split('. ')[1] || nextLevel.title}</div>`;
   } else {
-    target = `<div class="success-target">🏁 Все 8 уровней пройдены.<br>Временная линия восстановлена.</div>`;
+    target = `<div class="success-target">🏁 Все 7 уровней пройдены.<br>Временная линия восстановлена.</div>`;
   }
 
-  const resultHtml = level.result
-    ? `<div class="success-result"><b>Итог:</b> ${level.result}</div>`
+  const resultHtml = resultText
+    ? `<div class="success-result"><b>Итог:</b> ${resultText}</div>`
     : '';
 
   const letter = document.createElement('div');
@@ -1697,10 +1755,7 @@ function startTimeTransfer(){
   isTransitioning = true;
 
   const letter = document.getElementById('success-letter');
-  if (letter) {
-    letter.classList.remove('show');
-    setTimeout(() => letter.remove(), 500);
-  }
+  if (letter) { letter.classList.remove('show'); setTimeout(() => letter.remove(), 500); }
   document.getElementById('side-panel').classList.remove('open');
 
   const nextLevel = levels[currentLevelIndex + 1];
@@ -1741,10 +1796,7 @@ function startTimeTransfer(){
       renderFinalSummary();
     }
     overlay.classList.remove('active');
-    setTimeout(() => {
-      overlay.remove();
-      isTransitioning = false;
-    }, 700);
+    setTimeout(() => { overlay.remove(); isTransitioning = false; }, 700);
   }, 2600);
 }
 
@@ -1763,15 +1815,14 @@ function renderFinalSummary(){
   wrap.innerHTML = `
     <div class="final-inner">
       <h2 class="final-title">⏳ Древнерусская хронология восстановлена!</h2>
-      <p>Все 8 ключевых вех от верований славян до Крещения Руси пройдены.</p>
+      <p>Все 7 ключевых вех от верований славян до Крещения Руси пройдены.</p>
       <p class="final-rank">${rank}</p>
       <p>Ошибок: ${errorsCount} | Обращений к Архиву: ${archiveOpenedCount}</p>
       <h3 style="margin-top:24px;">📌 Итоговая шпаргалка</h3>
       <table class="summary-table">
         <thead><tr><th>Эпоха</th><th>Событие</th><th>Главный факт</th></tr></thead>
         <tbody>
-          <tr><td>До IX в.</td><td>Верования славян</td><td>Перун, Стрибог, Дажьбог, Велес, Мокошь</td></tr>
-          <tr><td>VIII–IX вв.</td><td>Земледелие</td><td>Подсечно-огневое → переложное → трёхполье</td></tr>
+          <tr><td>До IX в.</td><td>Верования и земледелие</td><td>Перун, Стрибог, Дажьбог, Велес, Мокошь; подсечно-огневое → переложное земледелие</td></tr>
           <tr><td>862</td><td>Рюрик</td><td>Призвание варягов: Рюрик — Новгород, Синеус — Белоозеро, Трувор — Изборск</td></tr>
           <tr><td>907, 911</td><td>Олег Вещий</td><td>Поход на Царьград, щит на вратах, первый письменный договор</td></tr>
           <tr><td>945–946</td><td>Ольга</td><td>Месть древлянам, уроки и погосты, отмена полюдья</td></tr>
