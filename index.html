@@ -2,34 +2,35 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <title>Хроноархив: Дохристианская Русь</title>
 <link rel="preload" as="image" href="https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0">
 <style>
 :root{--gold:#d4a359;--bg-panel:#1c1f29;--bg-parchment:#f4ebd8;--border:#3a3f50;--blue:#4a90e2;--red:#e55353;--green:#4caf50}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
-html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;color:#e8eaed;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 
-#intro{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;cursor:pointer}
+#intro{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;cursor:pointer;overflow-y:auto}
 #intro-text{max-width:760px;color:var(--gold);font-family:'Courier New',monospace;font-size:1.15rem;line-height:1.9;white-space:pre-wrap;min-height:240px;text-shadow:0 0 14px rgba(212,163,89,.35)}
-#intro-hint{margin-top:30px;color:#6b6f7c;font-family:'Courier New',monospace;font-size:.9rem;animation:blink 1.6s infinite}
+#intro-hint{margin-top:30px;color:#6b6f7c;font-family:'Courier New',monospace;font-size:.9rem;animation:blink 1.6s infinite;flex-shrink:0}
 @keyframes blink{50%{opacity:.3}}
 
-#game{display:none;position:relative;width:100vw;height:100vh;overflow:hidden}
+#game{display:none;position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden}
 .vn-scene{position:absolute;inset:0;overflow:hidden;background:#14161d}
-.vn-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .25s ease;z-index:0}
+.vn-bg{position:absolute;inset:0;background-size:cover;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity .18s ease;z-index:0}
 .vn-bg.visible{opacity:1}
 .vn-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.88) 100%);pointer-events:none;z-index:1}
 .vn-char{display:none !important}
 
-.hud-top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent)}
+.hud-top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;padding-top:calc(14px + env(safe-area-inset-top));background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent)}
 .hud-logo{color:var(--gold);font-weight:bold;font-size:1.05rem;letter-spacing:1px}
 .hud-info{display:flex;gap:18px;color:#cfd4df;font-size:.9rem}
 .hud-info b{color:var(--gold)}
 .panel-toggle{position:fixed;top:60px;right:24px;z-index:45;background:var(--gold);color:#12141a;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:.92rem;box-shadow:0 4px 14px rgba(0,0,0,.55);transition:all .2s}
 .panel-toggle:hover{background:#e5b567;transform:translateY(-1px)}
 
-.vn-dialogue-wrap{position:absolute;bottom:0;left:0;right:0;z-index:5;padding:0 30px 30px}
+.vn-dialogue-wrap{position:absolute;bottom:0;left:0;right:0;z-index:5;padding:0 30px calc(30px + env(safe-area-inset-bottom))}
 .vn-dialogue{background:rgba(10,12,18,.93);border:2px solid var(--gold);border-radius:12px;padding:20px 28px;backdrop-filter:blur(10px);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 -6px 34px rgba(0,0,0,.65)}
 .vn-speaker{color:var(--gold);font-weight:bold;font-size:1.1rem;margin-bottom:8px;letter-spacing:.5px}
 .vn-text{color:#f0f2f5;font-size:1.18rem;line-height:1.6;min-height:64px;white-space:pre-wrap}
@@ -41,9 +42,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .vn-skip{background:transparent;color:#8a90a0;border:none;cursor:pointer;font-size:.9rem;text-decoration:underline}
 .vn-skip:hover{color:var(--gold)}
 
-.side-panel{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:rgba(18,20,28,.97);border-left:2px solid var(--gold);z-index:50;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.9,.3,1);box-shadow:-14px 0 40px rgba(0,0,0,.75);backdrop-filter:blur(10px)}
+.side-panel{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;height:100dvh;background:rgba(18,20,28,.97);border-left:2px solid var(--gold);z-index:50;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.9,.3,1);box-shadow:-14px 0 40px rgba(0,0,0,.75);backdrop-filter:blur(10px)}
 .side-panel.open{transform:translateX(0)}
-.panel-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.panel-header{padding:16px 20px;padding-top:calc(16px + env(safe-area-inset-top));border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
 .panel-header h3{color:var(--gold);font-size:1.1rem}
 .panel-close{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.82rem}
 .panel-close:hover{background:rgba(212,163,89,.15)}
@@ -51,7 +52,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .panel-tab{flex:1;padding:12px;background:transparent;color:#8a90a0;border:none;cursor:pointer;font-size:.92rem;font-weight:bold;border-bottom:2px solid transparent;transition:all .2s}
 .panel-tab:hover{color:#e8eaed}
 .panel-tab.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(212,163,89,.08)}
-.panel-body{flex:1;overflow-y:auto;padding:20px}
+.panel-body{flex:1;overflow-y:auto;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 .panel-body h4{color:var(--gold);margin-bottom:14px;font-size:1rem;letter-spacing:.5px}
 .panel-body h4.sub{margin-top:22px}
 .doc-card{background:var(--bg-parchment);color:#2c241b;border-radius:8px;padding:16px 18px;margin-bottom:14px;font-family:Georgia,serif;box-shadow:0 2px 8px rgba(0,0,0,.25)}
@@ -64,9 +65,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .doc-card.current h5{color:var(--gold)}
 .doc-card.current p{color:#f4e5c8}
 
-.task-modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.85);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .4s}
+.task-modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.85);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .4s;padding:10px}
 .task-modal.show{opacity:1;pointer-events:auto}
-.task-modal-inner{background:var(--bg-panel);border:2px solid var(--gold);border-radius:14px;padding:26px 32px;max-width:820px;width:92%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.85);transform:translateY(30px) scale(.95);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.task-modal-inner{background:var(--bg-panel);border:2px solid var(--gold);border-radius:14px;padding:26px 32px;max-width:820px;width:100%;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 24px 70px rgba(0,0,0,.85);transform:translateY(30px) scale(.95);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
 .task-modal.show .task-modal-inner{transform:translateY(0) scale(1)}
 .task-modal.wide .task-modal-inner{max-width:900px}
 .task-header{color:var(--gold);font-size:1.15rem;font-weight:bold;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -80,14 +81,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .option-btn:hover{background:#383d50;border-color:var(--gold)}
 .option-btn.selected{background:rgba(212,163,89,.28);border-color:var(--gold);color:#fff;font-weight:bold}
 .fill-blank-sentence{font-size:1.08rem;line-height:2.2;background:#1c1f29;padding:18px;border-radius:8px;margin-bottom:14px}
-select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(--gold);padding:5px 10px;border-radius:5px;font-weight:bold;cursor:pointer;font-size:1rem}
+select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(--gold);padding:5px 10px;border-radius:5px;font-weight:bold;cursor:pointer;font-size:1rem;max-width:100%}
 .order-list{display:flex;flex-direction:column;gap:10px}
 .order-item{display:flex;align-items:center;gap:14px;background:#2d3140;padding:12px 16px;border-radius:8px;font-size:.98rem;line-height:1.45;border:1px solid #454b63}
 .order-select{background:#1c1f29;color:var(--gold);border:1px solid var(--gold);padding:6px 12px;border-radius:5px;font-weight:bold;flex-shrink:0;cursor:pointer}
 .feedback{margin-top:16px;padding:12px 16px;border-radius:8px;font-weight:500;display:none}
 .feedback.error{display:block;background:rgba(229,83,83,.2);border:1px solid var(--red);color:#ffb3b3}
 .feedback.success{display:block;background:rgba(76,175,80,.2);border:1px solid var(--green);color:#b9f6ca}
-.task-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.task-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
 .btn-primary{background:var(--gold);color:#12141a;border:none;padding:12px 24px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:1rem;transition:all .2s}
 .btn-primary:hover{background:#e5b567}
 .btn-secondary{background:transparent;color:var(--blue);border:1px solid var(--blue);padding:10px 18px;border-radius:8px;cursor:pointer;transition:all .2s}
@@ -99,10 +100,10 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 .shelves-pool{background:rgba(0,0,0,.35);border:2px dashed #454b63;border-radius:10px;padding:14px;transition:all .2s;cursor:pointer}
 .shelves-pool.drag-over{border-color:var(--gold);background:rgba(212,163,89,.12)}
 .shelves-pool-label{color:#cfd4df;font-size:.9rem;margin-bottom:10px;font-weight:bold}
-.shelves-pool-items{display:flex;flex-wrap:wrap;gap:12px;min-height:44px;justify-content:center;align-items:flex-start}
+.shelves-pool-items{display:flex;flex-wrap:wrap;gap:14px;min-height:44px;justify-content:center;align-items:flex-start}
 .pool-empty{color:#6a7080;font-style:italic;font-size:.9rem;padding:8px 4px}
-.shelves-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-.shelf{background:rgba(0,0,0,.25);border:2px solid #454b63;border-radius:10px;padding:14px;min-height:210px;display:flex;flex-direction:column;transition:all .2s;cursor:pointer}
+.shelves-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.shelf{background:rgba(0,0,0,.25);border:2px solid #454b63;border-radius:10px;padding:12px;min-height:210px;display:flex;flex-direction:column;transition:all .2s;cursor:pointer}
 .shelf.drag-over{border-color:var(--shelf-color,#d4a359);background:rgba(212,163,89,.12)}
 .shelf-title{color:var(--shelf-color,#d4a359);font-weight:bold;font-size:1rem;margin-bottom:6px;padding-bottom:6px;border-bottom:2px solid var(--shelf-color,#d4a359);display:flex;justify-content:space-between;align-items:center;gap:6px}
 .shelf-title.no-name{justify-content:flex-end;min-height:22px}
@@ -111,22 +112,22 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 .shelf-desc{color:#a0a6b5;font-size:.78rem;margin-bottom:10px;line-height:1.3;min-height:2.6em}
 .shelf-items{flex:1;display:flex;flex-direction:column;gap:10px;min-height:90px;align-items:center}
 .shelf-empty{color:#6a7080;font-style:italic;font-size:.8rem;padding:12px 8px;text-align:center}
-.shelf-item{background:#2d3140;border:1px solid #454b63;border-radius:6px;padding:8px 10px;cursor:grab;display:flex;align-items:center;gap:8px;line-height:1.35;transition:all .15s;user-select:none;font-size:.9rem}
+.shelf-item{background:#2d3140;border:1px solid #454b63;border-radius:6px;padding:8px 10px;cursor:grab;display:flex;align-items:center;gap:8px;line-height:1.35;transition:all .15s;user-select:none;font-size:.9rem;max-width:100%}
 .shelf-item:hover{background:#383d50;border-color:var(--gold)}
 .shelf-item.selected{background:rgba(212,163,89,.28);border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,163,89,.4)}
 .shelf-item.dragging{opacity:.45}
 .shelf-item svg{width:44px;height:44px;flex-shrink:0}
 .shelf-item .shelf-item-text{flex:1;color:#e8eaed}
-.shelf-item-img{width:110px;height:110px;object-fit:cover;object-position:center top;border-radius:8px;flex-shrink:0;background:#1c1f29;border:2px solid #8c6239;box-shadow:0 3px 10px rgba(0,0,0,.55);transition:transform .2s}
-.shelf-item:hover .shelf-item-img{transform:scale(1.08)}
+.shelf-item-img{width:150px;height:150px;max-width:100%;object-fit:cover;object-position:center top;border-radius:8px;flex-shrink:0;background:#1c1f29;border:2px solid #8c6239;box-shadow:0 3px 10px rgba(0,0,0,.55);transition:transform .2s;display:block}
+.shelf-item:hover .shelf-item-img{transform:scale(1.05)}
 span.shelf-item-img{display:flex;align-items:center;justify-content:center}
-.shelf-item.image-only{flex-direction:column;text-align:center;padding:12px 10px;gap:0;min-width:140px}
-.shelf-item.image-only .shelf-item-img{width:120px;height:120px}
+.shelf-item.image-only{flex-direction:column;text-align:center;padding:10px;gap:0;min-width:140px}
+.shelf-item.image-only .shelf-item-img{width:165px;height:165px}
 
 /* Большие карточки с картинками (для задания «Системы земледелия») */
-.shelf-item.big-img{flex-direction:column;text-align:center;align-items:center;padding:10px 8px;min-width:150px;gap:0}
-.shelf-item.big-img .shelf-item-img{width:140px;height:140px;object-fit:cover;border-radius:8px}
-.shelf-item.big-img .shelf-item-text{margin-top:8px;font-size:.85rem;text-align:center;line-height:1.3;color:#e8eaed}
+.shelf-item.big-img{flex-direction:column;text-align:center;align-items:center;padding:12px 10px;min-width:150px;gap:0}
+.shelf-item.big-img .shelf-item-img{width:220px;height:220px;object-fit:cover;border-radius:8px}
+.shelf-item.big-img .shelf-item-text{margin-top:10px;font-size:.9rem;text-align:center;line-height:1.3;color:#e8eaed}
 .shelf-row.two-columns{grid-template-columns:repeat(2,1fr);gap:16px}
 
 /* Красная/зелёная подсветка после проверки */
@@ -167,9 +168,9 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 .img-blank-desc{color:#cfd4df;font-size:.9rem;line-height:1.4}
 
 /* Грамота */
-.success-letter{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.92);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .5s}
+.success-letter{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.92);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .5s;padding:16px}
 .success-letter.show{opacity:1;pointer-events:auto}
-.success-letter-inner{background:linear-gradient(135deg,#f4e5c8,#e8d5a8);border:3px solid #8c6239;border-radius:10px;padding:34px 42px;max-width:560px;width:90%;text-align:center;color:#2c241b;font-family:Georgia,serif;box-shadow:0 24px 70px rgba(0,0,0,.85);transform:translateY(30px) scale(.92);transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
+.success-letter-inner{background:linear-gradient(135deg,#f4e5c8,#e8d5a8);border:3px solid #8c6239;border-radius:10px;padding:34px 42px;max-width:560px;width:100%;max-height:92dvh;overflow-y:auto;text-align:center;color:#2c241b;font-family:Georgia,serif;box-shadow:0 24px 70px rgba(0,0,0,.85);transform:translateY(30px) scale(.92);transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
 .success-letter.show .success-letter-inner{transform:translateY(0) scale(1)}
 .success-seal{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle,#d4a359,#8c6239);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2.3rem;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.45);border:3px solid #5c4020}
 .success-title{font-size:1.5rem;font-weight:bold;color:#4a3520;margin-bottom:12px;letter-spacing:1px}
@@ -192,7 +193,7 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 @keyframes ringExpand{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(-50%,-50%) scale(20);opacity:0}}
 .time-particle{position:absolute;bottom:-10px;background:var(--gold);border-radius:50%;box-shadow:0 0 10px var(--gold);animation:particleRise linear infinite}
 @keyframes particleRise{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-110vh) translateX(30px);opacity:0}}
-.time-text{position:relative;z-index:1;text-align:center}
+.time-text{position:relative;z-index:1;text-align:center;padding:0 16px}
 .t-label{color:#9aa0b0;font-family:'Courier New',monospace;font-size:1rem;letter-spacing:4px;margin-bottom:18px;animation:blink 1.5s infinite}
 .t-year{color:var(--gold);font-family:'Courier New',monospace;font-size:4rem;font-weight:bold;letter-spacing:4px;margin-bottom:14px;animation:glowPulse 1.8s ease-in-out infinite}
 @keyframes glowPulse{0%,100%{text-shadow:0 0 24px rgba(212,163,89,.7)}50%{text-shadow:0 0 40px rgba(212,163,89,1),0 0 60px rgba(212,163,89,.6)}}
@@ -208,24 +209,39 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 .final-rank{font-size:1.15rem;font-weight:bold;color:var(--gold);margin:12px 0}
 
 @media(max-width:768px){
-  .side-panel{width:100%}
-  .vn-dialogue-wrap{padding:0 14px 14px}
-  .vn-dialogue{padding:16px 18px;min-height:150px}
-  .vn-text{font-size:1rem}
-  .vn-speaker{font-size:1rem}
-  .t-year{font-size:2.8rem}
+  .side-panel{width:100%;height:100dvh}
+  .vn-dialogue-wrap{padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+  .vn-dialogue{padding:14px 16px;min-height:130px}
+  .vn-text{font-size:.98rem;line-height:1.5;min-height:48px}
+  .vn-speaker{font-size:.98rem}
+  .vn-actions{margin-top:8px}
+  .vn-next{padding:9px 20px;font-size:.95rem}
+  .t-year{font-size:2.6rem;letter-spacing:2px}
+  .t-title{font-size:1.05rem}
   .panel-toggle{top:52px;right:10px;padding:8px 12px;font-size:.82rem}
   .hud-info{display:none}
-  .task-modal-inner{padding:18px}
+  .hud-logo{font-size:.95rem}
+  .task-modal-inner{padding:16px;max-height:92dvh}
+  .task-header{font-size:1rem;gap:8px}
+  .task-question{font-size:.98rem}
+  .task-actions{justify-content:stretch}
+  .task-actions .btn-primary,.task-actions .btn-secondary{flex:1;padding:12px 10px}
   .shelf-item svg{width:44px;height:44px}
-  .shelf-item-img{width:80px;height:80px}
-  .shelf-item.image-only .shelf-item-img{width:90px;height:90px}
-  .shelf-item.image-only{min-width:110px}
-  .shelf-item.big-img .shelf-item-img{width:110px;height:110px}
-  .shelf-item.big-img{min-width:120px}
-  .shelves-row{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .shelf-item-img{width:120px;height:120px}
+  .shelf-item.image-only .shelf-item-img{width:120px;height:120px}
+  .shelf-item.image-only{min-width:120px}
+  .shelf-item.big-img .shelf-item-img{width:160px;height:160px}
+  .shelf-item.big-img{min-width:140px}
+  .shelves-row{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+  .shelf{padding:10px}
   .shelf-row.two-columns{grid-template-columns:1fr}
   .img-blank-svg svg{width:140px;height:100px}
+  #intro{padding:20px}
+  #intro-text{font-size:.95rem;line-height:1.7;min-height:170px}
+  #intro-hint{margin-top:18px;font-size:.82rem}
+  .vn-bg{background-position:center 35%}
+  .success-letter-inner{padding:24px 20px}
+  .success-title{font-size:1.25rem}
 }
 </style>
 </head>
@@ -304,20 +320,20 @@ const BG_VOLHV = "https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8
 const BG_PASHNIK_1 = "https://sun9-72.vkuserphoto.ru/s/v1/ig2/k_7Dk7XJV2jlUj55uHhJxI_7JL4KCP3Jv1zG-DQf9DL2UUz2ksW8_cXeJuVAnIWWtpDunh-h3lPAWW_p5kXvKklV9IBYqw.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=nSzhwR_57ltNJQyEAYlvYljNRaVLMFUex1CWsoaoaT4&cs=2560x0";
 const BG_PASHNIK_2 = "https://sun9-72.vkuserphoto.ru/s/v1/ig2/atSsK8wAN96G9YgGTPqMBZAxHSkIP4S2BhVKocszRqd_g76DRzumA8a47C7uATllOKsZxeiORSYy-QFvXqcta3H46NY8dQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=arQzU4yADRSbMyT4Ed6S0BAGxaTC8oqZHn0-flJ4lp8&cs=2560x0";
 
+/* --- Фоны для сцены «Призвание варягов» --- */
+const BG_VARYAG_SLOVENE = "https://sun9-53.vkuserphoto.ru/s/v1/ig2/g7kkVAIvzcogdKk8_77BRmubONwK6EBByBF3JuSCdcrp2p6w92OhfkiGpKtflhFnU63h0i3S5OiMQDuitIJh0X-b.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=paVV8vV54UEXYeNtZ2xzLgusBR_BtZxSW9X-dI5C4B0";
+const BG_VARYAG_KRYVICH = "https://sun9-45.vkuserphoto.ru/s/v1/ig2/fpuIKWWajBWiUdVHGLA0v2xGe42haPeYisdDf4_6_D8Y9gOrZjKWdORplRCxAWcA5UUCJwO2YjtwspT88iW2MQRRHPQKXw.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=Boo-iUiTJPRZGk4cAD7xZYEKrqa_a3nZtRNeJXSQzUg";
+const BG_VARYAG_CHUD = "https://sun9-54.vkuserphoto.ru/s/v1/ig2/K3ICOmdPoW_nO2hZuP0VOFtSXaIGX0tEVw1aJTNCwFHrRakWVA3jTArho193riXhdfk4voWTmaZZt-sHJAEVZRqb1HBCTA.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=YigSftNzdQlROA29P6OJJlrl3lvfTqt7LcbN-ADLlVk";
+
 const levels = [
 {
   id:1, year:"До IX века", title:"Уровень 1. Верования и земледелие восточных славян",
   dialogue:[
-    {speaker:"Волхв", text:"Ох, странник… Откуда тебя ветры принесли? Не из наших лесов лицо, не из наших вод глаза. А духи уже шепчут — не случайно ты сюда ступил.",
-     bg:BG_VOLHV},
-    {speaker:"Волхв", text:"Слушай же. Мы, славяне, по рекам и по опольям расселяемся. Одни — по Днепру, другие — по Ильменю, третьи — в дебрях вятичей. И везде свои обычаи, свои песни… А вот память о богах — она у многих уже путается. Молодые только и знают: «Перун гром бьёт», да «Мокошь пряжу прядет». А кто за скот отвечает? Кто за урожай? Кто души умерших провожает?",
-     bg:BG_VOLHV},
-    {speaker:"Волхв", text:"Вот я и поставил здесь полки. На каждой — место для бога. Но фигурки перемешались, а люди уже спорят: кому жертву нести весной, кому — осенью. Если так пойдёт дальше — и хронопись наша исказится, и боги отвернутся.",
-     bg:BG_VOLHV},
-    {speaker:"Волхв", text:"Ты, чужак, будто со стороны смотришь. Может, яснее видишь. Помоги расставить богов по их сферам — кто за что держит. Не ради меня, а ради того, чтобы род наш не забыл, кого чтить.",
-     bg:BG_VOLHV},
-    {speaker:"Волхв", text:"Ну что, странник? Поможешь старцу волхву?",
-     bg:BG_VOLHV}
+    {speaker:"Волхв", text:"Ох, странник… Откуда тебя ветры принесли? Не из наших лесов лицо, не из наших вод глаза. А духи уже шепчут — не случайно ты сюда ступил.", bg:BG_VOLHV},
+    {speaker:"Волхв", text:"Слушай же. Мы, славяне, по рекам и по опольям расселяемся. Одни — по Днепру, другие — по Ильменю, третьи — в дебрях вятичей. И везде свои обычаи, свои песни… А вот память о богах — она у многих уже путается. Молодые только и знают: «Перун гром бьёт», да «Мокошь пряжу прядет». А кто за скот отвечает? Кто за урожай? Кто души умерших провожает?", bg:BG_VOLHV},
+    {speaker:"Волхв", text:"Вот я и поставил здесь полки. На каждой — место для бога. Но фигурки перемешались, а люди уже спорят: кому жертву нести весной, кому — осенью. Если так пойдёт дальше — и хронопись наша исказится, и боги отвернутся.", bg:BG_VOLHV},
+    {speaker:"Волхв", text:"Ты, чужак, будто со стороны смотришь. Может, яснее видишь. Помоги расставить богов по их сферам — кто за что держит. Не ради меня, а ради того, чтобы род наш не забыл, кого чтить.", bg:BG_VOLHV},
+    {speaker:"Волхв", text:"Ну что, странник? Поможешь старцу волхву?", bg:BG_VOLHV}
   ],
   taskType:"shelves",
   taskQuestion:"Соотнесите идолов с их сферами владения",
@@ -329,38 +345,21 @@ const levels = [
     {id:"mokosh",  desc:"Богиня земли, вод и плодородия; покровительница домашних работ", color:"#b83a3a", correct:"idol-mokosh"}
   ],
   items:[
-    {id:"idol-dazhbog",
-     image:"https://sun9-54.vkuserphoto.ru/s/v1/ig2/0eSbkH9UTPMQ35i8YGRY13rNw5MIM9FEyfvehQh593KtjAAz2DMuqs5ufbrqEcqO4AKMdKnLU2URwjhjDlTcubi5.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=pHSeYQN2bSt5eEnTp5pPHmP6mZwY_J_Ifdmd9DeU9HQ&cs=1728x0",
-     correctShelf:"dazhbog"},
-    {id:"idol-mokosh",
-     image:"https://sun9-7.vkuserphoto.ru/s/v1/ig2/6GymUuFnzO-SlAVjzJfEf9fK9cDWW75Mw8I4tlA8g6FaKJFKQZYVotlANOo5Y0jiaT2VO-JffWaC9kmyW_66AfMs.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=SXNrJMCeBPeww3AFp359_4EwHUDdcX1hVHTwwp-DsOQ&cs=1728x0",
-     correctShelf:"mokosh"},
-    {id:"idol-stribog",
-     image:"https://sun9-46.vkuserphoto.ru/s/v1/ig2/AOZJwJr4nujnbh_e2wrBOB8HnthKzrb1D4nCreTUBsvLSScefWaF3fzkZ0i_ngmHkH_FagyjyYt2tc55Tp_T7qKH.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=9gozLk0yZaLGL6TEB1oLKWqaI9gINYQZP_WfM339LiU&cs=1728x0",
-     correctShelf:"stribog"},
-    {id:"idol-veles",
-     image:"https://sun9-48.vkuserphoto.ru/s/v1/ig2/p5QrfvWDLasrC2_Fl7YuUQiqEpsuWUbzgss3yxKbpvV_7dVkWzcWPJZzGe-3AqpBcSijBaqqtFovjUWqhBeRkgjL.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=L8Jd-ffC9Cm8q5-iJW2m-ItGZR8lHyBXYKzVpVytkok&cs=1728x0",
-     correctShelf:"veles"},
-    {id:"idol-perun",
-     image:"https://sun9-77.vkuserphoto.ru/s/v1/ig2/w0mq2v4v4FxDhO1vL3Io2OK8QoG8res8vi5CiuMaTJdWsFJqf2-cx6hL1oP8itBEB6iVBqk3l4KE0dcarfA05foOvo8VLQ.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=inECeqIbMkz0vGdSakKAPftLK9y8WFBGoCa5ViXMa4g&cs=1728x0",
-     correctShelf:"perun"}
+    {id:"idol-dazhbog", image:"https://sun9-54.vkuserphoto.ru/s/v1/ig2/0eSbkH9UTPMQ35i8YGRY13rNw5MIM9FEyfvehQh593KtjAAz2DMuqs5ufbrqEcqO4AKMdKnLU2URwjhjDlTcubi5.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=pHSeYQN2bSt5eEnTp5pPHmP6mZwY_J_Ifdmd9DeU9HQ&cs=1728x0", correctShelf:"dazhbog"},
+    {id:"idol-mokosh",  image:"https://sun9-7.vkuserphoto.ru/s/v1/ig2/6GymUuFnzO-SlAVjzJfEf9fK9cDWW75Mw8I4tlA8g6FaKJFKQZYVotlANOo5Y0jiaT2VO-JffWaC9kmyW_66AfMs.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=SXNrJMCeBPeww3AFp359_4EwHUDdcX1hVHTwwp-DsOQ&cs=1728x0", correctShelf:"mokosh"},
+    {id:"idol-stribog", image:"https://sun9-46.vkuserphoto.ru/s/v1/ig2/AOZJwJr4nujnbh_e2wrBOB8HnthKzrb1D4nCreTUBsvLSScefWaF3fzkZ0i_ngmHkH_FagyjyYt2tc55Tp_T7qKH.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=9gozLk0yZaLGL6TEB1oLKWqaI9gINYQZP_WfM339LiU&cs=1728x0", correctShelf:"stribog"},
+    {id:"idol-veles",   image:"https://sun9-48.vkuserphoto.ru/s/v1/ig2/p5QrfvWDLasrC2_Fl7YuUQiqEpsuWUbzgss3yxKbpvV_7dVkWzcWPJZzGe-3AqpBcSijBaqqtFovjUWqhBeRkgjL.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=L8Jd-ffC9Cm8q5-iJW2m-ItGZR8lHyBXYKzVpVytkok&cs=1728x0", correctShelf:"veles"},
+    {id:"idol-perun",   image:"https://sun9-77.vkuserphoto.ru/s/v1/ig2/w0mq2v4v4FxDhO1vL3Io2OK8QoG8res8vi5CiuMaTJdWsFJqf2-cx6hL1oP8itBEB6iVBqk3l4KE0dcarfA05foOvo8VLQ.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=inECeqIbMkz0vGdSakKAPftLK9y8WFBGoCa5ViXMa4g&cs=1728x0", correctShelf:"perun"}
   ],
   result:"Восстановлен пантеон восточных славян: Перун, Стрибог, Дажьбог, Велес, Мокошь.",
   bridgeDialogue:[
-    {speaker:"Волхв", text:"Ну вот… Теперь хоть место каждому богу своё. Спасибо тебе, странник. Без твоей помощи молодёжь бы ещё долго спорила, кому жертву нести.",
-     bg:BG_VOLHV},
-    {speaker:"Пашник", text:"Батюшка-волхв… Я вот… к тебе шёл. Хотел, чтобы ты землю-матушку благословил. Третий день уж пашу, а соха то и дело застревает, земля будто не хочет отдавать. Думал — может, духи сердятся…",
-     bg:BG_PASHNIK_1},
-    {speaker:"Пашник", text:"А это кто с тобой? Лицо не наше… Чужой, что ли?",
-     bg:BG_PASHNIK_1},
-    {speaker:"Волхв", text:"Это странник. Помог мне богов по местам расставить. Добрый человек.",
-     bg:BG_PASHNIK_1},
-    {speaker:"Пашник", text:"Слушай, странник… Раз волхв тебя хвалит — может, и мне пособишь? Я простой пахарь. Землю кормим, а она нас. Только вот беда: у нас в роду по-разному пашут. Кто сохой, кто ралом, кто ещё как. А молодые уже путают — где какая пахота, как называется, зачем так делают.",
-     bg:BG_PASHNIK_2},
-    {speaker:"Пашник", text:"Вот я и хотел у волхва спросить, правильно ли я землю веду. А теперь гляжу — ты, может, со стороны лучше видишь. Помоги разобраться, какой способ пахоты к какой земле подходит. А то урожай пропадёт, и весь род голодать будет.",
-     bg:BG_PASHNIK_2},
-    {speaker:"Пашник", text:"Ну что, поможешь крестьянину?",
-     bg:BG_PASHNIK_2}
+    {speaker:"Волхв", text:"Ну вот… Теперь хоть место каждому богу своё. Спасибо тебе, странник. Без твоей помощи молодёжь бы ещё долго спорила, кому жертву нести.", bg:BG_VOLHV},
+    {speaker:"Пашник", text:"Батюшка-волхв… Я вот… к тебе шёл. Хотел, чтобы ты землю-матушку благословил. Третий день уж пашу, а соха то и дело застревает, земля будто не хочет отдавать. Думал — может, духи сердятся…", bg:BG_PASHNIK_1},
+    {speaker:"Пашник", text:"А это кто с тобой? Лицо не наше… Чужой, что ли?", bg:BG_PASHNIK_1},
+    {speaker:"Волхв", text:"Это странник. Помог мне богов по местам расставить. Добрый человек.", bg:BG_PASHNIK_1},
+    {speaker:"Пашник", text:"Слушай, странник… Раз волхв тебя хвалит — может, и мне пособишь? Я простой пахарь. Землю кормим, а она нас. Только вот беда: у нас в роду по-разному пашут. Кто сохой, кто ралом, кто ещё как. А молодые уже путают — где какая пахота, как называется, зачем так делают.", bg:BG_PASHNIK_2},
+    {speaker:"Пашник", text:"Вот я и хотел у волхва спросить, правильно ли я землю веду. А теперь гляжу — ты, может, со стороны лучше видишь. Помоги разобраться, какой способ пахоты к какой земле подходит. А то урожай пропадёт, и весь род голодать будет.", bg:BG_PASHNIK_2},
+    {speaker:"Пашник", text:"Ну что, поможешь крестьянину?", bg:BG_PASHNIK_2}
   ],
   task2Type:"shelves",
   task2Question:"Распределите карточки по колонкам: подсечно-огневое или переложное земледелие",
@@ -391,29 +390,34 @@ const levels = [
 {
   id:2, year:"862 год", title:"Уровень 2. Призвание варягов",
   dialogue:[
-    {speaker:"Старейшина словен", text:"Ох, беда, пришлец! Прогнали мы варягов за море, а теперь сами передрались. Род на род пошёл, усобица!"},
-    {speaker:"Старейшина кривичей", text:"Не можем мы сами порядок навести. Нужен князь, что судить будет по праву."},
-    {speaker:"Чудь", text:"Слышал я, за морем живут варяги-русь. Воины знатные, а порядок у них есть."},
-    {speaker:"Старейшина словен", text:"Так и быть — пошлём за море. Но грамоту пригласительную составить надо по всем правилам."},
-    {speaker:"Старейшина словен", text:"Ты, видать, грамотный. Помоги: впиши в грамоту верные слова."}
+    {speaker:"Старейшина словен", text:"Ох, беда, пришелец! Прогнали мы варягов за море, а покоя нет: встал род на род, усобица!", bg:BG_VARYAG_SLOVENE},
+    {speaker:"Старейшина кривичей", text:"Порядка среди нас не стало, некому судить. Нужен князь, что будет судить по праву.", bg:BG_VARYAG_KRYVICH},
+    {speaker:"Старейшина чуди", text:"Слыхал я, за морем живут варяги-русь. Воины знатные, и порядок у них есть.", bg:BG_VARYAG_CHUD},
+    {speaker:"Старейшина словен", text:"Чудь и весь с нами одно говорят. Так и быть, пошлём за море послов. Только речь пригласительную надо сложить по всем правилам, всякое лишнее слово это обида.", bg:BG_VARYAG_SLOVENE},
+    {speaker:"Старейшина словен", text:"Ты, видать, грамотный, странник. Помоги: впиши в речь верные слова.", bg:BG_VARYAG_SLOVENE}
   ],
   taskType:"fill-blanks",
-  taskQuestion:"Восстановите текст обращения к варягам и распределите, кто из братьев где сядет",
+  taskQuestion:"Восстановите текст «Повести временных лет» о призвании варягов",
   sentenceParts:[
-    "«Земля наша велика и обильна, а ",
-    {options:["серебра","порядка","дружины"], answer:"порядка"},
-    " в ней нет. Приходите княжить и владеть нами по ",
-    {options:["ряду (договору)","жребию","завещанию"], answer:"ряду (договору)"},
-    "». Старший брат ",
-    {options:["Олег","Рюрик","Игорь"], answer:"Рюрик"},
-    " сел в Новгороде (Ладоге), Синеус — на Белоозере, а Трувор — в ",
-    {options:["Киеве","Смоленске","Изборске"], answer:"Изборске"},
-    "."
+    "В год ",
+    {options:["6370","862","988"], answer:"6370"},
+    ". И изгнали варягов за море, и не дали им дани, и начали сами собой владеть, и не было среди них ",
+    {options:["правды","порядка","закона"], answer:"правды"},
+    ", и встал род на род, и была у них усобица, и стали воевать друг с другом. И сказали: «Поищем сами себе князя, который бы владел нами и рядил по ",
+    {options:["ряду","жребию","обычаю"], answer:"ряду"},
+    " и по закону». Пошли за море к варягам, к руси. Те варяги назывались русью, как другие называются шведы, а иные — норманны и англы, а ещё иные готы — вот так и эти. Сказали руси чудь, славяне, кривичи и весь: «Земля наша велика и обильна, а ",
+    {options:["порядка","серебра","дружины"], answer:"порядка"},
+    " в ней нет. Приходите ",
+    {options:["княжить","править","судить"], answer:"княжить"},
+    " и владеть нами»."
   ],
-  result:"В 862 году варяги пришли княжить: Рюрик — в Новгород, Синеус — на Белоозеро, Трувор — в Изборск. Началась династия Рюриковичей.",
+  result:"Текст «Повести временных лет» о призвании варягов восстановлен. В 6370 (862) году славянские и финно-угорские племена призвали варягов княжить.",
+  bridgeDialogue:[
+    {speaker:"Старейшина кривичей", text:"Слово к слову легло. Послы отошли и вернулись с князьями: прибыли Рюрик, Синеус и Трувор. Рюрик сел в Ладоге, Синеус на Белоозере, Трувор в Изборске. И прозвалась земля наша от тех варягов Русскою.", bg:BG_VARYAG_KRYVICH}
+  ],
   archiveDocs:[
-    {title:"Документ. Из «Повести временных лет» (862 г.)", text:"«В год 862 изгнали варяг за море... И сказали они себе: „Поищем себе князя, который бы владел нами и судил по праву“. И пошли за море к варягам, к руси... Сказали руси чудь, словене, кривичи и весь: „Земля наша велика и обильна, а порядка в ней нет. Приходите княжить и владеть нами по ряду“. И избрались трое братьев: старший, Рюрик, сел в Новгороде (Ладоге), Синеус — на Белоозере, а Трувор — в Изборске»."},
-    {title:"Словарь", text:"Варяги — выходцы из Скандинавии, воины и купцы. Ряд — договор между племенами и князем об условиях правления."}
+    {title:"Документ. Из «Повести временных лет» (В год 6370 / 862 г.)", text:"В год 6370. И изгнали варягов за море, и не дали им дани, и начали сами собой владеть, и не было среди них правды, и встал род на род, и была у них усобица, и стали воевать друг с другом. И сказали: «Поищем сами себе князя, который бы владел нами и рядил по ряду и по закону». Пошли за море к варягам, к руси. Те варяги назывались русью, как другие называются шведы, а иные — норманны и англы, а ещё иные готы — вот так и эти. Сказали руси чудь, славяне, кривичи и весь: «Земля наша велика и обильна, а порядка в ней нет. Приходите княжить и владеть нами»."},
+    {title:"Словарь", text:"Варяги — выходцы из Скандинавии, воины и купцы. Ряд — договор между племенами и князем об условиях правления. «В лето 6370» — счёт лет от Сотворения мира; соответствует 862 году от Рождества Христова."}
   ]
 },
 {
@@ -547,8 +551,8 @@ const playerProgress = levels.map(() => ({
   completed:false,
   dialogueIndex:0,
   taskShown:false,
-  dialogueType:'initial',   // 'initial' | 'bridge'
-  taskNum:1,                // 1 | 2
+  dialogueType:'initial',
+  taskNum:1,
   selectedOption:null,
   selectedOptions:[],
   blankAnswers:{},
@@ -645,11 +649,13 @@ function resolveBgUrls(level, line){
 }
 
 /* ============================================================
-   РАЗДЕЛ 4. ПЛАВНАЯ СМЕНА ФОНА
+   РАЗДЕЛ 4. ПЛАВНАЯ СМЕНА ФОНА (с колбэком готовности)
    ============================================================ */
 let activeBgLayer = 0;
 let currentBgKey = null;
 let bgFirstApply = true;
+
+const BG_FADE_MS = 180;
 
 function preloadAllBackgrounds() {
   levels.forEach(lvl => {
@@ -658,16 +664,21 @@ function preloadAllBackgrounds() {
   });
 }
 
-function setBackground(bgUrls, instant) {
+function setBackground(bgUrls, instant, onReady) {
   const key = bgUrls[0];
-  if (key === currentBgKey) return;
+  if (key === currentBgKey) {
+    if (onReady) onReady();
+    return;
+  }
   currentBgKey = key;
   const instantApply = instant || bgFirstApply;
   bgFirstApply = false;
 
+  const finish = () => { if (onReady) onReady(); };
+
   let i = 0;
   function tryLoad() {
-    if (i >= bgUrls.length) return;
+    if (i >= bgUrls.length) { finish(); return; }
     const url = bgUrls[i];
     const test = new Image();
     test.onload = () => applyBg(url, instantApply);
@@ -683,12 +694,16 @@ function setBackground(bgUrls, instant) {
       if (oldEl) oldEl.classList.remove('visible');
       nextEl.style.backgroundImage = `url('${url}')`;
       nextEl.classList.add('visible');
-      requestAnimationFrame(() => requestAnimationFrame(() => { nextEl.style.transition = ''; }));
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        nextEl.style.transition = '';
+        finish();
+      }));
     } else {
       nextEl.style.backgroundImage = `url('${url}')`;
       if (oldEl) oldEl.classList.remove('visible');
       void nextEl.offsetWidth;
       nextEl.classList.add('visible');
+      setTimeout(finish, BG_FADE_MS);
     }
     activeBgLayer = nextId;
   }
@@ -741,25 +756,46 @@ function renderDialogue(){
   const dialogue = getCurrentDialogueSource();
   const line = dialogue[p.dialogueIndex];
   const isLast = p.dialogueIndex >= dialogue.length - 1;
-
-  setBackground(resolveBgUrls(level, line));
+  const isBridgeNoTask = p.dialogueType === 'bridge' && !level.task2Type;
 
   document.getElementById('vn-speaker').textContent = line.speaker;
   const btn = document.getElementById('vn-next');
-  btn.textContent = isLast ? '🎯 Получить задание' : 'Далее ▸';
-  btn.className = isLast ? 'vn-next get-task' : 'vn-next';
+  if (isLast) {
+    if (isBridgeNoTask) {
+      btn.textContent = 'Продолжить ▸';
+      btn.className = 'vn-next';
+    } else {
+      btn.textContent = '🎯 Получить задание';
+      btn.className = 'vn-next get-task';
+    }
+  } else {
+    btn.textContent = 'Далее ▸';
+    btn.className = 'vn-next';
+  }
 
-  typeWriter(document.getElementById('vn-text'), line.text, 24);
+  const textEl = document.getElementById('vn-text');
+  textEl.textContent = '';
+  clearInterval(typing.timer);
+  typing.active = false;
+
+  setBackground(resolveBgUrls(level, line), false, () => {
+    typeWriter(textEl, line.text, 24);
+  });
 }
 
 function advanceDialogue(){
   if (typing.active) { finishTyping(); return; }
   const p = playerProgress[currentLevelIndex];
+  const level = levels[currentLevelIndex];
   const dialogue = getCurrentDialogueSource();
   if (p.dialogueIndex < dialogue.length - 1) {
     p.dialogueIndex++;
     renderDialogue();
   } else {
+    if (p.dialogueType === 'bridge' && !level.task2Type) {
+      showTimeTransfer();
+      return;
+    }
     p.taskShown = true;
     document.getElementById('task-modal').classList.add('show');
     renderTaskModalContent();
@@ -768,11 +804,16 @@ function advanceDialogue(){
 
 function skipDialogue(){
   const p = playerProgress[currentLevelIndex];
+  const level = levels[currentLevelIndex];
   const dialogue = getCurrentDialogueSource();
+  if (p.dialogueType === 'bridge' && !level.task2Type) {
+    showTimeTransfer();
+    return;
+  }
   p.dialogueIndex = dialogue.length - 1;
   p.taskShown = true;
   const line = dialogue[p.dialogueIndex];
-  setBackground(resolveBgUrls(levels[currentLevelIndex], line));
+  setBackground(resolveBgUrls(level, line));
   document.getElementById('vn-speaker').textContent = line.speaker;
   document.getElementById('vn-text').textContent = line.text;
   document.getElementById('task-modal').classList.add('show');
@@ -885,9 +926,7 @@ function renderTaskModalContent(){
     body = renderOrderAndTerm(task, p);
   } else if (task.taskType === 'shelves') {
     body = renderShelves(task, p);
-    if (task.showReset || task.isTwoColumns || task.bigImages) {
-      modal.classList.add('wide');
-    }
+    modal.classList.add('wide');
   } else if (task.taskType === 'image-blanks') {
     body = renderImageBlanks(task, p);
   } else if (task.taskType === 'angry-birds') {
@@ -1166,7 +1205,6 @@ function onShelvesPoolDrop(e){
   renderTaskModalContent();
 }
 
-/* Кнопка «Сбросить» для задания типа shelves */
 function resetCurrentTask(){
   const p = playerProgress[currentLevelIndex];
   p.shelfPlacements = {};
@@ -1569,167 +1607,141 @@ function renderMapRoute(task, p){
         <circle cx="270" cy="95" r="11" fill="#2d5a2d" opacity="0.7"/>
         <path d="M 100,290 Q 250,310 400,290 Q 550,270 650,290 L 640,340 Q 400,360 100,340 Z" fill="#c9a55a" opacity="0.7"/>
         <path d="M 200,60 Q 220,140 190,230 Q 180,280 200,340" stroke="#3a6ea5" stroke-width="4" fill="none" opacity="0.7"/>
-        <path d="M 380,80 Q 420,150 470,220 Q 500,280 520,340" stroke="#3a6ea5" stroke-width="3" fill="none" opacity="0.7"/>
-        <path d="M 280,300 Q 400,290 550,310" stroke="#3a6ea5" stroke-width="3" fill="none" opacity="0.7"/>
-        <text x="60" y="30" fill="#a0b4d0" font-size="10" font-style="italic">условная карта Восточной Европы</text>
+        <path d="M 380,100 Q 400,150 420,200 Q 450,260 470,290" stroke="#3a6ea5" stroke-width="3" fill="none" opacity="0.6"/>
+        <path d="M 100,150 Q 200,170 300,180 Q 400,190 500,170" stroke="#3a6ea5" stroke-width="3" fill="none" opacity="0.5"/>
         ${routeLines}
         ${citiesHtml}
       </svg>
-    </div>
-    <div class="map-actions">
-      <button class="btn-secondary" onclick="resetMapRoute()">↺ Сбросить маршрут</button>
     </div>`;
 }
+
 function onMapCityClick(cityId){
   const p = playerProgress[currentLevelIndex];
   if (!p.mapRoute) p.mapRoute = [];
-  if (p.mapRoute.includes(cityId)) return;
-  p.mapRoute.push(cityId);
-  renderTaskModalContent();
-}
-function resetMapRoute(){
-  const p = playerProgress[currentLevelIndex];
-  p.mapRoute = [];
+  const idx = p.mapRoute.indexOf(cityId);
+  if (idx > -1) {
+    p.mapRoute = p.mapRoute.slice(0, idx);
+  } else {
+    p.mapRoute.push(cityId);
+  }
   renderTaskModalContent();
 }
 
 /* ============================================================
-   РАЗДЕЛ 8. ОБРАТНАЯ СВЯЗЬ И ПРОВЕРКА ОТВЕТА
+   ПРОВЕРКА ОТВЕТОВ
    ============================================================ */
-function showFeedback(text, ok){
-  const fb = document.getElementById('feedback-msg');
-  if (!fb) return;
-  fb.textContent = text;
-  fb.className = 'feedback ' + (ok ? 'success' : 'error');
+function showFeedback(msg, isSuccess){
+  const el = document.getElementById('feedback-msg');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'feedback ' + (isSuccess ? 'success' : 'error');
+}
+
+function completeLevel(){
+  const p = playerProgress[currentLevelIndex];
+  if (p.completed) return;
+  p.completed = true;
+  showFeedback('✅ Верно!', true);
+  setTimeout(showSuccessLetter, 600);
 }
 
 function checkAnswer(){
-  const p = playerProgress[currentLevelIndex];
-  if (p.completed || isTransitioning) return;
-  const level = levels[currentLevelIndex];
   const task = getCurrentTaskSource();
-  let ok = false;
+  const p = playerProgress[currentLevelIndex];
+  if (task.taskType === 'fill-blanks') checkFillBlanks(task, p);
+  else if (task.taskType === 'single-choice') checkSingleChoice(task, p);
+  else if (task.taskType === 'multi-choice') checkMultiChoice(task, p);
+  else if (task.taskType === 'order-and-term') checkOrderAndTerm(task, p);
+  else if (task.taskType === 'shelves') checkShelves(task, p);
+  else if (task.taskType === 'image-blanks') checkImageBlanks(task, p);
+  else if (task.taskType === 'map-route') checkMapRoute(task, p);
+}
 
-  if (task.taskType === 'fill-blanks') {
-    let allFilled = true, correct = 0, total = 0;
-    task.sentenceParts.forEach((part, i) => {
-      if (typeof part !== 'string') {
-        total++;
-        const v = p.blankAnswers[i];
-        if (!v) allFilled = false;
-        if (v === part.answer) correct++;
-      }
-    });
-    if (!allFilled) { showFeedback('Заполните все пропуски!', false); return; }
-    ok = correct === total;
-  } else if (task.taskType === 'single-choice') {
-    if (p.selectedOption === null) { showFeedback('Выберите вариант!', false); return; }
-    ok = task.options[p.selectedOption].correct;
-  } else if (task.taskType === 'multi-choice') {
-    const sel = p.selectedOptions || [];
-    const cr = task.options.map((o, i) => o.correct ? i : -1).filter(i => i !== -1);
-    ok = sel.length === cr.length && sel.every(i => cr.includes(i));
-  } else if (task.taskType === 'order-and-term') {
-    const order = p.orderList || task.items.map((_, i) => i);
-    ok = order.every((idx, pos) => task.items[idx].order === pos + 1);
-  } else if (task.taskType === 'shelves') {
-    const placements = p.shelfPlacements || {};
-    if (!task.items.every(it => placements[it.id])) {
-      showFeedback('Разместите все карточки по полкам!', false);
-      return;
+function checkFillBlanks(task, p){
+  let allCorrect = true;
+  task.sentenceParts.forEach((part, i) => {
+    if (typeof part === 'object') {
+      if (p.blankAnswers[i] !== part.answer) allCorrect = false;
     }
-    ok = task.items.every(it => placements[it.id] === it.correctShelf);
-    if (!ok) {
-      const wrong = {}, correct = {};
-      task.items.forEach(it => {
-        if (placements[it.id] === it.correctShelf) correct[it.id] = true;
-        else wrong[it.id] = true;
-      });
-      p.shelfWrongItems = wrong;
-      p.shelfCorrectItems = correct;
-    }
-  } else if (task.taskType === 'image-blanks') {
-    let all = true, correct = 0;
-    task.items.forEach((it, i) => {
-      const v = p.farmingAnswers ? p.farmingAnswers[i] : null;
-      if (!v) all = false;
-      if (v === it.answer) correct++;
-    });
-    if (!all) { showFeedback('Выберите термин для каждой картинки!', false); return; }
-    ok = correct === task.items.length;
-  } else if (task.taskType === 'map-route') {
-    const route = p.mapRoute || [];
-    if (route.length < task.correctOrder.length) {
-      showFeedback(`Отметьте все города маршрута (${route.length} из ${task.correctOrder.length})`, false);
-      return;
-    }
-    ok = route.length === task.correctOrder.length && route.every((c, i) => c === task.correctOrder[i]);
-  } else if (task.taskType === 'angry-birds') {
-    showFeedback('Запустите голубя в древлян, чтобы победить!', false);
+  });
+  if (allCorrect) completeLevel();
+  else { errorsCount++; updateStats(); showFeedback('❌ Есть ошибки. Проверьте выбор.', false); }
+}
+
+function checkSingleChoice(task, p){
+  if (p.selectedOption === null) {
+    showFeedback('❌ Выберите вариант.', false);
     return;
   }
+  if (task.options[p.selectedOption].correct) completeLevel();
+  else { errorsCount++; updateStats(); showFeedback('❌ Неверно.', false); }
+}
 
-  if (ok) {
-    // Если это первое задание уровня с бридж-диалогом — переходим к бриджу
-    if (p.taskNum === 1 && level.bridgeDialogue && level.task2Type) {
-      p.taskNum = 2;
-      p.dialogueType = 'bridge';
-      p.dialogueIndex = 0;
-      p.taskShown = false;
-      p.shelfPlacements = {};
-      p.shelfAttempts = 0;
-      p.shelfWrongItems = {};
-      p.shelfCorrectItems = {};
-      shelfSelected = null;
-      showFeedback('✅ Верно! Хроно-сбой на этом участке устранён.', true);
-      setTimeout(() => {
-        document.getElementById('task-modal').classList.remove('show');
-        renderCurrentLevel();
-      }, 700);
-    } else {
-      p.completed = true;
-      showFeedback('✅ Верно! Хроно-сбой на этом участке устранён.', true);
-      setTimeout(showSuccessLetter, 700);
-    }
+function checkMultiChoice(task, p){
+  const sel = p.selectedOptions || [];
+  const correctIndices = task.options.map((o, i) => o.correct ? i : -1).filter(i => i >= 0);
+  const ok = sel.length === correctIndices.length && correctIndices.every(i => sel.includes(i));
+  if (ok) completeLevel();
+  else { errorsCount++; updateStats(); showFeedback('❌ Неверный набор. Отметьте 3 верных условия.', false); }
+}
+
+function checkOrderAndTerm(task, p){
+  const order = p.orderList || task.items.map((_, i) => i);
+  let ok = true;
+  order.forEach((itemIdx, pos) => {
+    if (task.items[itemIdx].order !== pos + 1) ok = false;
+  });
+  if (ok) completeLevel();
+  else { errorsCount++; updateStats(); showFeedback('❌ Порядок неверен.', false); }
+}
+
+function checkShelves(task, p){
+  const placements = p.shelfPlacements || {};
+  let allCorrect = true;
+  let allPlaced = true;
+  const wrongItems = {};
+  const correctItems = {};
+  task.items.forEach(it => {
+    const placed = placements[it.id];
+    if (!placed) { allPlaced = false; return; }
+    if (placed === it.correctShelf) correctItems[it.id] = true;
+    else { wrongItems[it.id] = true; allCorrect = false; }
+  });
+  p.shelfWrongItems = wrongItems;
+  p.shelfCorrectItems = correctItems;
+  p.shelfAttempts = (p.shelfAttempts || 0) + 1;
+  renderTaskModalContent();
+  if (allPlaced && allCorrect) {
+    completeLevel();
   } else {
-    p.shelfAttempts = (p.shelfAttempts || 0) + 1;
-    errorsCount++;
-    updateStats();
-    // Перерисовываем, чтобы показать подсветку и обновить счётчик попыток
-    if (task.taskType === 'shelves') {
-      renderTaskModalContent();
-    }
-    showFeedback('❌ Ошибка! Проверьте факты в панели «📜 Архив».', false);
-    if (document.getElementById('side-panel').classList.contains('open')) {
-      renderPanelContent(currentPanelTab);
-    }
+    errorsCount++; updateStats();
+    showFeedback(allPlaced ? '❌ Есть ошибки. Красные карточки — неверно.' : '❌ Не все карточки распределены.', false);
   }
 }
 
+function checkImageBlanks(task, p){
+  let allCorrect = true;
+  task.items.forEach((it, i) => {
+    if (p.farmingAnswers[i] !== it.answer) allCorrect = false;
+  });
+  if (allCorrect) completeLevel();
+  else { errorsCount++; updateStats(); showFeedback('❌ Неверно.', false); }
+}
+
+function checkMapRoute(task, p){
+  const route = p.mapRoute || [];
+  const correct = task.correctOrder || [];
+  const ok = route.length === correct.length && route.every((c, i) => c === correct[i]);
+  if (ok) completeLevel();
+  else { errorsCount++; updateStats(); showFeedback('❌ Маршрут неверен. Нажмите на город, чтобы убрать его и всё после него.', false); }
+}
+
 /* ============================================================
-   РАЗДЕЛ 9. ГРАМОТА И ПЕРЕНОС ВО ВРЕМЕНИ
+   ГРАМОТА, ПЕРЕНОС, ФИНАЛ
    ============================================================ */
 function showSuccessLetter(){
-  document.getElementById('task-modal').classList.remove('show');
-  stopAngryBirds();
   const level = levels[currentLevelIndex];
-  const p = playerProgress[currentLevelIndex];
-  const nextLevel = levels[currentLevelIndex + 1];
-  const eventName = level.title.split('. ')[1] || level.title;
-
-  const resultText = (p.taskNum === 2 && level.task2Result) ? level.task2Result : level.result;
-
-  let target = '';
-  if (nextLevel) {
-    target = `<div class="success-target">⏳ Следующая эпоха: <b>${nextLevel.year}</b><br>${nextLevel.title.split('. ')[1] || nextLevel.title}</div>`;
-  } else {
-    target = `<div class="success-target">🏁 Все 7 уровней пройдены.<br>Временная линия восстановлена.</div>`;
-  }
-
-  const resultHtml = resultText
-    ? `<div class="success-result"><b>Итог:</b> ${resultText}</div>`
-    : '';
-
+  const task = getCurrentTaskSource();
   const letter = document.createElement('div');
   letter.className = 'success-letter';
   letter.id = 'success-letter';
@@ -1738,161 +1750,142 @@ function showSuccessLetter(){
       <div class="success-seal">✓</div>
       <div class="success-title">Грамота Хроноархива</div>
       <div class="success-text">
-        Сбой в <b>${level.year}</b> устранён.<br>
-        Восстановлено событие:<br>
-        <b>${eventName}</b>
+        Хранитель Времени, эпоха <b>${level.year}</b> восстановлена.<br>
+        ${task.result || level.result || ''}
       </div>
-      ${resultHtml}
-      ${target}
-      <button class="btn-primary" onclick="startTimeTransfer()">⏳ Перенестись во времени</button>
+      <div class="success-target">
+        <b>${level.title}</b>
+      </div>
+      <button class="btn-primary" onclick="closeSuccessLetter()">Продолжить ▸</button>
     </div>`;
   document.body.appendChild(letter);
   requestAnimationFrame(() => letter.classList.add('show'));
 }
 
-function startTimeTransfer(){
-  if (isTransitioning) return;
-  isTransitioning = true;
-
+function closeSuccessLetter(){
   const letter = document.getElementById('success-letter');
-  if (letter) { letter.classList.remove('show'); setTimeout(() => letter.remove(), 500); }
-  document.getElementById('side-panel').classList.remove('open');
-
-  const nextLevel = levels[currentLevelIndex + 1];
-  const overlay = document.createElement('div');
-  overlay.className = 'time-transfer';
-  overlay.id = 'time-transfer';
-
-  let particles = '';
-  for (let i = 0; i < 55; i++) {
-    const left = Math.random() * 100;
-    const dur = 2 + Math.random() * 3;
-    const del = Math.random() * 2;
-    const size = 2 + Math.random() * 3;
-    particles += `<div class="time-particle" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${del}s;"></div>`;
+  if (letter) {
+    letter.classList.remove('show');
+    setTimeout(() => letter.remove(), 500);
   }
+  const p = playerProgress[currentLevelIndex];
+  const level = levels[currentLevelIndex];
 
-  overlay.innerHTML = `
-    <div class="time-rings">
-      <div class="time-ring"></div><div class="time-ring"></div>
-      <div class="time-ring"></div><div class="time-ring"></div>
-    </div>
-    ${particles}
-    <div class="time-text">
-      <div class="t-label">ПЕРЕНОС ВО ВРЕМЕНИ</div>
-      <div class="t-year">${nextLevel ? nextLevel.year : 'Финал'}</div>
-      <div class="t-title">${nextLevel ? (nextLevel.title.split('. ')[1] || nextLevel.title) : 'Все эпохи пройдены'}</div>
-    </div>`;
-  document.body.appendChild(overlay);
-  requestAnimationFrame(() => overlay.classList.add('active'));
-
-  setTimeout(() => {
-    if (currentLevelIndex < levels.length - 1) {
-      currentLevelIndex++;
-      playerProgress[currentLevelIndex].dialogueIndex = 0;
-      playerProgress[currentLevelIndex].taskShown = false;
-      renderCurrentLevel();
-    } else {
-      renderFinalSummary();
-    }
-    overlay.classList.remove('active');
-    setTimeout(() => { overlay.remove(); isTransitioning = false; }, 700);
-  }, 2600);
+  if (p.taskNum === 1 && level.bridgeDialogue && level.task2Type) {
+    p.completed = false;
+    p.taskNum = 2;
+    p.dialogueType = 'bridge';
+    p.dialogueIndex = 0;
+    p.taskShown = false;
+    p.shelfPlacements = {};
+    p.shelfWrongItems = {};
+    p.shelfCorrectItems = {};
+    p.shelfAttempts = 0;
+    p.selectedOption = null;
+    p.selectedOptions = [];
+    p.blankAnswers = {};
+    p.orderList = null;
+    p.mapRoute = [];
+    p.ab = null;
+    shelfSelected = null;
+    document.getElementById('task-modal').classList.remove('show');
+    stopAngryBirds();
+    renderDialogue();
+  } else if (p.taskNum === 1 && level.bridgeDialogue && !level.task2Type) {
+    p.dialogueType = 'bridge';
+    p.dialogueIndex = 0;
+    p.taskShown = false;
+    document.getElementById('task-modal').classList.remove('show');
+    stopAngryBirds();
+    renderDialogue();
+  } else {
+    showTimeTransfer();
+  }
 }
 
-/* ============================================================
-   РАЗДЕЛ 10. ФИНАЛЬНЫЙ ЭКРАН
-   ============================================================ */
-function renderFinalSummary(){
+function showTimeTransfer(){
+  const nextIdx = currentLevelIndex + 1;
+  const tt = document.createElement('div');
+  tt.className = 'time-transfer';
+  tt.id = 'time-transfer';
+
+  if (nextIdx >= levels.length) {
+    tt.innerHTML = `<div class="time-text">
+      <div class="t-label">ПУТЕШЕСТВИЕ ЗАВЕРШЕНО</div>
+      <div class="t-year">2147</div>
+      <div class="t-title">Возвращение в Хроноархив</div>
+    </div>`;
+    document.body.appendChild(tt);
+    requestAnimationFrame(() => tt.classList.add('active'));
+    setTimeout(() => {
+      tt.classList.remove('active');
+      setTimeout(() => { tt.remove(); showFinalScreen(); }, 600);
+    }, 2500);
+  } else {
+    const nextLevel = levels[nextIdx];
+    tt.innerHTML = `<div class="time-rings">${'<div class="time-ring"></div>'.repeat(4)}</div>
+      <div class="time-text">
+        <div class="t-label">ПЕРЕНОС ВО ВРЕМЕНИ</div>
+        <div class="t-year">${nextLevel.year}</div>
+        <div class="t-title">${nextLevel.title}</div>
+      </div>`;
+    document.body.appendChild(tt);
+    requestAnimationFrame(() => tt.classList.add('active'));
+    setTimeout(() => {
+      tt.classList.remove('active');
+      setTimeout(() => {
+        tt.remove();
+        currentLevelIndex = nextIdx;
+        renderCurrentLevel();
+      }, 600);
+    }, 2500);
+  }
+}
+
+function showFinalScreen(){
   gameFinished = true;
-  document.getElementById('side-panel').classList.remove('open');
-  document.querySelector('.panel-toggle').style.display = 'none';
-
-  const wrap = document.createElement('div');
-  wrap.className = 'final-screen';
-  const rank = errorsCount <= 1 ? '🏆 ХРОНО-МАСТЕР ДРЕВНЕЙ РУСИ' : '📜 ИССЛЕДОВАТЕЛЬ ИСТОЧНИКОВ';
-
-  wrap.innerHTML = `
-    <div class="final-inner">
-      <h2 class="final-title">⏳ Древнерусская хронология восстановлена!</h2>
-      <p>Все 7 ключевых вех от верований славян до Крещения Руси пройдены.</p>
-      <p class="final-rank">${rank}</p>
-      <p>Ошибок: ${errorsCount} | Обращений к Архиву: ${archiveOpenedCount}</p>
-      <h3 style="margin-top:24px;">📌 Итоговая шпаргалка</h3>
-      <table class="summary-table">
-        <thead><tr><th>Эпоха</th><th>Событие</th><th>Главный факт</th></tr></thead>
-        <tbody>
-          <tr><td>До IX в.</td><td>Верования и земледелие</td><td>Перун, Стрибог, Дажьбог, Велес, Мокошь; подсечно-огневое → переложное земледелие</td></tr>
-          <tr><td>862</td><td>Рюрик</td><td>Призвание варягов: Рюрик — Новгород, Синеус — Белоозеро, Трувор — Изборск</td></tr>
-          <tr><td>907, 911</td><td>Олег Вещий</td><td>Поход на Царьград, щит на вратах, первый письменный договор</td></tr>
-          <tr><td>945–946</td><td>Ольга</td><td>Месть древлянам, уроки и погосты, отмена полюдья</td></tr>
-          <tr><td>964–972</td><td>Святослав</td><td>«Иду на вы!», разгром Хазарии, походы в Болгарию</td></tr>
-          <tr><td>988</td><td>Владимир</td><td>Корсунь, выбор веры, Крещение Руси</td></tr>
-        </tbody>
-      </table>
-      <div class="task-actions" style="justify-content:space-between;margin-top:28px;">
-        <button class="btn-secondary" onclick="openAllArchive()">📖 Открыть весь Архив</button>
-        <button class="btn-primary" onclick="location.reload()">🔄 Начать заново</button>
-      </div>
-    </div>`;
-  document.getElementById('game').appendChild(wrap);
-  updateStats();
-}
-
-function openAllArchive(){
-  const panel = document.getElementById('side-panel');
-  panel.classList.add('open');
-  currentPanelTab = 'archive';
-  document.querySelectorAll('.panel-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('ptab-archive').classList.add('active');
-  const body = document.getElementById('panel-body');
-  let html = '<h4>📚 Полный архив (IX–X вв.)</h4>';
-  levels.forEach(l => {
-    html += `<h4 class="sub">${l.title}</h4>`;
-    l.archiveDocs.forEach(doc => {
-      html += `<div class="doc-card"><h5>${doc.title}</h5><p>${doc.text}</p></div>`;
-    });
+  document.getElementById('game').style.display = 'none';
+  const screen = document.createElement('div');
+  screen.className = 'final-screen';
+  screen.id = 'final-screen';
+  let rows = '';
+  levels.forEach((l, idx) => {
+    rows += `<tr><td>${idx + 1}</td><td>${l.year}</td><td>${l.title}</td><td>${playerProgress[idx].completed ? '✅' : '❌'}</td></tr>`;
   });
-  body.innerHTML = html;
+  screen.innerHTML = `
+    <div class="final-inner">
+      <h1 class="final-title">🏆 Хроноархив восстановлен!</h1>
+      <p style="color:#cfd4df;line-height:1.6;">Вы прошли все ${levels.length} эпох Древней Руси. История восстановлена.</p>
+      <div class="final-rank">Звание: Хранитель Времени</div>
+      <p style="color:#cfd4df;margin-top:10px;">Ошибок: <b style="color:var(--gold);">${errorsCount}</b> | Обращений к Архиву: <b style="color:var(--gold);">${archiveOpenedCount}</b></p>
+      <table class="summary-table">
+        <thead><tr><th>#</th><th>Эпоха</th><th>Уровень</th><th>Статус</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <button class="btn-primary" style="margin-top:24px;" onclick="location.reload()">↺ Начать заново</button>
+    </div>`;
+  document.body.appendChild(screen);
 }
 
 /* ============================================================
-   РАЗДЕЛ 11. ИНТРО, ГОРЯЧИЕ КЛАВИШИ И ПРЕДЗАГРУЗКА
+   ИНИЦИАЛИЗАЦИЯ И ИНТРО
    ============================================================ */
-let introStarted = false;
-function startIntro(){
-  const el = document.getElementById('intro-text');
-  const hint = document.getElementById('intro-hint');
-  hint.style.opacity = '0';
-  typeWriter(el, INTRO_TEXT, 26);
-  setTimeout(() => { hint.style.opacity = '1'; }, 400);
-}
-document.getElementById('intro').addEventListener('click', () => {
-  if (!introStarted) { introStarted = true; startIntro(); return; }
+window.addEventListener('DOMContentLoaded', () => {
+  preloadAllBackgrounds();
+  setTimeout(() => {
+    typeWriter(document.getElementById('intro-text'), INTRO_TEXT, 25);
+  }, 300);
+});
+
+document.getElementById('intro').addEventListener('click', function onIntroClick(){
+  const introEl = document.getElementById('intro');
+  const textEl = document.getElementById('intro-text');
   if (typing.active) { finishTyping(); return; }
-  document.getElementById('intro').style.display = 'none';
+  if (textEl.textContent.length < INTRO_TEXT.length) { finishTyping(); return; }
+  introEl.style.display = 'none';
   document.getElementById('game').style.display = 'block';
   renderCurrentLevel();
 });
-
-document.addEventListener('keydown', (e) => {
-  if (document.getElementById('game').style.display !== 'block') return;
-  if (isTransitioning || gameFinished) return;
-  const p = playerProgress[currentLevelIndex];
-  if (p && !p.taskShown && (e.code === 'Space' || e.code === 'Enter')) {
-    e.preventDefault();
-    advanceDialogue();
-  }
-  if (e.code === 'Escape') {
-    if (document.getElementById('side-panel').classList.contains('open')) {
-      togglePanel();
-    } else if (document.getElementById('task-modal').classList.contains('show')) {
-      closeTaskModal();
-    }
-  }
-});
-
-preloadAllBackgrounds();
 </script>
 </body>
 </html>
