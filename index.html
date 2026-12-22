@@ -138,12 +138,13 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 .shelf-item.correct .shelf-item-img{border-color:var(--green)}
 
 /* ===== ANGRY BIRDS ===== */
-.ab-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ab-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
 .ab-canvas-wrap{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.6);max-width:100%}
-#ab-canvas{display:block;max-width:100%;height:auto;cursor:crosshair;touch-action:none;background:#4a6fa5}
-.ab-hud{position:absolute;top:10px;left:14px;color:var(--gold);font-weight:bold;font-size:.92rem;text-shadow:0 2px 6px #000;pointer-events:none}
-.ab-msg{position:absolute;top:10px;left:50%;transform:translateX(-50%);color:#f0f2f5;background:rgba(0,0,0,.78);padding:6px 16px;border-radius:8px;border:1px solid var(--gold);font-size:.85rem;text-shadow:0 1px 2px #000;pointer-events:none;max-width:70%;text-align:center}
-.ab-hint{color:#a0a6b5;font-size:.85rem;text-align:center;font-style:italic}
+#ab-canvas{display:block;max-width:100%;height:auto;cursor:crosshair;touch-action:none;background:#1a2a4a}
+.ab-hud{position:absolute;top:8px;left:12px;color:var(--gold);font-weight:bold;font-size:.85rem;text-shadow:0 2px 6px #000;pointer-events:none}
+.ab-msg{position:absolute;top:36px;left:50%;transform:translateX(-50%);color:#f0f2f5;background:rgba(0,0,0,.78);padding:6px 16px;border-radius:8px;border:1px solid var(--gold);font-size:.85rem;text-shadow:0 1px 2px #000;pointer-events:none;max-width:78%;text-align:center}
+.ab-hint{color:#a0a6b5;font-size:.85rem;text-align:center;font-style:italic;line-height:1.4}
+.ab-controls{display:flex;justify-content:center;gap:10px;margin-top:2px}
 
 /* ===== MAP ROUTE ===== */
 .map-wrap{position:relative;background:linear-gradient(135deg,#1a3a6b,#0a1a30);border-radius:10px;padding:8px;overflow:hidden}
@@ -242,6 +243,9 @@ span.shelf-item-img{display:flex;align-items:center;justify-content:center}
   .vn-bg{background-position:center 35%}
   .success-letter-inner{padding:24px 20px}
   .success-title{font-size:1.25rem}
+  .ab-hud{font-size:.75rem;top:6px;left:8px}
+  .ab-msg{font-size:.75rem;top:30px;padding:5px 10px}
+  .ab-hint{font-size:.78rem}
 }
 </style>
 </head>
@@ -324,6 +328,18 @@ const BG_PASHNIK_2 = "https://sun9-72.vkuserphoto.ru/s/v1/ig2/atSsK8wAN96G9YgGTP
 const BG_VARYAG_SLOVENE = "https://sun9-53.vkuserphoto.ru/s/v1/ig2/g7kkVAIvzcogdKk8_77BRmubONwK6EBByBF3JuSCdcrp2p6w92OhfkiGpKtflhFnU63h0i3S5OiMQDuitIJh0X-b.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=paVV8vV54UEXYeNtZ2xzLgusBR_BtZxSW9X-dI5C4B0";
 const BG_VARYAG_KRYVICH = "https://sun9-45.vkuserphoto.ru/s/v1/ig2/fpuIKWWajBWiUdVHGLA0v2xGe42haPeYisdDf4_6_D8Y9gOrZjKWdORplRCxAWcA5UUCJwO2YjtwspT88iW2MQRRHPQKXw.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=Boo-iUiTJPRZGk4cAD7xZYEKrqa_a3nZtRNeJXSQzUg";
 const BG_VARYAG_CHUD = "https://sun9-54.vkuserphoto.ru/s/v1/ig2/K3ICOmdPoW_nO2hZuP0VOFtSXaIGX0tEVw1aJTNCwFHrRakWVA3jTArho193riXhdfk4voWTmaZZt-sHJAEVZRqb1HBCTA.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=YigSftNzdQlROA29P6OJJlrl3lvfTqt7LcbN-ADLlVk";
+
+/* --- Фоны для уровня 3 «Поход на Царьград» --- */
+const BG_OLEG_1 = "https://sun9-52.vkuserphoto.ru/s/v1/ig2/obhwyq-kFjYiRBs7vjeCIwE9l6cMYyUibe9NSvct6-Mwll5kE_GleznwGJRrok1sjCv6pXT9kEyf-5oUkQbGRbiB.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=c8yqjLCejoBL5Le0kg3tPWFjPLBR1FvSbOrbYM2u2Is";
+const BG_OLEG_2 = "https://sun9-63.vkuserphoto.ru/s/v1/ig2/S3qNhRrGy_9jifjJ7m0iqGdgm-P_5DFLZlvMWeRuj81gaw0qnsrE9dN_AJYPEn76MyqKlIOMyU-adLEshieM8YuPMlw_NA.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=Ipzv27FVZ8l69_FxAdgtrwc3vQi5lEUPUj3gR4G2mZE";
+const BG_OLEG_3 = "https://sun9-7.vkuserphoto.ru/s/v1/ig2/t2HzuuqGpfssuQBcbhqStSBQV4sCobGb5JtUtue5CGgoQDrW2hTU1xIgQ-Id3vO6LAstvuBcG4EHvesX_5w7NfXn.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=mpLiW_orNviSb0yksIu-o2hBHenQl1JxBhLDFRwi6Og";
+const BG_POSOL = "https://sun9-8.vkuserphoto.ru/s/v1/ig2/SeP1ZOCqkG9jqgdWVMV8GClveLSrn_swO0RtCzJnKQQUplYwQHP5eXxQH6xea9r6WvWJdCKJE0uJlA1wIB0KGk2u.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95&u=0lxLdo8Gj_RSX1oqfrN8qYtslmq43U3o5bY3d1gUKL8";
+
+/* --- Фоны для уровня 4 «Месть княгини Ольги» --- */
+const BG_BOYARIN = "https://sun9-47.vkuserphoto.ru/s/v1/ig2/TnOX20Om5lv_ERIbgHvEM2kklLHA5BHeNKoCqXk6Au8j3yIoXXN9JFT1-M_-AQzw4KN1xBhduS0SWmprlcOSBS8QPUUjVw.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&cs=2560x0";
+const BG_OLGA_1 = "https://sun9-39.vkuserphoto.ru/s/v1/ig2/1jiW87mFrJsj-F1b4TkEdVuzbXjo6zJZ7xpM26ccwgtNHpq6DU-6_OFrjLeL9LLzKeuksOpjRVfaNxwj3QvRQHqB.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&cs=2560x0";
+const BG_OLGA_2 = "https://sun9-46.vkuserphoto.ru/s/v1/ig2/Dd29DQuWc1Gonx1bSp2vl02LuNImujvKmnBhxm2TqYGW6pfX_7DNK2P__Le2R8FUlI4C4RqvEYZ7KYfk_jp9uMRFu13RNQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=a3hMZ_eOC2XH8YnYjh1HtxTqKP9wpMjEvFsHmi6ED78&cs=2560x0";
+const BG_OLGA_3 = "https://sun9-6.vkuserphoto.ru/s/v1/ig2/C1PkClaX5C42NNUdfqvJJy-1jiLLseLRcrLU16BMiOvkRa8t3XX1pjvzhmX1lxvXzRInunDKRiJQmJJUpEeXK1pjjEAtqw.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=lcGWQ3n7G1ydPHZsYqnCs2Y_vSAmMaJ2J6tsZXe5UrI&cs=2560x0";
 
 const levels = [
 {
@@ -421,12 +437,16 @@ const levels = [
   ]
 },
 {
-  id:3, year:"907 и 911 годы", title:"Уровень 3. Поход на Царьград и первый договор",
+  id:3, year:"911 год", title:"Уровень 3. Поход на Царьград и первый договор",
   dialogue:[
-    {speaker:"Князь Олег", text:"Щит мой прибит на вратах Царьграда! Теперь мир заключим по-честному."},
-    {speaker:"Византийский посол", text:"Согласны мы. Но договор — дело серьёзное. Какие статьи включить?"},
-    {speaker:"Князь Олег", text:"Пусть писцы не подсунут нам лишнего. И выгоды для Руси не упустят."},
-    {speaker:"Князь Олег", text:"Выбери только те пункты, что вошли в наш договор 911 года. Три верных — не больше, не меньше."}
+    {speaker:"Князь Олег", text:"Ты тот самый странник, про которого мне говорили? Ну что ж… Слушай тогда.", bg:BG_OLEG_1},
+    {speaker:"Князь Олег", text:"Четыре года назад ходил я на Царьград. Греки ворота закрыли, цепь через бухту натянули — думали, нас не пустят. А мы корабли на колёса поставили и посуху под стены подвели. Вот тогда они и заговорили иначе. Дали дань на каждый город, на каждого воина — и мира попросили.", bg:BG_OLEG_2},
+    {speaker:"Князь Олег", text:"Теперь вот прислали послов. Хотят не просто мир на словах, а грамоту настоящую — писаную. Чтобы всё по закону было: и торговля, и за обиды ответ, и если кто из наших у них умрёт — наследство как делить.", bg:BG_OLEG_3},
+    {speaker:"Князь Олег", text:"Вот он — их посол. Зовут его… как тебя там?", bg:BG_OLEG_3},
+    {speaker:"Византийский посол", text:"Кирилл, сын Александра. Императоры Лев и Александр желают, чтобы мир между ромеями и русами был крепок и нерушим. Мы предлагаем договор на многие годы.", bg:BG_POSOL},
+    {speaker:"Князь Олег", text:"Крепок… Посмотрим. Я уже велел своим мужам клясться Перуном и Волосом, а вы — крестом своим. Но в грамоте надо всё чётко прописать. Чтобы потом не сказали: «мы такого не обещали».", bg:BG_OLEG_3},
+    {speaker:"Князь Олег", text:"Странник, ты со стороны. Может, яснее видишь. Помоги нам разобраться: какие слова в этом договоре правдивые, а какие — пустые. Греки хитры, а мои люди иногда слишком горячи. Не хочу, чтобы потом снова пришлось ходить к их стенам.", bg:BG_OLEG_3},
+    {speaker:"Князь Олег", text:"Ну что, поможешь?", bg:BG_OLEG_3}
   ],
   taskType:"multi-choice",
   taskQuestion:"Отметьте 3 верных условия договора 911 года (отсейте ложные)",
@@ -446,17 +466,40 @@ const levels = [
 {
   id:4, year:"945–946 годы", title:"Уровень 4. Месть княгини Ольги",
   dialogue:[
-    {speaker:"Княгиня Ольга", text:"Игорь мой погиб от древлян. Не прощу. Но месть — местью, а порядок в земле наведу."},
-    {speaker:"Боярин", text:"Княгиня, древлянские послы уже в Киеве. Что повелишь?"},
-    {speaker:"Княгиня Ольга", text:"Сначала послов встречу, как должно. А потом и о дани подумаю — полюдье надобно отменить."},
-    {speaker:"Княгиня Ольга", text:"А теперь — голуби. Вели привязать к лапкам горящий трут и выпустить на Искоростень. Только не промахнись — рядом мирные племена!"}
+    {speaker:"Боярин", text:"Княгиня, беда великая. Князь Игорь на полюдье ходил, дань собрал и поплыл назад. Да жадность его одолела: повернул за второй данью. Люди той земли не стерпели и князя убили.", bg:BG_BOYARIN},
+    {speaker:"Княгиня Ольга", text:"Мужа моего больше не вернуть. Остался Святослав мал ребёнком, а земля без правления. Той земле придётся теперь ответ держать.", bg:BG_OLGA_1},
+    {speaker:"Княгиня Ольга", text:"…", bg:BG_OLGA_1},
+    {speaker:"Княгиня Ольга", text:"Первым посланникам этой земли чести не снесла, вторым гостям тоже. Потом с войском взяла их город, и победа была за мной.", bg:BG_OLGA_2},
+    {speaker:"Княгиня Ольга", text:"А город их главный всё лето не сдавался. Стены крепкие, осада томит. Тогда я обещала дань лёгкую: по три голубя и по три воробья с каждого двора. Люди обрадовались и собрали.", bg:BG_OLGA_2},
+    {speaker:"Княгиня Ольга", text:"К каждой птице воин привяжет трут, завернутый в платочек. Как смеркнется, пустим. Птицы полетят по своим гнёздам: голуби в голубятни, воробьи под стрехи. От них загорится всё разом.", bg:BG_OLGA_2},
+    {speaker:"Княгиня Ольга", text:"Странник, ты память необыкновенную имеешь. Подскажи воинам, куда птиц направить. Ошибёмся, и город останется цел.", bg:BG_OLGA_2}
   ],
   taskType:"angry-birds",
-  taskQuestion:"Запусти голубя с горящим трутом в древлян (красная крыша). Не попади в союзные племена!",
-  result:"Столица древлян Искоростень сожжена голубями с горящим трутом. Месть Ольги свершилась.",
+  taskQuestion:"Запусти голубя с горящим трутом в древлян. Не попади в союзные племена!",
+  result:"По преданию, Ольга попросила у древлян по три голубя и воробья с каждого двора, привязала к их лапкам горящую паклю и выпустила — так был сожжён город Искоростень.",
+  bridgeDialogue:[
+    {speaker:"Княгиня Ольга", text:"Месть свершилась, теперь надо думать о том, чтобы такое не повторялось. Я всякий раз вижу, что дань собирается, как придётся. Приедет князь с дружиной на полюдье, возьмёт, сколько захочет, и уедет. Люди сии терпят, но терпение однажды лопается. Мой муж из-за того и погиб.", bg:BG_OLGA_3},
+    {speaker:"Княгиня Ольга", text:"Надо порядок навести. Где дань собирать, сколько брать и когда. Вот только старые обычаи с новыми перепутать можно. Ты, странник, памятуешь обо всём. Разложи, что было при князе Игоре, а что станет при мне.", bg:BG_OLGA_3}
+  ],
+  task2Type:"shelves",
+  task2Question:"Соотнесите: что было при князе Игоре, а что стало при княгине Ольге?",
+  task2Shelves:[
+    {id:"igor", title:"Полюдье (при Игоре)", desc:"Система сбора дани до реформы Ольги", color:"#e55353"},
+    {id:"olga", title:"Реформа (при Ольге)", desc:"После реформы 945–946 годов", color:"#4caf50"}
+  ],
+  task2Items:[
+    {id:"i1", text:"Князь сам объезжает земли", correctShelf:"igor"},
+    {id:"i2", text:"Размер дани не определён", correctShelf:"igor"},
+    {id:"o1", text:"Люди сами свозят дань в установленные места", correctShelf:"olga"},
+    {id:"o2", text:"Размер дани строго закреплён", correctShelf:"olga"}
+  ],
+  task2Result:"Реформа Ольги упорядочила сбор дани: введены «уроки» (точный размер) и «погосты» (места сбора). Полюдье отменено.",
+  task2ShowAttempts:true,
+  task2ShowReset:true,
   archiveDocs:[
     {title:"Документ. О мести древлянам", text:"После убийства Игоря древляне предложили Ольге выйти замуж за князя Мала. Ольга отомстила: 1) закопала послов в ладье; 2) сожгла знатных мужей в бане; 3) перебила древлян на тризне; 4) осадила Искоростень и сожгла его, привязав горящий трут к голубям и воробьям."},
-    {title:"Справка", text:"После разгрома древлян Ольга установила твёрдый порядок сбора дани, чтобы избежать новых восстаний."}
+    {title:"Документ. Реформа Ольги", text:"Ольга отменила произвольное полюдье и ввела: Уроки — фиксированный размер дани. Погосты — укреплённые пункты для сбора дани и суда."},
+    {title:"Что такое полюдье", text:"Полюдье — ежегодный объезд князем подвластных земель с дружиной для сбора дани. Размер дани не был определён заранее, что часто приводило к злоупотреблениям и конфликтам."}
   ]
 },
 {
@@ -1245,16 +1288,122 @@ function onFarmingSelect(i, v){
    ============================================================ */
 let abState = null;
 let abAnimId = null;
+let abAudioCtx = null;
+
+function getAbAudio(){
+  try {
+    if (!abAudioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      abAudioCtx = new AC();
+    }
+    if (abAudioCtx.state === 'suspended') abAudioCtx.resume();
+    return abAudioCtx;
+  } catch(e){ return null; }
+}
+
+function abSfxLaunch(){
+  const ctx = getAbAudio(); if (!ctx) return;
+  const t0 = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(220, t0);
+  osc.frequency.exponentialRampToValueAtTime(80, t0 + 0.18);
+  g.gain.setValueAtTime(0.18, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + 0.24);
+}
+
+function abSfxWhistle(){
+  const ctx = getAbAudio(); if (!ctx) return;
+  const t0 = ctx.currentTime;
+  const dur = 0.6;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(1500, t0);
+  osc.frequency.exponentialRampToValueAtTime(700, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(0.09, t0 + 0.04);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.02);
+
+  const len = Math.floor(ctx.sampleRate * dur);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) {
+    const t = i / len;
+    d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * t) * 0.5;
+  }
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 0.8;
+  const ng = ctx.createGain(); ng.gain.value = 0.07;
+  src.connect(bp).connect(ng).connect(ctx.destination);
+  src.start(t0);
+}
+
+function abSfxFire(){
+  const ctx = getAbAudio(); if (!ctx) return;
+  const t0 = ctx.currentTime;
+  const dur = 1.8;
+  const len = Math.floor(ctx.sampleRate * dur);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) {
+    const t = i / len;
+    const env = Math.sin(Math.min(1, t * 4) * Math.PI / 2) * Math.pow(1 - t, 0.5);
+    d[i] = (Math.random() * 2 - 1) * env * 0.55;
+  }
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
+  lp.frequency.setValueAtTime(2200, t0);
+  lp.frequency.exponentialRampToValueAtTime(350, t0 + dur);
+  const g = ctx.createGain(); g.gain.value = 0.22;
+  src.connect(lp).connect(g).connect(ctx.destination);
+  src.start(t0);
+
+  for (let i = 0; i < 14; i++) {
+    const tt = t0 + 0.08 + Math.random() * (dur - 0.3);
+    const o = ctx.createOscillator();
+    const cg = ctx.createGain();
+    o.type = 'square';
+    o.frequency.setValueAtTime(90 + Math.random() * 260, tt);
+    cg.gain.setValueAtTime(0.05, tt);
+    cg.gain.exponentialRampToValueAtTime(0.0001, tt + 0.04);
+    o.connect(cg).connect(ctx.destination);
+    o.start(tt); o.stop(tt + 0.05);
+  }
+}
+
+function abSfxThud(){
+  const ctx = getAbAudio(); if (!ctx) return;
+  const t0 = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(170, t0);
+  osc.frequency.exponentialRampToValueAtTime(50, t0 + 0.18);
+  g.gain.setValueAtTime(0.16, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + 0.22);
+}
 
 function renderAngryBirds(task, p){
   return `
     <div class="ab-wrap">
       <div class="ab-canvas-wrap">
-        <canvas id="ab-canvas" width="700" height="420"></canvas>
-        <div class="ab-hud">🕊️ Голуби: <span id="ab-shots">5</span></div>
+        <canvas id="ab-canvas" width="840" height="460"></canvas>
+        <div class="ab-hud">🕊️ Голуби: <span id="ab-shots">5</span>/5 · Попыток: <span id="ab-attempts">0</span></div>
         <div class="ab-msg" id="ab-msg">Потяни голубя на рогатке назад и отпусти!</div>
       </div>
-      <div class="ab-hint">🎯 Целься в красную крышу древлян. Не попади в союзные племена (синяя и зелёная крыши).</div>
+      <div class="ab-hint">🎯 Целься в красную крышу древлян. Не попади в союзные племена — поляне, северяне, радимичи, вятичи.</div>
+      <div class="ab-controls">
+        <button class="btn-secondary" onclick="resetAngryBirds()">↺ Заново</button>
+      </div>
     </div>`;
 }
 
@@ -1266,6 +1415,7 @@ function stopAngryBirds(){
 function resetAngryBirds(){
   const p = playerProgress[currentLevelIndex];
   p.ab = null;
+  stopAngryBirds();
   renderTaskModalContent();
 }
 
@@ -1273,74 +1423,108 @@ function initAngryBirds(){
   stopAngryBirds();
   const canvas = document.getElementById('ab-canvas');
   if (!canvas) return;
+  const wrap = canvas.parentElement;
   const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  const GROUND_Y = 340;
-  const SLING_X = 90, SLING_Y = 260;
+
+  const W = 840, H = 460;
+  const GROUND_Y = 360;
+  const SLING_X = 80, SLING_Y = 285;
   const MAX_PULL = 80;
-  const GRAVITY = 0.35;
-  const VEL_SCALE = 0.18;
+  const GRAVITY = 0.26;
+  const VEL_SCALE = 0.27;
+  const MAX_SHOTS = 5;
+
+  const cssW = Math.max(280, Math.min(900, (wrap && wrap.clientWidth) || W));
+  const scale = cssW / W;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = (H * scale) + 'px';
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(H * scale * dpr);
+  ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
 
   const p = playerProgress[currentLevelIndex];
   const saved = p.ab;
 
-  const DEFAULT_TRIBES = [
-    { x: 280, y: GROUND_Y - 60, w: 80, h: 60, name: 'Поляне', isTarget: false, burning: false, hitTimer: 0, roofColor: '#4a90e2' },
-    { x: 430, y: GROUND_Y - 80, w: 110, h: 80, name: 'Древляне', isTarget: true, burning: false, hitTimer: 0, roofColor: '#e55353' },
-    { x: 590, y: GROUND_Y - 60, w: 80, h: 60, name: 'Северяне', isTarget: false, burning: false, hitTimer: 0, roofColor: '#4caf50' }
+  const TRIBES_DEF = [
+    { id:'polyane',   name:'Поляне',   x:264, w:86, h:72, roofColor:'#4a90e2', isTarget:false },
+    { id:'severyane', name:'Северяне', x:380, w:86, h:72, roofColor:'#4caf50', isTarget:false },
+    { id:'drevlyane', name:'Древляне', x:496, w:86, h:78, roofColor:'#e55353', isTarget:true  },
+    { id:'radimichi', name:'Радимичи', x:612, w:86, h:72, roofColor:'#d98a2b', isTarget:false },
+    { id:'vyatichi',  name:'Вятичи',   x:728, w:86, h:72, roofColor:'#9b59b6', isTarget:false }
   ];
 
   const s = {
     phase: 'aim',
-    shots: saved ? saved.shots : 5,
-    bird: { x: SLING_X, y: SLING_Y, vx: 0, vy: 0, radius: 12, rotation: 0 },
+    shots: saved && typeof saved.shots === 'number' ? saved.shots : MAX_SHOTS,
+    attempts: saved && typeof saved.attempts === 'number' ? saved.attempts : 0,
+    bird: { x: SLING_X, y: SLING_Y, vx: 0, vy: 0, radius: 11, rotation: 0 },
     dragging: false,
     particles: [],
     trail: [],
-    tribes: DEFAULT_TRIBES.map((t, i) => ({
-      ...t,
-      burning: saved && saved.burningFlags ? saved.burningFlags[i] : false
-    })),
-    gameEnded: saved ? saved.gameEnded : false
+    tribes: TRIBES_DEF.map((t, i) => {
+      const wasBurning = saved && saved.burningFlags ? !!saved.burningFlags[i] : false;
+      return {
+        ...t,
+        y: GROUND_Y - t.h,
+        burning: wasBurning,
+        burnProgress: wasBurning ? 1 : 0,
+        hitTimer: 0,
+        shakeSeed: Math.random() * 100
+      };
+    }),
+    gameEnded: saved ? !!saved.gameEnded : false,
+    won: saved ? !!saved.won : false
   };
   abState = s;
 
+  function updateHud(){
+    const sh = document.getElementById('ab-shots');
+    if (sh) sh.textContent = s.shots;
+    const at = document.getElementById('ab-attempts');
+    if (at) at.textContent = s.attempts;
+  }
   function updateMsg(t){ const el = document.getElementById('ab-msg'); if (el) el.textContent = t; }
-  function updateShots(){ const el = document.getElementById('ab-shots'); if (el) el.textContent = s.shots; }
-  updateShots();
-  function saveState(){ p.ab = { shots: s.shots, burningFlags: s.tribes.map(t => t.burning), gameEnded: s.gameEnded }; }
+  function saveState(){
+    p.ab = {
+      shots: s.shots,
+      attempts: s.attempts,
+      burningFlags: s.tribes.map(t => t.burning),
+      gameEnded: s.gameEnded,
+      won: s.won
+    };
+  }
+  updateHud();
 
   if (s.gameEnded) {
-    const targetBurned = s.tribes.find(t => t.isTarget).burning;
-    if (targetBurned) {
-      updateMsg('🔥 Древляне горят! Месть Ольги свершилась!');
-      showFeedback('✅ Верно! Древляне разбиты.', true);
-      if (!p.completed) { p.completed = true; setTimeout(showSuccessLetter, 500); }
+    if (s.won) {
+      updateMsg('🔥 Искоростень сожжён!');
+      showFeedback('✅ По преданию, Ольга попросила у древлян по три голубя и воробья с каждого двора, привязала к их лапкам горящую паклю и выпустила — так был сожжён город Искоростень.', true);
     } else {
-      updateMsg('❌ Голуби кончились.');
-      showFeedback('❌ Голуби кончились. Нажмите «Попробовать снова».', false);
-      const modalInner = document.getElementById('task-modal-inner');
-      const actions = modalInner.querySelector('.task-actions');
-      if (!actions) {
-        const act = document.createElement('div');
-        act.className = 'task-actions';
-        act.innerHTML = '<button class="btn-primary" onclick="resetAngryBirds()">↺ Попробовать снова</button>';
-        modalInner.appendChild(act);
-      }
+      updateMsg('❌ Голуби кончились. Нажмите «Заново».');
+      showFeedback('❌ Голуби кончились. Нажмите «Заново» и попробуйте снова.', false);
     }
+    draw(performance.now());
     return;
   }
 
   function getPos(e){
     const rect = canvas.getBoundingClientRect();
-    const sx = canvas.width / rect.width, sy = canvas.height / rect.height;
     const pt = e.touches ? e.touches[0] : e;
-    return { x: (pt.clientX - rect.left) * sx, y: (pt.clientY - rect.top) * sy };
+    return {
+      x: (pt.clientX - rect.left) * (W / rect.width),
+      y: (pt.clientY - rect.top) * (H / rect.height)
+    };
   }
   function onDown(e){
+    getAbAudio();
     if (s.phase !== 'aim' || s.gameEnded) return;
     const pt = getPos(e);
-    if (Math.hypot(pt.x - s.bird.x, pt.y - s.bird.y) < 45) { s.dragging = true; s.phase = 'drag'; updateMsg('Отпусти, чтобы запустить!'); }
+    if (Math.hypot(pt.x - s.bird.x, pt.y - s.bird.y) < 50) {
+      s.dragging = true;
+      s.phase = 'drag';
+      updateMsg('Отпусти, чтобы запустить!');
+    }
   }
   function onMove(e){
     if (!s.dragging) return;
@@ -1348,13 +1532,27 @@ function initAngryBirds(){
     let dx = pt.x - SLING_X, dy = pt.y - SLING_Y;
     const d = Math.hypot(dx, dy);
     if (d > MAX_PULL) { dx = dx / d * MAX_PULL; dy = dy / d * MAX_PULL; }
-    s.bird.x = SLING_X + dx; s.bird.y = SLING_Y + dy;
+    if (dx > 0) dx = 0;
+    s.bird.x = SLING_X + dx;
+    s.bird.y = SLING_Y + dy;
   }
   function onUp(){
     if (!s.dragging) return;
-    s.dragging = false; s.phase = 'fly';
+    s.dragging = false;
+    if (Math.hypot(s.bird.x - SLING_X, s.bird.y - SLING_Y) < 8) {
+      s.bird.x = SLING_X; s.bird.y = SLING_Y;
+      s.phase = 'aim';
+      updateMsg('Потяни голубя сильнее!');
+      return;
+    }
+    s.phase = 'fly';
     s.bird.vx = (SLING_X - s.bird.x) * VEL_SCALE;
     s.bird.vy = (SLING_Y - s.bird.y) * VEL_SCALE;
+    s.attempts++;
+    updateHud();
+    saveState();
+    abSfxLaunch();
+    setTimeout(abSfxWhistle, 40);
     updateMsg('🕊️ Голубь летит...');
   }
 
@@ -1373,39 +1571,340 @@ function initAngryBirds(){
 
   function endFlight(result){
     if (s.phase !== 'fly') return;
-    s.phase = 'ended';
-    if (result === 'win') { updateMsg('🔥 Древляне горят! Месть Ольги свершилась!'); saveState(); setTimeout(() => finishAngryBirds(true), 1400); }
-    else {
-      setTimeout(() => {
-        s.shots--; updateShots(); saveState();
-        if (s.shots <= 0) finishAngryBirds(false);
-        else {
-          s.bird.x = SLING_X; s.bird.y = SLING_Y;
-          s.bird.vx = 0; s.bird.vy = 0; s.bird.rotation = 0;
-          s.trail = []; s.phase = 'aim';
-          updateMsg('Потяни голубя и отпусти!');
-        }
-      }, 550);
+    if (result === 'win') {
+      s.phase = 'burning';
+      saveState();
+      updateMsg('🔥 Древляне горят! Искоростень пал!');
+      setTimeout(() => finishAngryBirds(true), 1900);
+      return;
     }
+    s.phase = 'ended';
+    const delay = result === 'wrong' ? 900 : 550;
+    setTimeout(() => {
+      s.shots--;
+      updateHud();
+      saveState();
+      if (s.shots <= 0) {
+        finishAngryBirds(false);
+      } else {
+        s.bird.x = SLING_X; s.bird.y = SLING_Y;
+        s.bird.vx = 0; s.bird.vy = 0; s.bird.rotation = 0;
+        s.trail = [];
+        s.phase = 'aim';
+        updateMsg('Потяни голубя на рогатке и отпусти!');
+      }
+    }, delay);
   }
 
   function finishAngryBirds(win){
-    s.gameEnded = true; saveState(); stopAngryBirds();
-    if (win) { p.completed = true; showFeedback('✅ Верно! Древляне разбиты.', true); setTimeout(showSuccessLetter, 500); }
-    else {
-      showFeedback('❌ Голуби кончились. Нажмите «Попробовать снова».', false);
-      const modalInner = document.getElementById('task-modal-inner');
-      const actions = modalInner.querySelector('.task-actions');
-      if (!actions) {
-        const act = document.createElement('div');
-        act.className = 'task-actions';
-        act.innerHTML = '<button class="btn-primary" onclick="resetAngryBirds()">↺ Попробовать снова</button>';
-        modalInner.appendChild(act);
+    s.gameEnded = true;
+    s.won = win;
+    saveState();
+    if (win) {
+      const commentary = 'По преданию, Ольга попросила у древлян по три голубя и воробья с каждого двора, привязала к их лапкам горящую паклю и выпустила — так был сожжён город Искоростень.';
+      updateMsg('🔥 Искоростень сожжён!');
+      showFeedback('✅ ' + commentary, true);
+      if (!p.completed) {
+        p.completed = true;
+        setTimeout(showSuccessLetter, 1000);
       }
+    } else {
+      updateMsg('❌ Голуби кончились. Нажмите «Заново».');
+      showFeedback('❌ Голуби кончились. Нажмите «Заново» и попробуйте снова.', false);
     }
   }
 
-  function update(){
+  function roundRect(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawFlame(x, y, sc, time){
+    const flick = 0.85 + 0.25 * Math.abs(Math.sin(time * 0.012 + x * 0.1));
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 16 * sc);
+    g.addColorStop(0, 'rgba(255,245,170,0.95)');
+    g.addColorStop(0.45, 'rgba(255,150,40,0.7)');
+    g.addColorStop(1, 'rgba(255,60,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, 16 * sc, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,160,30,0.95)';
+    ctx.beginPath();
+    ctx.moveTo(x - 5 * sc, y + 3 * sc);
+    ctx.quadraticCurveTo(x - 6 * sc, y - 7 * sc * flick, x, y - 14 * sc * flick);
+    ctx.quadraticCurveTo(x + 6 * sc, y - 7 * sc * flick, x + 5 * sc, y + 3 * sc);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,240,160,0.98)';
+    ctx.beginPath();
+    ctx.moveTo(x - 2.5 * sc, y + 2 * sc);
+    ctx.quadraticCurveTo(x - 2.5 * sc, y - 3 * sc * flick, x, y - 8 * sc * flick);
+    ctx.quadraticCurveTo(x + 2.5 * sc, y - 3 * sc * flick, x + 2.5 * sc, y + 2 * sc);
+    ctx.closePath(); ctx.fill();
+  }
+
+  function drawPigeon(b, time){
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(b.rotation || 0);
+    const r = b.radius;
+
+    ctx.fillStyle = '#e6e6dc';
+    ctx.beginPath();
+    ctx.moveTo(-r - 2, -2);
+    ctx.lineTo(-r - 12, -7);
+    ctx.lineTo(-r - 10, 2);
+    ctx.lineTo(-r - 12, 7);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = '#f7f7f0';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r + 3, r, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#dcdcd2';
+    ctx.beginPath();
+    ctx.ellipse(-3, -3, r * 0.65, r * 0.42, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#f7f7f0';
+    ctx.beginPath();
+    ctx.arc(10, -4, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#f5a623';
+    ctx.beginPath();
+    ctx.moveTo(15, -5);
+    ctx.lineTo(23, -3);
+    ctx.lineTo(15, -1);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = '#1a0e06';
+    ctx.beginPath();
+    ctx.arc(12, -6, 1.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = '#c98a3a';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-4, r - 1);
+    ctx.lineTo(-7, r + 7);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#5a3a1e';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(-7, r + 7);
+    ctx.lineTo(-13, r + 12);
+    ctx.stroke();
+
+    drawFlame(-14, r + 9, 0.8, time);
+
+    ctx.restore();
+  }
+
+  function drawTribe(t, time){
+    if (t.burnProgress >= 1) return;
+    const alpha = Math.max(0, 1 - t.burnProgress);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    const shake = t.hitTimer > 0 ? Math.sin(t.hitTimer * 1.4) * 3 : 0;
+    const x = t.x + shake;
+    const y = t.y;
+    const w = t.w, h = t.h;
+
+    if (t.burning) {
+      const gx = x + w / 2, gy = y + h / 2;
+      const glow = ctx.createRadialGradient(gx, gy, 8, gx, gy, w * 1.5);
+      glow.addColorStop(0, 'rgba(255,160,50,0.55)');
+      glow.addColorStop(1, 'rgba(255,80,0,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(gx, gy, w * 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    const flash = t.hitTimer > 0 && Math.floor(t.hitTimer / 5) % 2 === 0;
+
+    ctx.fillStyle = flash ? '#e55353' : '#6b4423';
+    ctx.fillRect(x, y + h * 0.42, w, h * 0.58);
+    ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+    ctx.lineWidth = 1.5;
+    for (let i = 1; i < 4; i++) {
+      const px = x + (w / 4) * i;
+      ctx.beginPath(); ctx.moveTo(px, y + h * 0.44); ctx.lineTo(px, y + h); ctx.stroke();
+    }
+
+    ctx.fillStyle = flash ? '#ffaaaa' : t.roofColor;
+    ctx.beginPath();
+    ctx.moveTo(x - 9, y + h * 0.46);
+    ctx.lineTo(x + w / 2, y);
+    ctx.lineTo(x + w + 9, y + h * 0.46);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#3a2418';
+    ctx.beginPath();
+    ctx.moveTo(x + w / 2 - 10, y + h);
+    ctx.lineTo(x + w / 2 - 10, y + h * 0.74);
+    ctx.quadraticCurveTo(x + w / 2, y + h * 0.60, x + w / 2 + 10, y + h * 0.74);
+    ctx.lineTo(x + w / 2 + 10, y + h);
+    ctx.closePath(); ctx.fill();
+
+    const winY = y + h * 0.60;
+    ctx.fillStyle = t.burning ? '#ffdd44' : '#f5c842';
+    ctx.fillRect(x + 12, winY, 10, 10);
+    ctx.fillRect(x + w - 22, winY, 10, 10);
+    ctx.strokeStyle = '#6b4423'; ctx.lineWidth = 1.5;
+    for (const wx of [x + 12, x + w - 22]) {
+      ctx.beginPath(); ctx.moveTo(wx + 5, winY); ctx.lineTo(wx + 5, winY + 10); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(wx, winY + 5); ctx.lineTo(wx + 10, winY + 5); ctx.stroke();
+    }
+
+    const name = t.name;
+    ctx.font = 'bold 20px Georgia, serif';
+    const tw = ctx.measureText(name).width;
+    const pw = tw + 24, ph = 30;
+    const px = x + w / 2 - pw / 2;
+    const py = y - 48;
+    roundRect(px, py, pw, ph, 8);
+    ctx.fillStyle = '#f4ebd8';
+    ctx.strokeStyle = t.isTarget ? '#b83a3a' : '#8c6239';
+    ctx.lineWidth = 2.5;
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#3d2e1e';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(name, x + w / 2, py + ph / 2 + 1);
+
+    if (t.isTarget && !t.burning) {
+      const pulse = 0.5 + 0.5 * Math.sin(time * 0.006);
+      ctx.fillStyle = `rgba(229, 83, 83, ${0.55 + 0.45 * pulse})`;
+      ctx.font = 'bold 15px Georgia, serif';
+      ctx.fillText('🔥 ЦЕЛЬ', x + w / 2, py - 12);
+    }
+
+    if (t.burning) {
+      for (let i = 0; i < 3; i++) {
+        const fx = x + w * (0.2 + 0.3 * i) + Math.sin(time * 0.01 + i) * 3;
+        const fy = y + h * 0.18 - 4 + Math.sin(time * 0.013 + i * 2) * 3;
+        drawFlame(fx, fy, 0.7 + 0.15 * Math.sin(time * 0.008 + i), time);
+      }
+      drawFlame(x + w / 2, y + h * 0.5, 0.9, time);
+    }
+
+    ctx.restore();
+  }
+
+  function drawBackground(time){
+    const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+    sky.addColorStop(0, '#16264d');
+    sky.addColorStop(0.55, '#4a3a6b');
+    sky.addColorStop(1, '#d97a4a');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, GROUND_Y);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    const stars = [[60,40],[140,70],[220,30],[320,60],[420,25],[520,55],[610,35],[700,65],[780,40]];
+    for (const [sx, sy] of stars) {
+      const tw = 0.4 + 0.6 * Math.abs(Math.sin(time * 0.002 + sx));
+      ctx.globalAlpha = tw * 0.6;
+      ctx.beginPath(); ctx.arc(sx, sy, 1.6, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    const sunX = 700, sunY = 300;
+    const sunG = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 170);
+    sunG.addColorStop(0, 'rgba(255,210,130,0.95)');
+    sunG.addColorStop(0.35, 'rgba(255,150,80,0.55)');
+    sunG.addColorStop(1, 'rgba(255,90,50,0)');
+    ctx.fillStyle = sunG;
+    ctx.beginPath(); ctx.arc(sunX, sunY, 170, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,225,160,0.9)';
+    ctx.beginPath(); ctx.arc(sunX, sunY, 34, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#243a2a';
+    for (let x = -20; x < W + 40; x += 42) {
+      const bh = 30 + ((x * 7) % 22);
+      ctx.beginPath();
+      ctx.moveTo(x, GROUND_Y - 38);
+      ctx.lineTo(x + 20, GROUND_Y - 38 - bh);
+      ctx.lineTo(x + 40, GROUND_Y - 38);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.fillRect(0, GROUND_Y - 40, W, 40);
+
+    ctx.fillStyle = '#2e4a2a';
+    ctx.beginPath();
+    ctx.moveTo(0, GROUND_Y);
+    ctx.quadraticCurveTo(160, 280, 330, 335);
+    ctx.quadraticCurveTo(500, 290, 660, 335);
+    ctx.quadraticCurveTo(780, 305, W, 335);
+    ctx.lineTo(W, GROUND_Y);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = '#3a5a33';
+    ctx.beginPath();
+    ctx.moveTo(0, GROUND_Y);
+    ctx.quadraticCurveTo(220, 330, 430, 352);
+    ctx.quadraticCurveTo(650, 325, W, 352);
+    ctx.lineTo(W, GROUND_Y);
+    ctx.closePath(); ctx.fill();
+
+    const gg = ctx.createLinearGradient(0, GROUND_Y, 0, H);
+    gg.addColorStop(0, '#4a6e2e');
+    gg.addColorStop(1, '#20301a');
+    ctx.fillStyle = gg;
+    ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+
+    ctx.strokeStyle = 'rgba(120,170,90,0.55)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 40; i++) {
+      const gx = (i * 97 + 23) % W;
+      const gy = GROUND_Y + 6 + (i * 53) % 40;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy);
+      ctx.lineTo(gx - 3, gy - 7);
+      ctx.moveTo(gx, gy);
+      ctx.lineTo(gx + 2, gy - 8);
+      ctx.moveTo(gx, gy);
+      ctx.lineTo(gx + 6, gy - 5);
+      ctx.stroke();
+    }
+  }
+
+  function drawSlingshot(time){
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#6b4423';
+    ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(SLING_X + 14, GROUND_Y); ctx.lineTo(SLING_X + 8, SLING_Y - 26); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(SLING_X - 14, GROUND_Y); ctx.lineTo(SLING_X - 8, SLING_Y - 26); ctx.stroke();
+    ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(SLING_X - 8, SLING_Y - 26); ctx.lineTo(SLING_X + 8, SLING_Y - 26); ctx.stroke();
+
+    const b = s.bird;
+    if (b && (s.phase === 'aim' || s.phase === 'drag')) {
+      ctx.strokeStyle = '#3a2418';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(SLING_X - 8, SLING_Y - 26);
+      ctx.lineTo(b.x, b.y);
+      ctx.lineTo(SLING_X + 8, SLING_Y - 26);
+      ctx.stroke();
+      ctx.fillStyle = '#3a2418';
+      ctx.beginPath();
+      ctx.ellipse(b.x, b.y, 6, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function update(time){
     if (s.phase === 'fly') {
       const b = s.bird;
       b.x += b.vx; b.y += b.vy; b.vy += GRAVITY;
@@ -1413,152 +1912,144 @@ function initAngryBirds(){
       b.rotation = Math.max(-Math.PI / 4, Math.min(Math.PI / 4, ang));
       s.trail.push({ x: b.x, y: b.y, life: 35 });
       if (s.trail.length > 50) s.trail.shift();
+
+      if (Math.random() < 0.4 && s.particles.length < 220) {
+        s.particles.push({
+          x: b.x - 6, y: b.y + 6,
+          vx: (Math.random() - 0.5) * 1.2 - b.vx * 0.05,
+          vy: (Math.random() - 0.5) * 1.2 - b.vy * 0.05,
+          life: 18 + Math.random() * 14, maxLife: 32,
+          size: 2 + Math.random() * 2.5, type: 'fire'
+        });
+      }
+
       for (const t of s.tribes) {
+        if (t.burning && t.burnProgress >= 1) continue;
         if (circleRect(b.x, b.y, b.radius, t.x, t.y, t.w, t.h)) {
-          if (t.isTarget && !t.burning) { t.burning = true; endFlight('win'); }
-          else if (!t.isTarget) {
-            t.hitTimer = 35;
-            const cx = Math.max(t.x, Math.min(b.x, t.x + t.w));
-            const cy = Math.max(t.y, Math.min(b.y, t.y + t.h));
-            const dx = b.x - cx, dy = b.y - cy;
-            const d = Math.hypot(dx, dy) || 1;
-            const nx = dx / d, ny = dy / d;
-            b.x = cx + nx * (b.radius + 1);
-            b.y = cy + ny * (b.radius + 1);
-            const dot = b.vx * nx + b.vy * ny;
-            if (dot < 0) { b.vx -= 2 * dot * nx * 0.6; b.vy -= 2 * dot * ny * 0.6; }
-            updateMsg(`❌ Это ${t.name}, а не древляне!`);
+          if (t.isTarget) {
+            if (!t.burning) {
+              t.burning = true;
+              t.burnProgress = 0;
+              abSfxFire();
+              endFlight('win');
+            }
+          } else {
+            t.hitTimer = 40;
+            abSfxThud();
+            updateMsg('❌ Это ' + t.name + ', а не древляне! Вспомни, кого Ольга сожгла голубями.');
+            endFlight('wrong');
           }
           break;
         }
       }
-      if (b.y + b.radius >= GROUND_Y) {
-        b.y = GROUND_Y - b.radius;
-        if (Math.abs(b.vy) < 2 && Math.abs(b.vx) < 1.2) endFlight('miss');
-        b.vy *= -0.35; b.vx *= 0.8;
+
+      if (s.phase === 'fly') {
+        if (b.y + b.radius >= GROUND_Y) {
+          b.y = GROUND_Y - b.radius;
+          if (Math.abs(b.vy) < 2.2 && Math.abs(b.vx) < 1.5) endFlight('miss');
+          b.vy *= -0.32; b.vx *= 0.78;
+        }
+        if (b.x > W + 80 || b.x < -80 || b.y > H + 120) endFlight('miss');
       }
-      if (b.x > W + 100 || b.x < -100 || b.y > H + 150) endFlight('miss');
     }
+
     for (let i = s.particles.length - 1; i >= 0; i--) {
       const pt = s.particles[i];
-      pt.x += pt.vx; pt.y += pt.vy; pt.vy -= 0.05; pt.life--;
+      pt.x += pt.vx; pt.y += pt.vy;
+      if (pt.type === 'smoke') { pt.vy -= 0.02; pt.size += 0.08; }
+      else { pt.vy -= 0.06; }
+      pt.life--;
       if (pt.life <= 0) s.particles.splice(i, 1);
     }
+
     for (const t of s.tribes) {
-      if (t.burning && s.particles.length < 200) {
-        for (let i = 0; i < 2; i++) {
-          s.particles.push({
-            x: t.x + Math.random() * t.w,
-            y: t.y + t.h * 0.3 + Math.random() * t.h * 0.5,
-            vx: (Math.random() - 0.5) * 2, vy: -1 - Math.random() * 3,
-            life: 40 + Math.random() * 30, maxLife: 70, size: 4 + Math.random() * 6
-          });
+      if (t.burning && t.burnProgress < 1) {
+        t.burnProgress = Math.min(1, t.burnProgress + 0.0105);
+        if (s.particles.length < 240) {
+          for (let i = 0; i < 2; i++) {
+            s.particles.push({
+              x: t.x + Math.random() * t.w,
+              y: t.y + t.h * (0.15 + Math.random() * 0.7),
+              vx: (Math.random() - 0.5) * 2.2,
+              vy: -1 - Math.random() * 3,
+              life: 30 + Math.random() * 25, maxLife: 55,
+              size: 4 + Math.random() * 6, type: 'fire'
+            });
+          }
+          if (Math.random() < 0.5) {
+            s.particles.push({
+              x: t.x + Math.random() * t.w,
+              y: t.y + t.h * (0.1 + Math.random() * 0.5),
+              vx: (Math.random() - 0.5) * 1.4,
+              vy: -0.7 - Math.random() * 1.4,
+              life: 55 + Math.random() * 40, maxLife: 95,
+              size: 7 + Math.random() * 9, type: 'smoke'
+            });
+          }
         }
       }
       if (t.hitTimer > 0) t.hitTimer--;
     }
+
     for (let i = s.trail.length - 1; i >= 0; i--) {
       s.trail[i].life--;
       if (s.trail[i].life <= 0) s.trail.splice(i, 1);
     }
   }
 
-  function draw(){
-    const sg = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-    sg.addColorStop(0, '#1a3a6b'); sg.addColorStop(1, '#8fb8d8');
-    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, GROUND_Y);
-    ctx.fillStyle = 'rgba(255, 220, 120, 0.5)'; ctx.beginPath(); ctx.arc(600, 80, 50, 0, Math.PI * 2); ctx.fill();
-    const gg = ctx.createLinearGradient(0, GROUND_Y, 0, H);
-    gg.addColorStop(0, '#5a8a3a'); gg.addColorStop(1, '#2a4518');
-    ctx.fillStyle = gg; ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
-    for (const t of s.tribes) {
-      if (t.burning) {
-        const glow = ctx.createRadialGradient(t.x + t.w / 2, t.y + t.h / 2, 15, t.x + t.w / 2, t.y + t.h / 2, t.w * 1.3);
-        glow.addColorStop(0, 'rgba(255, 150, 40, 0.65)'); glow.addColorStop(1, 'rgba(255, 100, 0, 0)');
-        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(t.x + t.w / 2, t.y + t.h / 2, t.w * 1.3, 0, Math.PI * 2); ctx.fill();
-      }
-      const flash = t.hitTimer > 0 && Math.floor(t.hitTimer / 5) % 2 === 0;
-      ctx.fillStyle = flash ? '#e55353' : '#6b4423';
-      ctx.fillRect(t.x, t.y + t.h * 0.4, t.w, t.h * 0.6);
-      ctx.fillStyle = flash ? '#ffaaaa' : t.roofColor;
-      ctx.beginPath();
-      ctx.moveTo(t.x - 8, t.y + t.h * 0.45); ctx.lineTo(t.x + t.w / 2, t.y); ctx.lineTo(t.x + t.w + 8, t.y + t.h * 0.45);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#2a1a0e';
-      ctx.beginPath();
-      ctx.moveTo(t.x + t.w / 2 - 7, t.y + t.h);
-      ctx.lineTo(t.x + t.w / 2 - 7, t.y + t.h * 0.72);
-      ctx.quadraticCurveTo(t.x + t.w / 2, t.y + t.h * 0.58, t.x + t.w / 2 + 7, t.y + t.h * 0.72);
-      ctx.lineTo(t.x + t.w / 2 + 7, t.y + t.h); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = t.burning ? '#ffdd44' : '#f5c842';
-      ctx.fillRect(t.x + 10, t.y + t.h * 0.62, 8, 8);
-      ctx.fillRect(t.x + t.w - 18, t.y + t.h * 0.62, 8, 8);
-      ctx.fillStyle = t.isTarget ? '#ffddaa' : '#e8eaed';
-      ctx.font = 'bold 12px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 5;
-      ctx.fillText(t.name, t.x + t.w / 2, t.y - 12); ctx.shadowBlur = 0;
-      if (t.isTarget && !t.burning) {
-        ctx.fillStyle = 'rgba(229, 83, 83, 0.95)'; ctx.font = 'bold 10px Georgia, serif';
-        ctx.fillText('🎯 ЦЕЛЬ', t.x + t.w / 2, t.y - 27);
-      }
-    }
+  function draw(time){
+    drawBackground(time);
+    for (const t of s.tribes) drawTribe(t, time);
+
     for (const tr of s.trail) {
-      const alpha = tr.life / 35;
-      ctx.fillStyle = `rgba(212, 163, 89, ${alpha * 0.55})`;
-      ctx.beginPath(); ctx.arc(tr.x, tr.y, 2 * alpha + 0.5, 0, Math.PI * 2); ctx.fill();
+      const a = tr.life / 35;
+      ctx.fillStyle = `rgba(255, 210, 130, ${a * 0.5})`;
+      ctx.beginPath(); ctx.arc(tr.x, tr.y, 2.4 * a + 0.6, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = '#6b4423'; ctx.lineWidth = 7;
-    ctx.beginPath(); ctx.moveTo(SLING_X + 10, GROUND_Y); ctx.lineTo(SLING_X + 6, SLING_Y - 18); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(SLING_X - 10, GROUND_Y); ctx.lineTo(SLING_X - 6, SLING_Y - 18); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(SLING_X - 6, SLING_Y - 18); ctx.lineTo(SLING_X + 6, SLING_Y - 18); ctx.stroke();
-    if (s.bird && (s.phase === 'aim' || s.phase === 'drag')) {
-      ctx.strokeStyle = '#3a2418'; ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(SLING_X - 6, SLING_Y - 18); ctx.lineTo(s.bird.x, s.bird.y); ctx.lineTo(SLING_X + 6, SLING_Y - 18);
-      ctx.stroke();
-    }
-    const b = s.bird;
-    if (b) {
-      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rotation || 0);
-      ctx.fillStyle = '#f7f7f0'; ctx.beginPath(); ctx.ellipse(0, 0, b.radius + 3, b.radius, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#dcdcd2'; ctx.beginPath(); ctx.ellipse(-3, -3, b.radius * 0.6, b.radius * 0.4, -0.35, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(-b.radius - 3, -2); ctx.lineTo(-b.radius - 11, -6); ctx.lineTo(-b.radius - 9, 3);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#f7f7f0'; ctx.beginPath(); ctx.arc(10, -3, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f5a623';
-      ctx.beginPath(); ctx.moveTo(15, -4); ctx.lineTo(22, -2); ctx.lineTo(15, 0); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#1a0e06'; ctx.beginPath(); ctx.arc(12, -5, 1.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#3a2418'; ctx.fillRect(-12, -10, 2.5, 7);
-      const fl = ctx.createRadialGradient(-11, -14, 0, -11, -14, 7);
-      fl.addColorStop(0, 'rgba(255, 240, 150, 1)'); fl.addColorStop(0.5, 'rgba(255, 130, 0, 0.9)'); fl.addColorStop(1, 'rgba(255, 60, 0, 0)');
-      ctx.fillStyle = fl; ctx.beginPath(); ctx.arc(-11, -14, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    }
+
+    drawSlingshot(time);
+    if (s.bird) drawPigeon(s.bird, time);
+
     for (const pt of s.particles) {
       const a = Math.max(0, pt.life / pt.maxLife);
-      const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.size);
-      g.addColorStop(0, `rgba(255, 255, 200, ${a * 0.95})`);
-      g.addColorStop(0.5, `rgba(255, 150, 0, ${a * 0.85})`);
-      g.addColorStop(1, `rgba(255, 50, 0, 0)`);
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+      if (pt.type === 'smoke') {
+        const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.size);
+        g.addColorStop(0, `rgba(90,90,95,${a * 0.55})`);
+        g.addColorStop(1, `rgba(60,60,65,0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+      } else {
+        const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.size);
+        g.addColorStop(0, `rgba(255,255,200,${a * 0.95})`);
+        g.addColorStop(0.45, `rgba(255,150,0,${a * 0.85})`);
+        g.addColorStop(1, `rgba(255,50,0,0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+      }
     }
+
     if (s.phase === 'drag') {
+      const b = s.bird;
       let vx = (SLING_X - b.x) * VEL_SCALE, vy = (SLING_Y - b.y) * VEL_SCALE;
       let px = b.x, py = b.y;
-      ctx.fillStyle = 'rgba(212, 163, 89, 0.75)';
-      for (let i = 0; i < 80; i++) {
+      ctx.fillStyle = 'rgba(255, 230, 150, 0.8)';
+      for (let i = 0; i < 90; i++) {
         px += vx; py += vy; vy += GRAVITY;
-        if (py > GROUND_Y || px < 0 || px > W) break;
-        if (i % 2 === 0) { ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill(); }
+        if (py > GROUND_Y || px > W || px < 0) break;
+        if (i % 3 === 0) {
+          ctx.beginPath();
+          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     }
   }
 
   function loop(){
     if (!abState) return;
-    update(); draw();
+    const time = performance.now();
+    update(time);
+    draw(time);
     abAnimId = requestAnimationFrame(loop);
   }
   loop();
