@@ -4,13 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Хроноархив: Дохристианская Русь</title>
-<!-- Предзагрузка первого фона VK — браузер начнёт качать его ещё до JS -->
 <link rel="preload" as="image" href="https://sun9-38.vkuserphoto.ru/s/v1/ig2/EkGS6FvwcPRIHhSA58gXI8MC3Fi1DL4VATd_eltqFigfNMoEjyMVTwlk9ROdSrQUloOdZbRDqK04bt0jer8NH-9O.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=SA1z6XKXvg9L2PcQ8It_eHxO6-qRXYYvGLhm0azXrO4&cs=2560x0">
 <style>
-/* ============================================================
-   СТИЛИ
-   Меняйте цвета в :root, размеры — прямо в селекторах
-   ============================================================ */
 :root{--gold:#d4a359;--bg-panel:#1c1f29;--bg-parchment:#f4ebd8;--border:#3a3f50;--blue:#4a90e2;--red:#e55353;--green:#4caf50}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
@@ -24,11 +19,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 /* GAME */
 #game{display:none;position:relative;width:100vw;height:100vh;overflow:hidden}
 .vn-scene{position:absolute;inset:0;overflow:hidden;background:#14161d}
-/* transition сокращён до 0.25s — быстрая смена фона при переходе реплик */
 .vn-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .25s ease;z-index:0}
 .vn-bg.visible{opacity:1}
 .vn-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.88) 100%);pointer-events:none;z-index:1}
-/* Персонаж скрыт — фигурка не показывается */
 .vn-char{display:none !important}
 
 /* HUD */
@@ -36,7 +29,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .hud-logo{color:var(--gold);font-weight:bold;font-size:1.05rem;letter-spacing:1px}
 .hud-info{display:flex;gap:18px;color:#cfd4df;font-size:.9rem}
 .hud-info b{color:var(--gold)}
-.panel-toggle{position:fixed;top:60px;right:24px;z-index:25;background:var(--gold);color:#12141a;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:.92rem;box-shadow:0 4px 14px rgba(0,0,0,.55);transition:all .2s}
+.panel-toggle{position:fixed;top:60px;right:24px;z-index:45;background:var(--gold);color:#12141a;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:.92rem;box-shadow:0 4px 14px rgba(0,0,0,.55);transition:all .2s}
 .panel-toggle:hover{background:#e5b567;transform:translateY(-1px)}
 
 /* Диалог */
@@ -53,7 +46,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .vn-skip:hover{color:var(--gold)}
 
 /* Панель */
-.side-panel{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:rgba(18,20,28,.97);border-left:2px solid var(--gold);z-index:30;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.9,.3,1);box-shadow:-14px 0 40px rgba(0,0,0,.75);backdrop-filter:blur(10px)}
+.side-panel{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:rgba(18,20,28,.97);border-left:2px solid var(--gold);z-index:50;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.9,.3,1);box-shadow:-14px 0 40px rgba(0,0,0,.75);backdrop-filter:blur(10px)}
 .side-panel.open{transform:translateX(0)}
 .panel-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
 .panel-header h3{color:var(--gold);font-size:1.1rem}
@@ -82,7 +75,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#e8eaed}
 .task-modal-inner{background:var(--bg-panel);border:2px solid var(--gold);border-radius:14px;padding:26px 32px;max-width:820px;width:92%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.85);transform:translateY(30px) scale(.95);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
 .task-modal.show .task-modal-inner{transform:translateY(0) scale(1)}
 .task-modal.wide .task-modal-inner{max-width:860px}
-.task-header{color:var(--gold);font-size:1.15rem;font-weight:bold;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px}
+.task-header{color:var(--gold);font-size:1.15rem;font-weight:bold;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.task-header > span{flex:1;line-height:1.4}
+.task-close{background:transparent;border:1px solid var(--gold);color:var(--gold);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:1.1rem;flex-shrink:0;line-height:1;padding:0;transition:all .2s}
+.task-close:hover{background:rgba(212,163,89,.15);transform:scale(1.06)}
 .task-question{color:#fff;margin-bottom:16px;line-height:1.55;font-size:1.05rem}
 .options-grid{display:grid;gap:10px}
 .option-btn{background:#2d3140;color:#e8eaed;border:1px solid #454b63;padding:14px 18px;border-radius:8px;text-align:left;font-size:1rem;cursor:pointer;line-height:1.5;transition:all .15s}
@@ -102,7 +98,7 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 .btn-secondary{background:transparent;color:var(--blue);border:1px solid var(--blue);padding:10px 18px;border-radius:8px;cursor:pointer;transition:all .2s}
 .btn-secondary:hover{background:rgba(74,144,226,.15)}
 
-/* ===== SHELVES (полки) ===== */
+/* ===== SHELVES ===== */
 .shelves-hint{color:#a0a6b5;font-size:.85rem;margin-bottom:12px;line-height:1.45}
 .shelves-wrap{display:flex;flex-direction:column;gap:18px}
 .shelves-pool{background:rgba(0,0,0,.35);border:2px dashed #454b63;border-radius:10px;padding:14px;transition:all .2s;cursor:pointer}
@@ -124,18 +120,15 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 .shelf-item.dragging{opacity:.45}
 .shelf-item svg{width:44px;height:44px;flex-shrink:0}
 .shelf-item .shelf-item-text{flex:1;color:#e8eaed}
-.shelf-item-img{width:44px;height:44px;object-fit:cover;border-radius:4px;flex-shrink:0;background:#1c1f29}
-
-/* ===== FARMING ===== */
-.farm-grid{display:grid;gap:14px}
-.farm-card{background:rgba(0,0,0,.28);border:1px solid #454b63;border-radius:10px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
-@media(max-width:600px){.farm-card{grid-template-columns:1fr}}
-.farm-img{background:#1c1f29;border-radius:8px;padding:8px;display:flex;justify-content:center}
-.farm-img svg{width:200px;height:130px}
-.farm-info{display:flex;flex-direction:column;gap:8px}
-.farm-desc{color:#cfd4df;font-size:.93rem;line-height:1.5}
-.farm-card.correct{border-color:var(--green)}
-.farm-card.wrong{border-color:var(--red)}
+/* Фото бога вместо SVG — увеличено для наглядности */
+.shelf-item-img{
+  width:72px;height:72px;object-fit:cover;object-position:center top;
+  border-radius:6px;flex-shrink:0;background:#1c1f29;
+  border:1px solid #8c6239;box-shadow:0 2px 6px rgba(0,0,0,.5);
+  transition:transform .2s;
+}
+.shelf-item:hover .shelf-item-img{transform:scale(1.06)}
+span.shelf-item-img{display:flex;align-items:center;justify-content:center}
 
 /* ===== ANGRY BIRDS ===== */
 .ab-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -159,7 +152,7 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 .map-hint{color:#a0a6b5;font-size:.85rem;margin-bottom:10px;line-height:1.45}
 .map-actions{display:flex;justify-content:space-between;margin-top:12px;gap:10px}
 
-/* ===== FARM (image cards) ===== */
+/* ===== image blanks ===== */
 .img-blank-wrap{background:#1c1f29;border:1px solid #454b63;border-radius:8px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
 @media(max-width:600px){.img-blank-wrap{grid-template-columns:1fr}}
 .img-blank-svg{display:flex;justify-content:center;background:#252834;border-radius:6px;padding:8px}
@@ -168,7 +161,7 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 .img-blank-desc{color:#cfd4df;font-size:.9rem;line-height:1.4}
 
 /* Грамота */
-.success-letter{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.92);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .5s}
+.success-letter{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.92);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .5s}
 .success-letter.show{opacity:1;pointer-events:auto}
 .success-letter-inner{background:linear-gradient(135deg,#f4e5c8,#e8d5a8);border:3px solid #8c6239;border-radius:10px;padding:34px 42px;max-width:560px;width:90%;text-align:center;color:#2c241b;font-family:Georgia,serif;box-shadow:0 24px 70px rgba(0,0,0,.85);transform:translateY(30px) scale(.92);transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
 .success-letter.show .success-letter-inner{transform:translateY(0) scale(1)}
@@ -220,7 +213,8 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
   .hud-info{display:none}
   .task-modal-inner{padding:18px}
   .shelf-item svg{width:36px;height:36px}
-  .farm-img svg,.img-blank-svg svg{width:140px;height:100px}
+  .shelf-item-img{width:56px;height:56px}
+  .img-blank-svg svg{width:140px;height:100px}
 }
 </style>
 </head>
@@ -280,10 +274,8 @@ select.inline-select{background:#383d50;color:var(--gold);border:1px solid var(-
 
 <script>
 /* ============================================================
-   РАЗДЕЛ 1. ДАННЫЕ — РЕДАКТИРУЙТЕ ЗДЕСЬ
+   РАЗДЕЛ 1. ДАННЫЕ
    ============================================================ */
-
-/* ===== Текст интро ===== */
 const INTRO_TEXT =
 `Вы — историк из 2147 года.
 
@@ -297,19 +289,7 @@ const INTRO_TEXT =
 
 Удачи, Хранитель Времени.`;
 
-/* ===== Иконки богов (SVG) ===== */
-const GOD_ICONS = {
-  perun: `<svg viewBox="0 0 100 100"><path d="M18,38 Q18,18 38,18 Q44,6 58,12 Q74,6 80,22 Q94,28 88,42 Q88,52 74,52 L26,52 Q10,52 18,38 Z" fill="#8c6239"/><path d="M54,48 L42,72 L52,72 L46,96 L66,64 L56,64 L64,48 Z" fill="#f5d442"/></svg>`,
-  stribog: `<svg viewBox="0 0 100 100"><path d="M12,28 Q32,16 52,28 Q72,40 90,28" stroke="#d4a359" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M12,50 Q32,38 52,50 Q72,62 90,50" stroke="#d4a359" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M12,72 Q32,60 52,72 Q72,84 90,72" stroke="#d4a359" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
-  dazhbog: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="24" fill="#f5d442"/><g stroke="#f5d442" stroke-width="6" stroke-linecap="round"><line x1="50" y1="4" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="96"/><line x1="4" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="96" y2="50"/></g></svg>`,
-  veles: `<svg viewBox="0 0 100 100"><path d="M22,42 Q8,18 26,8 Q32,24 38,36 Z" fill="#d4a359"/><path d="M78,42 Q92,18 74,8 Q68,24 62,36 Z" fill="#d4a359"/><path d="M30,36 Q50,28 70,36 L76,62 Q76,82 50,88 Q24,82 24,62 Z" fill="#d4a359"/><circle cx="40" cy="56" r="3" fill="#1a0e06"/><circle cx="60" cy="56" r="3" fill="#1a0e06"/></svg>`,
-  mokosh: `<svg viewBox="0 0 100 100"><path d="M30,42 Q30,14 50,12 Q70,14 70,42 Q66,30 50,26 Q34,30 30,42 Z" fill="#8c6239"/><circle cx="50" cy="34" r="14" fill="#d4a359"/><path d="M34,48 Q30,84 24,96 L76,96 Q70,84 66,48 Z" fill="#d4a359"/></svg>`
-};
-
-/* ===== УРОВНИ ===== */
 const levels = [
-
-/* ---------- УРОВЕНЬ 1: Пантеон богов (полки) ---------- */
 {
   id:1, year:"До IX века", title:"Уровень 1. Верования восточных славян",
   dialogue:[
@@ -334,11 +314,21 @@ const levels = [
     {id:"mokosh",  title:"Мокошь",   desc:"Богиня земли, вод и плодородия; покровительница домашних работ", color:"#b83a3a", correct:"idol-mokosh"}
   ],
   items:[
-    {id:"idol-dazhbog", svg:GOD_ICONS.dazhbog, correctShelf:"dazhbog"},
-    {id:"idol-mokosh",  svg:GOD_ICONS.mokosh,  correctShelf:"mokosh"},
-    {id:"idol-stribog", svg:GOD_ICONS.stribog, correctShelf:"stribog"},
-    {id:"idol-veles",   svg:GOD_ICONS.veles,   correctShelf:"veles"},
-    {id:"idol-perun",   svg:GOD_ICONS.perun,   correctShelf:"perun"}
+    {id:"idol-dazhbog",
+     image:"https://sun9-54.vkuserphoto.ru/s/v1/ig2/0eSbkH9UTPMQ35i8YGRY13rNw5MIM9FEyfvehQh593KtjAAz2DMuqs5ufbrqEcqO4AKMdKnLU2URwjhjDlTcubi5.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=pHSeYQN2bSt5eEnTp5pPHmP6mZwY_J_Ifdmd9DeU9HQ&cs=1728x0",
+     correctShelf:"dazhbog"},
+    {id:"idol-mokosh",
+     image:"https://sun9-7.vkuserphoto.ru/s/v1/ig2/6GymUuFnzO-SlAVjzJfEf9fK9cDWW75Mw8I4tlA8g6FaKJFKQZYVotlANOo5Y0jiaT2VO-JffWaC9kmyW_66AfMs.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=SXNrJMCeBPeww3AFp359_4EwHUDdcX1hVHTwwp-DsOQ&cs=1728x0",
+     correctShelf:"mokosh"},
+    {id:"idol-stribog",
+     image:"https://sun9-46.vkuserphoto.ru/s/v1/ig2/AOZJwJr4nujnbh_e2wrBOB8HnthKzrb1D4nCreTUBsvLSScefWaF3fzkZ0i_ngmHkH_FagyjyYt2tc55Tp_T7qKH.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=9gozLk0yZaLGL6TEB1oLKWqaI9gINYQZP_WfM339LiU&cs=1728x0",
+     correctShelf:"stribog"},
+    {id:"idol-veles",
+     image:"https://sun9-48.vkuserphoto.ru/s/v1/ig2/p5QrfvWDLasrC2_Fl7YuUQiqEpsuWUbzgss3yxKbpvV_7dVkWzcWPJZzGe-3AqpBcSijBaqqtFovjUWqhBeRkgjL.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=L8Jd-ffC9Cm8q5-iJW2m-ItGZR8lHyBXYKzVpVytkok&cs=1728x0",
+     correctShelf:"veles"},
+    {id:"idol-perun",
+     image:"https://sun9-77.vkuserphoto.ru/s/v1/ig2/w0mq2v4v4FxDhO1vL3Io2OK8QoG8res8vi5CiuMaTJdWsFJqf2-cx6hL1oP8itBEB6iVBqk3l4KE0dcarfA05foOvo8VLQ.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1728x2304&from=bu&u=inECeqIbMkz0vGdSakKAPftLK9y8WFBGoCa5ViXMa4g&cs=1728x0",
+     correctShelf:"perun"}
   ],
   result:"Восстановлен пантеон восточных славян: Перун, Стрибог, Дажьбог, Велес, Мокошь.",
   archiveDocs:[
@@ -346,8 +336,6 @@ const levels = [
     {title:"Идолы и капища", text:"На холмах и у水源 славяне ставили деревянные идолы и устраивали капища — места для обрядов. Волхвы — жрецы — проводили там службы."}
   ]
 },
-
-/* ---------- УРОВЕНЬ 2: Типы земледелия (картинки → термин) ---------- */
 {
   id:2, year:"VIII–IX века", title:"Уровень 2. Как пахали землю славяне",
   dialogue:[
@@ -375,8 +363,6 @@ const levels = [
     {title:"Трёхполье", text:"Более совершенная система. Поле делили на три части: озимые, яровые, пар. Части ежегодно чередовались. Давало устойчивые урожаи и меньше истощало землю."}
   ]
 },
-
-/* ---------- УРОВЕНЬ 3: Призвание варягов (fill-blanks) ---------- */
 {
   id:3, year:"862 год", title:"Уровень 3. Призвание варягов",
   dialogue:[
@@ -405,8 +391,6 @@ const levels = [
     {title:"Словарь", text:"Варяги — выходцы из Скандинавии, воины и купцы. Ряд — договор между племенами и князем об условиях правления."}
   ]
 },
-
-/* ---------- УРОВЕНЬ 4: Договор 911 года (multi-choice) ---------- */
 {
   id:4, year:"907 и 911 годы", title:"Уровень 4. Поход на Царьград и первый договор",
   dialogue:[
@@ -430,8 +414,6 @@ const levels = [
     {title:"Щит Олега", text:"В знак победы Олег прибил свой щит на вратах Царьграда. Византийцы целовали крест, а русы клялись оружием и богами — Перуном и Велесом."}
   ]
 },
-
-/* ---------- УРОВЕНЬ 5: Месть Ольги (angry birds) ---------- */
 {
   id:5, year:"945–946 годы", title:"Уровень 5. Месть княгини Ольги",
   dialogue:[
@@ -448,8 +430,6 @@ const levels = [
     {title:"Справка", text:"После разгрома древлян Ольга установила твёрдый порядок сбора дани, чтобы избежать новых восстаний."}
   ]
 },
-
-/* ---------- УРОВЕНЬ 6: Уроки и погосты (shelves, Игорь vs Ольга) ---------- */
 {
   id:6, year:"945–946 годы", title:"Уровень 6. Уроки и погосты",
   dialogue:[
@@ -478,8 +458,6 @@ const levels = [
     {title:"Что такое полюдье", text:"Полюдье — ежегодный объезд князем подвластных земель с дружиной для сбора дани. Размер дани не был определён заранее, что часто приводило к злоупотреблениям и конфликтам."}
   ]
 },
-
-/* ---------- УРОВЕНЬ 7: Походы Святослава (интерактивная карта) ---------- */
 {
   id:7, year:"964–972 годы", title:"Уровень 7. Походы Святослава",
   dialogue:[
@@ -504,8 +482,6 @@ const levels = [
     {title:"Осада Киева (968 г.)", text:"Пока Святослав был на Дунае, Киев осадили печенеги. Спас город юный киевлянин: с уздечкой в руках прошёл через лагерь врагов, переплыл Днепр и позвал дружину воеводы Претича."}
   ]
 },
-
-/* ---------- УРОВЕНЬ 8: Христианизация (order-and-term) ---------- */
 {
   id:8, year:"980–988 годы", title:"Уровень 8. Крещение Руси",
   dialogue:[
@@ -530,7 +506,6 @@ const levels = [
     {title:"Документ. Корсунь и Крещение", text:"В 988 году Владимир взял Корсунь (Херсонес) в Крыму, потребовал в жёны царевну Анну, крестился сам и организовал массовое крещение киевлян в Днепре."}
   ]
 }
-
 ];
 
 /* ============================================================
@@ -594,13 +569,10 @@ function resolveBgUrls(level, line){
 
 /* ============================================================
    РАЗДЕЛ 4. ПЛАВНАЯ СМЕНА ФОНА
-   Персонаж полностью убран — только фон.
-   Первый фон уровня показывается МГНОВЕННО (без фейда),
-   смена фона между репликами — плавная (0.25с).
    ============================================================ */
 let activeBgLayer = 0;
 let currentBgKey = null;
-let bgFirstApply = true;   // первый фон уровня → без задержки
+let bgFirstApply = true;
 
 function preloadAllBackgrounds() {
   levels.forEach(lvl => {
@@ -639,7 +611,6 @@ function setBackground(bgUrls, instant) {
     const oldEl = activeBgLayer !== 0 ? document.getElementById('vn-bg-' + activeBgLayer) : null;
 
     if (instant) {
-      // мгновенный показ: отключаем transition на время применения
       nextEl.style.transition = 'none';
       if (oldEl) oldEl.classList.remove('visible');
       nextEl.style.backgroundImage = `url('${url}')`;
@@ -674,7 +645,7 @@ function renderCurrentLevel(){
 
   activeBgLayer = 0;
   currentBgKey = null;
-  bgFirstApply = true;   // ← первый фон следующего уровня — мгновенно
+  bgFirstApply = true;
   document.getElementById('vn-bg-1').classList.remove('visible');
   document.getElementById('vn-bg-2').classList.remove('visible');
   document.getElementById('vn-bg-1').style.backgroundImage = '';
@@ -739,8 +710,18 @@ function skipDialogue(){
   renderTaskModalContent();
 }
 
+/* ЗАКРЫТИЕ ЗАДАНИЯ */
+function closeTaskModal(){
+  const p = playerProgress[currentLevelIndex];
+  p.taskShown = false;
+  shelfSelected = null;
+  document.getElementById('task-modal').classList.remove('show');
+  stopAngryBirds();
+  renderDialogue();
+}
+
 /* ============================================================
-   РАЗДЕЛ 6. БОКОВАЯ ПАНЕЛЬ (АРХИВ + ХРОНИКА)
+   РАЗДЕЛ 6. БОКОВАЯ ПАНЕЛЬ
    ============================================================ */
 function togglePanel(){
   const panel = document.getElementById('side-panel');
@@ -810,7 +791,7 @@ function renderChronicleContent(body){
 }
 
 /* ============================================================
-   РАЗДЕЛ 7. МОДАЛКА ЗАДАНИЯ — РЕНДЕР ПО ТИПАМ
+   РАЗДЕЛ 7. МОДАЛКА ЗАДАНИЯ
    ============================================================ */
 function renderTaskModalContent(){
   const inner = document.getElementById('task-modal-inner');
@@ -848,7 +829,10 @@ function renderTaskModalContent(){
     : '';
 
   inner.innerHTML = `
-    <div class="task-header">🎯 ${level.taskQuestion}</div>
+    <div class="task-header">
+      <span>🎯 ${level.taskQuestion}</span>
+      <button class="task-close" onclick="closeTaskModal()" title="Закрыть задание и вернуться к диалогу">✕</button>
+    </div>
     <div>${body}</div>
     <div class="feedback" id="feedback-msg"></div>
     ${actions}`;
@@ -944,7 +928,7 @@ function onOrderChange(pos, v){
 }
 
 /* ============================================================
-   ТИП 5: shelves (полки — используется в ур. 1 и 6)
+   ТИП 5: shelves — фото или SVG или текст
    ============================================================ */
 let shelfSelected = null;
 
@@ -954,9 +938,12 @@ function renderShelves(level, p){
 
   function itemHtml(it){
     const isSel = shelfSelected === it.id;
-    const img = it.svg
-      ? `<span class="shelf-item-img">${it.svg}</span>`
-      : '';
+    let media = '';
+    if (it.image) {
+      media = `<img class="shelf-item-img" src="${it.image}" alt="" onerror="this.style.display='none'">`;
+    } else if (it.svg) {
+      media = `<span class="shelf-item-img">${it.svg}</span>`;
+    }
     const txt = it.text ? `<span class="shelf-item-text">${it.text}</span>` : '';
     return `<div class="shelf-item ${isSel?'selected':''}"
                  draggable="true"
@@ -964,7 +951,7 @@ function renderShelves(level, p){
                  onclick="onShelfItemClick('${it.id}', event)"
                  ondragstart="onShelfItemDragStart(event, '${it.id}')"
                  ondragend="onShelfItemDragEnd(event)">
-              ${img}${txt}
+              ${media}${txt}
             </div>`;
   }
 
@@ -1072,7 +1059,7 @@ function onShelvesPoolDrop(e){
 }
 
 /* ============================================================
-   ТИП 6: image-blanks (картинки + выбор термина)
+   ТИП 6: image-blanks
    ============================================================ */
 function renderImageBlanks(level, p){
   let body = '';
@@ -1098,7 +1085,7 @@ function onFarmingSelect(i, v){
 }
 
 /* ============================================================
-   ТИП 7: angry-birds (месть Ольги)
+   ТИП 7: angry-birds
    ============================================================ */
 let abState = null;
 let abAnimId = null;
@@ -1120,6 +1107,12 @@ function stopAngryBirds(){
   abState = null;
 }
 
+function resetAngryBirds(){
+  const p = playerProgress[currentLevelIndex];
+  p.ab = null;
+  renderTaskModalContent();
+}
+
 function initAngryBirds(){
   stopAngryBirds();
   const canvas = document.getElementById('ab-canvas');
@@ -1132,19 +1125,27 @@ function initAngryBirds(){
   const GRAVITY = 0.35;
   const VEL_SCALE = 0.18;
 
+  const p = playerProgress[currentLevelIndex];
+  const saved = p.ab;
+
+  const DEFAULT_TRIBES = [
+    { x: 280, y: GROUND_Y - 60, w: 80, h: 60, name: 'Поляне', isTarget: false, burning: false, hitTimer: 0, roofColor: '#4a90e2' },
+    { x: 430, y: GROUND_Y - 80, w: 110, h: 80, name: 'Древляне', isTarget: true, burning: false, hitTimer: 0, roofColor: '#e55353' },
+    { x: 590, y: GROUND_Y - 60, w: 80, h: 60, name: 'Северяне', isTarget: false, burning: false, hitTimer: 0, roofColor: '#4caf50' }
+  ];
+
   const s = {
     phase: 'aim',
-    shots: 5,
+    shots: saved ? saved.shots : 5,
     bird: { x: SLING_X, y: SLING_Y, vx: 0, vy: 0, radius: 12, rotation: 0 },
     dragging: false,
     particles: [],
     trail: [],
-    tribes: [
-      { x: 280, y: GROUND_Y - 60, w: 80, h: 60, name: 'Поляне', isTarget: false, burning: false, hitTimer: 0, roofColor: '#4a90e2' },
-      { x: 430, y: GROUND_Y - 80, w: 110, h: 80, name: 'Древляне', isTarget: true, burning: false, hitTimer: 0, roofColor: '#e55353' },
-      { x: 590, y: GROUND_Y - 60, w: 80, h: 60, name: 'Северяне', isTarget: false, burning: false, hitTimer: 0, roofColor: '#4caf50' }
-    ],
-    gameEnded: false
+    tribes: DEFAULT_TRIBES.map((t, i) => ({
+      ...t,
+      burning: saved && saved.burningFlags ? saved.burningFlags[i] : false
+    })),
+    gameEnded: saved ? saved.gameEnded : false
   };
   abState = s;
 
@@ -1155,6 +1156,39 @@ function initAngryBirds(){
   function updateShots(){
     const el = document.getElementById('ab-shots');
     if (el) el.textContent = s.shots;
+  }
+  updateShots();
+
+  function saveState(){
+    p.ab = {
+      shots: s.shots,
+      burningFlags: s.tribes.map(t => t.burning),
+      gameEnded: s.gameEnded
+    };
+  }
+
+  if (s.gameEnded) {
+    const targetBurned = s.tribes.find(t => t.isTarget).burning;
+    if (targetBurned) {
+      updateMsg('🔥 Древляне горят! Месть Ольги свершилась!');
+      showFeedback('✅ Верно! Древляне разбиты.', true);
+      if (!p.completed) {
+        p.completed = true;
+        setTimeout(showSuccessLetter, 500);
+      }
+    } else {
+      updateMsg('❌ Голуби кончились.');
+      showFeedback('❌ Голуби кончились. Нажмите «Попробовать снова».', false);
+      const modalInner = document.getElementById('task-modal-inner');
+      const actions = modalInner.querySelector('.task-actions');
+      if (!actions) {
+        const act = document.createElement('div');
+        act.className = 'task-actions';
+        act.innerHTML = '<button class="btn-primary" onclick="resetAngryBirds()">↺ Попробовать снова</button>';
+        modalInner.appendChild(act);
+      }
+    }
+    return;
   }
 
   function getPos(e){
@@ -1210,11 +1244,13 @@ function initAngryBirds(){
     s.phase = 'ended';
     if (result === 'win') {
       updateMsg('🔥 Древляне горят! Месть Ольги свершилась!');
+      saveState();
       setTimeout(() => finishAngryBirds(true), 1400);
     } else {
       setTimeout(() => {
         s.shots--;
         updateShots();
+        saveState();
         if (s.shots <= 0) finishAngryBirds(false);
         else {
           s.bird.x = SLING_X; s.bird.y = SLING_Y;
@@ -1229,20 +1265,20 @@ function initAngryBirds(){
 
   function finishAngryBirds(win){
     s.gameEnded = true;
+    saveState();
     stopAngryBirds();
-    const p = playerProgress[currentLevelIndex];
     if (win) {
       p.completed = true;
       showFeedback('✅ Верно! Древляне разбиты.', true);
       setTimeout(showSuccessLetter, 500);
     } else {
-      showFeedback('❌ Голуби кончились. Попробуйте ещё раз — нажмите «Проверить решение».', false);
+      showFeedback('❌ Голуби кончились. Нажмите «Попробовать снова».', false);
       const modalInner = document.getElementById('task-modal-inner');
       const actions = modalInner.querySelector('.task-actions');
       if (!actions) {
         const act = document.createElement('div');
         act.className = 'task-actions';
-        act.innerHTML = '<button class="btn-primary" onclick="renderTaskModalContent()">↺ Попробовать снова</button>';
+        act.innerHTML = '<button class="btn-primary" onclick="resetAngryBirds()">↺ Попробовать снова</button>';
         modalInner.appendChild(act);
       }
     }
@@ -1288,9 +1324,9 @@ function initAngryBirds(){
     }
 
     for (let i = s.particles.length - 1; i >= 0; i--) {
-      const p = s.particles[i];
-      p.x += p.vx; p.y += p.vy; p.vy -= 0.05; p.life--;
-      if (p.life <= 0) s.particles.splice(i, 1);
+      const pt = s.particles[i];
+      pt.x += pt.vx; pt.y += pt.vy; pt.vy -= 0.05; pt.life--;
+      if (pt.life <= 0) s.particles.splice(i, 1);
     }
     for (const t of s.tribes) {
       if (t.burning && s.particles.length < 200) {
@@ -1433,14 +1469,14 @@ function initAngryBirds(){
       ctx.restore();
     }
 
-    for (const p of s.particles) {
-      const a = Math.max(0, p.life / p.maxLife);
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
+    for (const pt of s.particles) {
+      const a = Math.max(0, pt.life / pt.maxLife);
+      const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.size);
       g.addColorStop(0, `rgba(255, 255, 200, ${a * 0.95})`);
       g.addColorStop(0.5, `rgba(255, 150, 0, ${a * 0.85})`);
       g.addColorStop(1, `rgba(255, 50, 0, 0)`);
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
     }
 
     if (s.phase === 'drag') {
@@ -1468,7 +1504,7 @@ function initAngryBirds(){
 }
 
 /* ============================================================
-   ТИП 8: map-route (маршрут по городам)
+   ТИП 8: map-route
    ============================================================ */
 function renderMapRoute(level, p){
   const route = p.mapRoute || [];
@@ -1796,9 +1832,15 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     advanceDialogue();
   }
+  if (e.code === 'Escape') {
+    if (document.getElementById('side-panel').classList.contains('open')) {
+      togglePanel();
+    } else if (document.getElementById('task-modal').classList.contains('show')) {
+      closeTaskModal();
+    }
+  }
 });
 
-/* Предзагрузка фонов всех уровней — картинки попадут в кеш браузера */
 preloadAllBackgrounds();
 </script>
 </body>
